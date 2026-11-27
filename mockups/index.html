@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piloto · MVP funcional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14122b;--ink2:#4a4766;--mute:#8a87a3;--line:#e7e5f0;--bg:#f6f5fb;--card:#fff;--pri:#4b36d6;--pri2:#ece9ff;--pri3:#3a28b8;--ok:#12a26b;--ok2:#e3f7ee;--warn:#e48a00;--warn2:#fff3dc;--bad:#d6334a;--bad2:#fde8eb;--hd:60px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:#d3cfe6 transparent;scrollbar-width:thin}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.45}
+::selection{background:#d9d3ff;color:var(--ink)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d3cfe6;border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:#b9b3d6}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:8px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:disabled{cursor:not-allowed;opacity:.5}
+input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.pri{color:var(--pri)}
+.muted{color:var(--mute)}
+.sm{font-size:12.5px}
+.c{text-align:center}
+.m0{margin:0!important}
+
+/* header */
+.top{height:var(--hd);display:flex;align-items:center;gap:18px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--pri);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+.tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:12px}
+.tabs button{padding:8px 14px;border-radius:9px;font-weight:600;font-size:13.5px;color:var(--ink2);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,18,43,.12)}
+.sp{flex:1}
+.switch{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);cursor:pointer;white-space:nowrap;position:relative}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.tg{width:36px;height:20px;border-radius:99px;background:#cfcbe0;position:relative;transition:background .15s;flex:none}
+.tg:after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+input:checked+.tg{background:var(--pri)}
+input:checked+.tg:after{transform:translateX(16px)}
+input:focus-visible+.tg{outline:2px solid var(--pri);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap;line-height:1.3}
+.pill.ok{background:var(--ok2);color:var(--ok)}.pill.warn{background:var(--warn2);color:#a35f00}.pill.pri{background:var(--pri2);color:var(--pri)}.pill.bad{background:var(--bad2);color:var(--bad)}.pill.mu{background:var(--bg);color:var(--ink2)}
+
+/* shell */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr) 280px;height:calc(100vh - var(--hd))}
+body.nonotes .shell{grid-template-columns:240px minmax(0,1fr)}
+body.nonotes .notes,body.nonotes .src,body.nonotes .lgt{display:none!important}
+.index,.stage,.notes{overflow:auto;min-height:0}
+.index{background:#fff;border-right:1px solid var(--line);padding:12px 10px 28px}
+.idx-tg{display:none;align-items:center;gap:8px;width:100%;padding:8px 6px;font-weight:700;font-size:13.5px}
+.idx-tg .chev{margin-left:auto}
+.vgrp{margin-bottom:4px}
+.vgrp>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:8px 10px;font-weight:700;font-size:13px;border-radius:8px;cursor:pointer}
+.vgrp>summary:hover{background:var(--bg)}
+.vgrp>summary::-webkit-details-marker{display:none}
+.vgrp>summary .chev{margin-left:auto;color:var(--mute);transition:transform .15s}
+.vgrp[open]>summary .chev{transform:rotate(180deg)}
+.sgrp{font-size:11.5px;color:var(--mute);font-weight:600;padding:10px 10px 3px}
+.ji{display:flex;align-items:center;gap:9px;padding:5px 10px;border-radius:8px;font-size:13px;color:var(--ink2);line-height:1.35}
+.ji:hover{background:var(--bg);color:var(--ink)}
+.ji.on{background:var(--pri2);color:var(--pri);font-weight:600}
+.ji .dt0{width:6px;height:6px;border-radius:50%;background:#d3cfe6;flex:none}
+.ji.on .dt0{background:var(--pri)}
+.stage{padding:20px 24px}
+.notes{background:#fff;border-left:1px solid var(--line);padding:16px 16px 28px}
+.notes h3{font-size:15px;letter-spacing:-.01em}
+.notes h4{font-size:12.5px;color:var(--ink2);margin:18px 0 8px;font-weight:600}
+.nt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.45}
+.nt .from{margin-top:6px}
+.src,.lgt{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:99px;line-height:1.45;border:1px solid}
+.src{color:#7a4b00;background:#fff1cf;border-color:#f3d48a}
+.lgt{color:var(--pri);background:var(--pri2);border-color:#d6cffd}
+.hashk{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--mute);margin-top:2px}
+
+/* phone */
+.appstage{display:flex;gap:24px;justify-content:center;align-items:flex-start}
+.phone{width:375px;height:min(780px,calc(100vh - var(--hd) - 40px));min-height:620px;border-radius:44px;background:#0d0c1d;padding:11px;flex:none}
+.screen{height:100%;border-radius:34px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sbar{height:40px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:13px;font-weight:600;flex:none}
+.sbar span{display:flex;gap:6px;align-items:center}
+.abar{display:flex;align-items:center;padding:0 14px;min-height:34px;flex:none}
+.backb{display:flex;align-items:center;gap:2px;font-weight:600;color:var(--pri);font-size:14px;padding:5px 8px 5px 2px;border-radius:8px}
+.pbody{flex:1;overflow-y:auto;padding:4px 20px 20px;display:flex;flex-direction:column}
+.pbody h2{font-size:22px;letter-spacing:-.02em;line-height:1.2;margin:6px 0}
+.pbody h3{font-size:15px;margin:18px 0 2px}
+.lead{color:var(--ink2);font-size:14px;line-height:1.5}
+.grow{flex:1;min-height:14px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;padding:14px;border-radius:14px;background:var(--pri);color:#fff;font-weight:700;font-size:15px;margin-top:12px;flex:none}
+.btn:hover{background:var(--pri3)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--bg)}
+.btn.danger{background:var(--bad)}
+.btn.okb{background:var(--ok)}
+.btn.sm{padding:10px;font-size:13.5px;border-radius:12px}
+.link{color:var(--pri);font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;padding:8px 0;align-self:flex-start;flex:none}
+.link.c{align-self:center}
+.link.sm{font-size:12px;padding:2px 0}
+.fld{display:block;margin-top:12px}
+.fld>span{display:block;font-size:12.5px;color:var(--ink2);font-weight:600;margin-bottom:5px}
+.fld input,.fld select,.fld textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.fld textarea{min-height:72px;resize:vertical;font-size:14px}
+.fld input:focus,.fld select:focus,.fld textarea:focus,.otp:focus{border-color:var(--pri);outline:2px solid var(--pri2)}
+.err{color:var(--bad);font-size:13px;margin-top:8px;display:flex;gap:6px;align-items:flex-start}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.45;cursor:pointer}
+.chk input{accent-color:var(--pri);width:18px;height:18px;flex:none;margin-top:1px}
+.demo{font-size:12px;color:var(--ink2);background:#fff;border:1px dashed #cfc8f0;border-radius:10px;padding:8px 10px;margin-top:10px;display:flex;gap:8px;align-items:center;flex:none}
+.demo .link{padding:0;margin-left:auto;font-size:12px}
+.info{display:flex;gap:8px;background:var(--pri2);color:#2b1f86;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px;align-items:flex-start;flex:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:12px;flex:none}
+.card.okc{background:var(--ok2);border-color:#bfe9d6}
+.card.okc b{font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;padding:9px 0;width:100%;text-align:left}
+.row+.row{border-top:1px solid var(--line)}
+.row b{font-weight:700;text-align:right}
+.row.tot b{color:var(--pri)}
+.rowb b{display:flex;align-items:center;gap:2px}
+.strike{text-decoration:line-through;color:var(--mute);font-weight:500}
+.banner{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin-top:10px;flex:none}
+.banner.bad{background:var(--bad2);color:var(--bad)}
+.banner.warn{background:var(--warn2);color:#8a5200}
+.hrow{display:flex;justify-content:space-between;align-items:center;margin-top:4px;flex:none}
+.iconb{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;position:relative;flex:none}
+.badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:99px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.hero{background:var(--pri);color:#fff;border-radius:20px;padding:16px 16px 14px;margin-top:10px;flex:none}
+.hero .hl{font-size:12.5px;opacity:.85;display:block}
+.hero .big{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:2px 0;line-height:1.1}
+.days{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0 8px}
+.days span{height:22px;border-radius:6px;background:rgba(255,255,255,.14);font-size:10px;display:grid;place-items:center;color:rgba(255,255,255,.7);font-weight:600}
+.days span.w{background:#9ef0c9;color:#0b5c3d}
+.days span.f{background:#ffb3bf;color:#7a1626}
+.days span.t{box-shadow:inset 0 0 0 2px #fff}
+.days span.cut:not(.w):not(.f){background:transparent;border:1px dashed rgba(255,255,255,.45)}
+.dleg{display:flex;gap:10px;font-size:11px;opacity:.9;flex-wrap:wrap}
+.dleg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.dleg i.ring{box-shadow:inset 0 0 0 2px #fff}
+.dleg i.dash{border:1px dashed rgba(255,255,255,.7)}
+.dleg.dk{opacity:1;color:var(--ink2);margin-top:8px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px;flex:none}
+.quick button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px;font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px}
+.qi{width:32px;height:32px;border-radius:10px;background:var(--pri2);display:grid;place-items:center;color:var(--pri)}
+.limitbar{display:flex;gap:4px;margin:0 0 6px}
+.limitbar span{flex:1;height:7px;border-radius:99px;background:var(--line)}
+.limitbar span.on{background:var(--pri)}
+.formula{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;font-weight:600;margin-top:12px;line-height:1.5;color:var(--pri);flex:none}
+.amount{font-size:46px;font-weight:800;text-align:center;letter-spacing:-.03em;margin:12px 0 2px}
+input[type=range]{width:100%;accent-color:var(--pri)}
+.rlab{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 0}
+.chips button{padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600}
+.chips button.on{border-color:var(--pri);color:var(--pri);background:#faf9ff}
+.dest{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;width:100%;text-align:left;flex:none}
+.dest.on{border-color:var(--pri);background:#faf9ff}
+.dest .lg{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px;flex:none}
+.dt{flex:1;min-width:0}
+.dt b,.dc b{display:block;font-size:13.5px;white-space:nowrap}
+.dt small,.dc small{font-size:11.5px;color:var(--mute)}
+.dc{text-align:right;flex:none}
+.dots{display:flex;gap:14px;justify-content:center;margin:8px 0 2px}
+.dots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--pri)}
+.dots i.f{background:var(--pri)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px;flex:none}
+.kp button{height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:19px;font-weight:600;display:grid;place-items:center}
+.kp button:active{background:var(--pri2)}
+.split{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px;flex:none}
+.split .btn{margin-top:0}
+.bigic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:18px auto 6px;flex:none}
+.bigic.ok{background:var(--ok2);color:var(--ok)}.bigic.pri{background:var(--pri2);color:var(--pri)}.bigic.warn{background:var(--warn2);color:var(--warn)}.bigic.bad{background:var(--bad2);color:var(--bad)}
+.face{width:160px;height:200px;border-radius:50%;border:3px dashed #b9aef5;margin:14px auto 4px;display:grid;place-items:center;background:#fff;position:relative;overflow:hidden;color:var(--pri);flex:none}
+.face.run:after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--pri);top:20%;animation:scan 1.6s ease-in-out infinite;opacity:.6}
+.face.done{border-style:solid;border-color:var(--ok);color:var(--ok)}
+@keyframes scan{50%{top:78%}}
+.spin{animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin,.face.run:after{animation:none}}
+.tl{list-style:none;margin-top:12px;flex:none}
+.tl li{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:5px 0;color:var(--mute)}
+.tn{width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--ink2);flex:none}
+.tl li.d{color:var(--ink)}.tl li.d .tn{background:var(--ok);color:#fff}
+.tl li.c{color:var(--pri);font-weight:600}.tl li.c .tn{background:var(--pri);color:#fff}
+.tl li.x{color:var(--bad)}.tl li.x .tn{background:var(--bad);color:#fff}
+.otp{width:100%;margin-top:16px;font-size:26px;letter-spacing:.45em;text-align:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700}
+.mini{display:flex;gap:6px;margin-top:12px;flex:none}
+.mini span{flex:1;font-size:12px;font-weight:600;padding:7px 4px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--mute);display:flex;justify-content:center;align-items:center;gap:4px}
+.mini .c{border-color:var(--pri);color:var(--pri)}
+.mini .d{background:var(--ok2);border-color:#bfe9d6;color:var(--ok)}
+.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.55;color:var(--ink2);margin-top:12px;max-height:140px;overflow:auto;flex:none}
+.sig{position:relative;margin-top:12px;background:#fff;border:1px dashed #c9c2ef;border-radius:12px;height:104px;flex:none}
+.sig canvas{width:100%;height:100%;touch-action:none;display:block;border-radius:12px;cursor:crosshair}
+.sig-h{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px;pointer-events:none}
+.sigb{display:flex;justify-content:space-between;flex:none}
+.list .li{display:flex;align-items:center;gap:10px;padding:10px 0;width:100%;text-align:left}
+.list .li+.li{border-top:1px solid var(--line)}
+.card.list{padding-top:4px;padding-bottom:4px}
+.lic{width:32px;height:32px;border-radius:10px;background:var(--pri2);color:var(--pri);display:grid;place-items:center;flex:none}
+.lic.okc{background:var(--ok2);color:var(--ok)}
+.lic.no{background:var(--bg);color:var(--mute)}
+.lt{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13.5px}
+.lt small{color:var(--mute);font-size:12px}
+.lr{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:13.5px;flex:none}
+.lr.h{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:150px}
+.prof{display:flex;gap:12px;align-items:center;margin-top:6px;flex:none}
+.prof h2{font-size:18px}
+.av{width:52px;height:52px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.lvls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;flex:none}
+.lvls div{text-align:center}
+.lvls span{display:block;height:8px;border-radius:99px;background:var(--line);margin-bottom:6px}
+.lvls .on span{background:var(--pri)}
+.lvls b{display:block;font-size:16px}
+.lvls small{font-size:11px;color:var(--mute)}
+.lvls .cur b{color:var(--pri)}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;border-radius:99px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 12px;font-weight:600;font-size:13.5px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq details[open] summary .i{transform:rotate(180deg)}
+.faq p{padding:0 12px 12px;font-size:13px;color:var(--ink2)}
+.linkcard{display:flex;align-items:center;gap:10px;width:100%;text-align:left}
+.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:14px;flex:none}
+.cal span{height:34px;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:13px;color:var(--ink2)}
+.cal .blk{background:var(--warn2);border-color:#f5d49a;color:#8a5200}
+.cal .cie{border:2px solid var(--warn)}
+.cal .pay{background:var(--ok2);border-color:#9fdcc0;color:var(--ok)}
+.cal .t{box-shadow:inset 0 0 0 2px var(--pri)}
+.dleg.dk i.blk{background:var(--warn2);border:1px solid #f5d49a}
+.dleg.dk i.cie{border:2px solid var(--warn)}
+.dleg.dk i.pay{background:var(--ok2);border:1px solid #9fdcc0}
+.navbar{display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:8px 0 14px;flex:none}
+.navbar button{font-size:11px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px;border-radius:8px}
+.navbar button.on{color:var(--pri)}
+.live{width:290px;flex:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.live h3{font-size:14px}
+.live .row{font-size:13px;padding:7px 0}
+.ev{list-style:none;margin-top:6px}
+.ev li{font-size:12px;padding:7px 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.ev small{color:var(--mute)}
+.stepn{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.stepn button{width:32px;height:34px;display:grid;place-items:center;color:var(--ink2)}
+.stepn button:hover{background:var(--bg)}
+.stepn b{min-width:70px;text-align:center;font-size:14px}
+.stepn.s button{width:26px;height:26px}
+.stepn.s b{min-width:58px;font-size:12.5px}
+
+/* portals */
+.web{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:calc(100vh - var(--hd) - 40px)}
+.whd{display:flex;align-items:baseline;gap:10px;padding:12px 18px 0;background:#fbfaff;font-size:13.5px;flex-wrap:wrap}
+.whd span{color:var(--mute);font-size:12px}
+.side{background:#fbfaff;border-bottom:1px solid var(--line);padding:8px 12px 10px;display:flex;flex-wrap:wrap;gap:2px}
+.side .co{font-weight:700;font-size:13.5px;padding:0 8px 14px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.side .co small{display:block;font-weight:500;color:var(--mute);font-size:12px;margin-top:2px}
+.side a{display:flex;align-items:center;padding:6px 10px;border-radius:9px;font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.side a:hover{background:var(--bg)}
+.side a.on{background:var(--pri2);color:var(--pri);font-weight:600}
+.main{padding:22px 24px;min-width:0}
+.main h1{font-size:22px;letter-spacing:-.02em;line-height:1.25}
+.main .sub{color:var(--ink2);font-size:13.5px;margin:4px 0 16px;max-width:720px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-width:0}
+.kpi small{color:var(--mute);font-size:12px;font-weight:600;display:block}
+.kpi b{display:block;font-size:21px;letter-spacing:-.02em;margin:4px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi span{font-size:12px;color:var(--ink2)}
+.kpi span.dn{color:var(--bad)}
+.panel{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;min-width:0}
+.panel h3{font-size:14.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.panel p{font-size:13.5px;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11.5px;color:var(--mute);font-weight:600;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+td.wr{white-space:normal;min-width:160px}
+tr:last-child td{border-bottom:0}
+.n{text-align:right;white-space:nowrap}
+th.c,td.c{text-align:center}
+tr.hl td{background:#faf9ff}
+tr.er td{background:#fff8f9}
+tr.rm td{opacity:.45;text-decoration:line-through}
+tr.tot td{font-weight:700;border-top:1px solid var(--line)}
+td.bad{color:var(--bad);font-weight:600}
+small.d{display:block;font-size:11.5px;color:var(--mute)}
+.ellip{max-width:128px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emsg{color:var(--bad);font-size:12px;font-weight:600;display:flex;gap:5px;align-items:center}
+.okmsg{color:var(--ok);font-size:12px;font-weight:600;display:flex;gap:5px;align-items:center;white-space:nowrap}
+.bw{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;background:var(--pri);color:#fff;font-weight:600;font-size:13px;white-space:nowrap}
+.bw:hover{background:var(--pri3)}
+.bw.g{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.bw.g:hover{background:var(--bg)}
+.bw.s{padding:5px 10px;font-size:12px;border-radius:8px}
+.bw.d{background:#fff;border:1px solid #f3c2ca;color:var(--bad)}
+.bw.d:hover{background:var(--bad2)}
+.acts{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:118px}
+.acts .bw{white-space:nowrap;justify-content:center}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);gap:20px}
+.setting:first-child{padding-top:2px}
+.setting:last-child{border-bottom:0;padding-bottom:2px}
+.setting b{font-size:14px}
+.setting p{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.ctl{flex:none}
+.seg{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.seg button.on{background:#fff;color:var(--pri);box-shadow:0 1px 2px rgba(20,18,43,.12)}
+.rngc{display:flex;align-items:center;gap:10px}
+.rngc input{width:160px}
+.rngc b{min-width:40px;text-align:right}
+.stepper{display:flex;margin:4px 0 2px}
+.stepper>div{flex:1;text-align:center;font-size:12.5px;font-weight:600;color:var(--mute);position:relative;padding-top:36px}
+.stepper .sn{position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;color:var(--ink2);z-index:1;font-size:12.5px}
+.stepper>div:after{content:"";position:absolute;top:13px;left:calc(50% + 18px);right:calc(-50% + 18px);height:2px;background:var(--line)}
+.stepper>div:last-child:after{display:none}
+.stepper .d{color:var(--ok)}.stepper .d .sn{background:var(--ok);color:#fff}.stepper .d:after{background:var(--ok)}
+.stepper .c{color:var(--pri)}.stepper .c .sn{background:var(--pri);color:#fff}
+.pact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pact.c{justify-content:center}
+.okline,.warnline{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:10px;font-size:13.5px;font-weight:600}
+.okline{background:var(--ok2);color:var(--ok)}
+.warnline{background:var(--warn2);color:#8a5200}
+.payrow,.inv{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:10px}
+.payrow .fld,.inv .fld{margin-top:0;min-width:210px}
+.main .fld input,.main .fld select,.main .fld textarea{padding:9px 12px;font-size:14px;border-radius:10px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.int{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.conn{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.conn.on{border-color:#bfe9d6;background:#f6fcf9}
+.conn .ch{display:flex;gap:10px;align-items:center}
+.conn small{font-size:12px;color:var(--mute)}
+.lgo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:12px;flex:none}
+.cols{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:var(--bg);border:1px solid var(--line);padding:2px 6px;border-radius:6px}
+.drop{width:100%;border:1.5px dashed #c9c2ef;border-radius:14px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--pri);background:#fbfaff}
+.drop small{color:var(--mute)}
+.xsum{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-size:13px}
+.xsum .sp{flex:1}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px;margin-bottom:22px}
+.bars div{flex:1;background:var(--pri2);border-radius:6px 6px 0 0;position:relative}
+.bars div.hi{background:var(--pri)}
+.bars div:after{content:attr(data-l);position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--mute)}
+.alert{display:flex;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);margin-bottom:8px;font-size:13px;align-items:flex-start}
+.alert b{display:block}
+.alert .acts{margin-left:auto}
+.dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.stack{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:6px 0 12px}
+.stack div{display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.done-w{text-align:center;padding:6px}
+.done-w h3{justify-content:center}
+.okc-i{color:var(--ok)}
+.prev .row{font-size:13px}
+
+/* modal and toast */
+.mbg{position:fixed;inset:0;background:rgba(20,18,43,.4);display:grid;place-items:center;z-index:50;padding:16px}
+.mdl{background:#fff;border-radius:16px;max-width:540px;width:100%;padding:20px;max-height:86vh;overflow:auto}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.mh h3{font-size:17px}
+.mdl p{font-size:13.5px;color:var(--ink2);margin-top:6px}
+.mdl pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;margin-top:10px;font-family:ui-monospace,Consolas,monospace}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;transition:opacity .2s,transform .2s;z-index:60;pointer-events:none;display:flex;gap:8px;align-items:center;max-width:calc(100vw - 32px)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1180px){
+ .shell,body.nonotes .shell{grid-template-columns:232px minmax(0,1fr);height:auto;min-height:calc(100vh - var(--hd))}
+ .index{grid-row:1 / span 2;position:sticky;top:var(--hd);height:calc(100vh - var(--hd))}
+ .notes{grid-column:2;border-left:0;border-top:1px solid var(--line)}
+ .stage{overflow:visible}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ .appstage{flex-wrap:wrap}
+}
+@media (max-width:760px){
+ .top{height:auto;flex-wrap:wrap;padding:10px 12px;gap:8px 12px}
+ .hide-m{display:none}
+ .tabs{order:5;width:100%;overflow-x:auto}
+ .tabs button{flex:1 0 auto;padding:8px 10px;font-size:12.5px;justify-content:center}
+ .shell,body.nonotes .shell{display:block}
+ .index{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px 12px}
+ .idx-tg{display:flex}
+ .idx-body{display:none;padding-bottom:10px}
+ .index.open .idx-body{display:block}
+ .stage{padding:12px}
+ .phone{width:100%;max-width:400px;margin:0 auto;height:auto;min-height:0;padding:0;background:none;border-radius:0}
+ .screen{height:min(760px,calc(100vh - 150px));min-height:560px;border-radius:20px;border:1px solid var(--line)}
+ .sbar{display:none}
+ .abar{padding-top:6px}
+ .live{width:100%}
+ .web{min-height:0}
+ .side{flex-wrap:nowrap;overflow-x:auto}
+ .main{padding:16px 14px}
+ .setting{flex-direction:column;align-items:flex-start;gap:10px}
+ .rngc input{width:150px}
+ .int,.fgrid{grid-template-columns:minmax(0,1fr)}
+ .stepper>div{font-size:11px}
+ .notes{border-top:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+ <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.2 13.8 7 22l5-3 5 3-1.2-8.2"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+ <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+ <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></symbol>
+ <symbol id="i-sign" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 17c1.5-2 2.5-2 3 0s1.5 1 3-1"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.6"/></symbol>
+ <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></symbol>
+ <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+ <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M10 21v-3h4v3"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+ <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7h6zM19 7l-3 7h6z"/></symbol>
+ <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 14h5l1.5 2.5h3L15 14h5"/></symbol>
+ <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M9 9.5v1M15 9.5v1"/><path d="M9 15c1.5 1.3 4.5 1.3 6 0"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M16 3l5 5L8 21H3v-5z"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h14v-3"/><path d="M9 7h7M9 11h5"/></symbol>
+ <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+ <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 18v-2M9 18v-5M14 18v-8M19 18V7"/></symbol>
+ <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M5 10v4M8 10v4M11 10v4"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9C20 15.4 12 20 12 20z"/></symbol>
+ <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+ <symbol id="i-del" viewBox="0 0 24 24"><path d="M21 5H8l-6 7 6 7h13z"/><path d="m12 9 6 6M18 9l-6 6"/></symbol>
+ <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="logo"><span class="mark">P</span>Piloto<span class="pill pri hide-m">MVP funcional</span></div>
+ <nav class="tabs" id="tabs">
+  <button data-act="tab" data-v="app"><svg class="i" width="16" height="16"><use href="#i-phone"/></svg>App del trabajador</button>
+  <button data-act="tab" data-v="emp"><svg class="i" width="16" height="16"><use href="#i-building"/></svg>Portal de la empresa</button>
+  <button data-act="tab" data-v="ops"><svg class="i" width="16" height="16"><use href="#i-grid"/></svg>Consola de operaciones</button>
+ </nav>
+ <div class="sp"></div>
+ <label class="switch"><input type="checkbox" id="notesT" checked><span class="tg"></span>Notas</label>
+ <button class="bw g" data-act="reset" aria-label="Reiniciar demo"><svg class="i" width="16" height="16"><use href="#i-refresh"/></svg><span class="hide-m">Reiniciar demo</span></button>
+</header>
+<div class="shell">
+ <aside class="index" id="index" aria-label="Recorridos"></aside>
+ <main class="stage" id="stage"></main>
+ <aside class="notes" id="notes" aria-label="Notas de la pantalla"></aside>
+</div>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ constants ============ */
+const $=s=>document.querySelector(s);
+const KEY='piloto-demo-v1';
+const LEVELS=[{n:'Nivel 1',d:'Inicio',pct:30},{n:'Nivel 2',d:'Constante',pct:50},{n:'Nivel 3',d:'Ordenado',pct:60},{n:'Nivel 4',d:'Ahorrador',pct:70}];
+const fee=a=>a<=100?4:a<=300?7:a<=500?9:12;
+const FUND={propio:'Capital propio',fondo:'Fondo de inversión',empresa:'La empresa'};
+const FUND_S={propio:'Capital propio',fondo:'Fondo',empresa:'La empresa'};
+const PAYER={trabajador:'El trabajador',empresa:'La empresa',compartido:'Mitad y mitad'};
+const PAYER_S={trabajador:'Trabajador',empresa:'Empresa',compartido:'Compartido'};
+const ST={en_proceso:['En proceso','pri'],reintentando:['Reintentando','warn'],desembolsado:['Desembolsado','ok'],anulado:['Anulado','bad']};
+const RN={yape:'Yape',plin:'Plin',cci:'cuenta bancaria',ccid:'cuenta bancaria'};
+const RNO={yape:'Yape',plin:'Plin',cci:'CCI inmediata',ccid:'CCI diferida'};
+const BR={cese:'Cesado',revocada:'Autorización revocada',corte:'En ventana de corte',maximo:'Máximo alcanzado','sin-saldo':'Sin saldo'};
+const RULE_N={pct:'el porcentaje habilitado',maxAdv:'el máximo de adelantos',min:'el monto mínimo',corte:'la ventana de corte',cierre:'el día de cierre',feePayer:'quién paga la comisión',funding:'la fuente de fondeo'};
+const LIM={maxAdv:[1,6,1],min:[10,100,10],corte:[0,5,1],cierre:[20,30,1]};
+const COLS=['DOCUMENT_TYPE','DOCUMENT_NUMBER','CELLPHONE','EMAIL','SALARY','PMAXAVAILABLE','INITPLANILLA'];
+const ROLES=['Administrador RR.HH.','Finanzas','Solo lectura'];
+const PERMS=[['Cargar planilla, altas y bajas',[1,0,0]],['Cambiar reglas del beneficio',[1,0,0]],['Ver y descargar descuentos',[1,1,1]],['Registrar pagos y ver facturas',[0,1,0]],['Ver bienestar agregado',[1,1,1]],['Invitar usuarios',[1,0,0]]];
+const FAQ=[['¿Esto es un préstamo?','No. Es parte del sueldo que ya ganaste. No hay intereses, solo una comisión fija por adelanto.'],['¿Cuándo se descuenta?','En tu pago del 30. Ves el total antes de confirmar cada adelanto.'],['¿Qué pasa si dejo la empresa?','Ya no puedes pedir. Lo pendiente se descuenta de tu liquidación.'],['¿Mi empresa ve lo que pido?','Ve el monto a descontar en tu boleta. No ve en qué lo usas ni tus metas de ahorro.']];
+const STATIC_DESC=[{name:'Juan Mamani Ccori',dni:'70114523',k:2,amt:350,wf:11,ef:0},{name:'Rosa Torres Vela',dni:'46677120',k:1,amt:120,wf:7,ef:0},{name:'Carlos Díaz Ramos',dni:'41239987',k:3,amt:400,wf:15,ef:0},{name:'Otros 126 trabajadores',dni:'',k:252,amt:47610,wf:1764,ef:0}];
+const SRC={propio:{n:'Capital propio',lim:300000,base:189800,cost:'Sin costo financiero',note:'Aporte de socios. Primeros convenios.',emp:['Seguridad Andina']},fondo:{n:'Fondo de inversión',lim:500000,base:123780,cost:'16% anual',note:'Con fideicomiso que recibe los pagos.',emp:['Retail Sur']},empresa:{n:'La empresa fondea',lim:120000,base:99020,cost:'0%',note:'La empresa pone el dinero. Piloto cobra el servicio.',emp:['Contact Center Lima']}};
+const XLS=()=>[
+ {t:'DNI',n:'45218890',c:'987654321',e:'lucia.quispe@correo.pe',s:'2400',p:'50',i:'01/03/2024'},
+ {t:'DNI',n:'70114523',c:'986112233',e:'juan.mamani@correo.pe',s:'1800',p:'50',i:'15/06/2023'},
+ {t:'DNI',n:'4667712',c:'985447120',e:'rosa.torres@correo.pe',s:'1500',p:'50',i:'02/01/2025'},
+ {t:'DNI',n:'41239987',c:'984551230',e:'carlos.diaz@correo.pe',s:'',p:'50',i:'10/10/2022'},
+ {t:'DNI',n:'72458811',c:'983004512',e:'ana.flores@correo.pe',s:'1650',p:'50',i:'01/08/2025'},
+ {t:'DNI',n:'70114523',c:'986112233',e:'juan.mamani@correo.pe',s:'1800',p:'50',i:'15/06/2023'},
+ {t:'CE',n:'001234567',c:'982661204',e:'jose.rivas@correo.pe',s:'1700',p:'50',i:'03/03/2025'},
+ {t:'DNI',n:'48122334',c:'98123456',e:'mario.soto@correo.pe',s:'1550',p:'50',i:'20/09/2025'}];
+
+function BASE(){return {
+ v:1,seq:10233,bol:2231,tick:0,
+ worker:{name:'Lucía Quispe Huamán',first:'Lucía',dni:'45218890',cel:'987654321',cargo:'Operaria de empaque',salary:2400,status:'activo',ceseDay:null,signedOn:'2 nov 2026',authRevoked:false,revokedOn:null,pin:'1234',level:1,progress:2,plin:true,cci:'00219100456789012345',defRoute:'yape',autoSave:false},
+ goals:[{id:1,name:'Útiles escolares',saved:204,target:300,date:'1 mar 2027'},{id:2,name:'Fondo de emergencia',saved:60,target:500,date:'30 jun 2027'}],
+ period:{day:15,att:'wwwwwwwwfwwwwww'.split('')},
+ rules:{pct:50,maxAdv:3,min:20,corte:3,cierre:28,feePayer:'trabajador',funding:'propio'},
+ advances:[
+  {id:'A-10232',w:'x',name:'Miguel Huamán',emp:'Retail Sur',amount:80,fee:4,wfee:4,efee:0,rcost:0,route:'yape',status:'en_proceso',day:15,time:'15 nov, 10:18 a. m.',tries:1,source:'fondo'},
+  {id:'A-10230',w:'x',name:'Carmen Rojas',emp:'Seguridad Andina',amount:300,fee:7,wfee:7,efee:0,rcost:1,route:'cci',status:'reintentando',day:15,time:'15 nov, 9:52 a. m.',tries:2,reason:'El banco destino no respondió',source:'propio'},
+  {id:'A-10229',w:'x',name:'Pedro Alvarado',emp:'Contact Center Lima',amount:150,fee:7,wfee:0,efee:7,rcost:0,route:'plin',status:'desembolsado',day:15,time:'15 nov, 7:58 a. m.',tries:1,source:'empresa'},
+  {id:'A-10228',w:'x',name:'Juan Mamani',emp:'Agroexport Norte',amount:300,fee:7,wfee:7,efee:0,rcost:0,route:'plin',status:'desembolsado',day:14,time:'14 nov, 6:05 p. m.',tries:1,source:'propio'},
+  {id:'A-10198',w:'lq',name:'Lucía Quispe',emp:'Agroexport Norte',amount:120,fee:7,wfee:7,efee:0,rcost:0,route:'yape',status:'desembolsado',day:8,time:'8 nov, 7:42 p. m.',tries:1,boleta:'B001-002231',source:'propio'}],
+ notifs:[{t:'Sumaste un día trabajado. Tu disponible creció S/ 40.00.',d:'15 nov, 8:00 a. m.',read:false},{t:'Tu adelanto de S/ 120.00 llegó a tu Yape.',d:'8 nov, 7:42 p. m.',read:true},{t:'Tu cuenta Piloto está activa. Ya puedes pedir adelantos.',d:'2 nov, 9:15 a. m.',read:true}],
+ tickets:[{id:'T-0311',who:'Pedro Alvarado',emp:'Contact Center Lima',type:'Consulta',text:'No veo mi adelanto en movimientos.',status:'abierto',d:'15 nov',due:'16 nov'},{id:'R-2026-000117',who:'Carmen Rojas',emp:'Seguridad Andina',type:'Reclamo',text:'Mi adelanto no llega a mi cuenta.',status:'en revisión',d:'14 nov',due:'5 dic'}],
+ audit:[{t:'15 nov, 10:18 a. m.',who:'Pasarela de pagos',msg:'A-10232 enviado a Yape, esperando confirmación'},{t:'15 nov, 9:52 a. m.',who:'Pasarela de pagos',msg:'A-10230 falló. El banco destino no respondió. Reintento 2 programado'},{t:'15 nov, 8:00 a. m.',who:'Sincronización de planilla',msg:'Asistencia del día 15 cargada para 412 trabajadores'},{t:'15 nov, 7:58 a. m.',who:'Pasarela de pagos',msg:'A-10229 desembolsado a Plin en 6 s'},{t:'14 nov, 6:05 p. m.',who:'Pasarela de pagos',msg:'A-10228 desembolsado a Plin'},{t:'8 nov, 7:42 p. m.',who:'Lucía Quispe (app)',msg:'Pidió A-10198 por S/ 120.00 a Yape'}],
+ staff:[{id:'lq',dni:'45218890',name:'Lucía Quispe Huamán',cargo:'Operaria de empaque',sal:2400,st:'activo'},{dni:'70114523',name:'Juan Mamani Ccori',cargo:'Supervisor de campo',sal:1800,st:'activo',pend:361},{dni:'46677120',name:'Rosa Torres Vela',cargo:'Operaria de selección',sal:1500,st:'activo',pend:127},{dni:'41239987',name:'Carlos Díaz Ramos',cargo:'Chofer',sal:2100,st:'activo',pend:415},{dni:'72458811',name:'Ana Flores Salas',cargo:'Asistente de almacén',sal:1650,st:'activo',pend:0},{dni:'48890012',name:'Jorge Ramos Paucar',cargo:'Operario de campo',sal:1500,st:'cesado',pend:214}],
+ leads:[],
+ emp:{cycle:0,paid:null,excel:{rows:XLS(),removed:[],imported:false,file:'planilla_noviembre.xlsx',when:'hoy a las 9:12'},conns:{ofisis:'no',buk:'no',excel:'activo'},users:[{n:'Patricia Linares',e:'plinares@agroexportnorte.pe',r:'Administrador RR.HH.',st:'activo'},{n:'Martín Cáceres',e:'mcaceres@agroexportnorte.pe',r:'Finanzas',st:'activo'},{n:'Sofía Vera',e:'svera@agroexportnorte.pe',r:'Solo lectura',st:'activo'}]},
+ ops:{saDone:false,rsSent:false,moraSt:{},screen:[{n:'Lucía Quispe Huamán',e:'Agroexport Norte',l:'PEP y UIF',c:'Sin coincidencia',st:'ok'},{n:'Mario Soto Linares',e:'Agroexport Norte',l:'PEP',c:'Parcial 72%',st:'revisar'},{n:'Carmen Rojas',e:'Seguridad Andina',l:'ONU y OFAC',c:'Sin coincidencia',st:'ok'},{n:'Héctor Vílchez',e:'Contact Center Lima',l:'UIF',c:'Parcial 64%',st:'revisar'}],alerts:[{id:1,t:'Operación inusual',d:'3 adelantos al máximo en 2 días. Retail Sur.',st:'abierta'},{id:2,t:'Cambio de cuenta y pedido inmediato',d:'Contact Center Lima. Posible suplantación.',st:'abierta'}]}
+}}
+
+/* ============ state ============ */
+let S=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v===1)return x}catch(e){}return BASE()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const U={view:'app',scr:'home',emp:'resumen',ops:'cartera',stack:[],draft:{amount:200,route:null,fromConfirm:false},advId:null,pin:'',pinErr:'',pinTries:0,pinCtx:'reg',reg:{dni:'45218890',cel:'987654321',err:'',hr:null},otpErr:'',bio:0,rec:0,recErr:'',sig:false,sigData:null,sigErr:'',authChk:false,resign:false,scenario:null,modal:null,qf:'todos',onb:0,onbErr:'',newN:[],editCci:false,cciErr:'',goalErr:'',reclamo:null,rtype:'Reclamo',rErr:'',altaOpen:false,altaErr:'',uErr:'',openG:{}};
+
+/* ============ helpers ============ */
+function m(n,d=2){const neg=n<-0.004;n=Math.abs(n);let [i,f]=n.toFixed(d).split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,',');return (neg?'−':'')+'S/ '+i+(d?'.'+f:'')}
+const fmtN=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cel=c=>c.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3');
+const celMask=c=>c.slice(0,3)+' *** '+c.slice(6);
+const cciMask=c=>'CCI final '+c.slice(-4);
+const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+const ic=(n,s=18,cls='')=>`<svg class="i ${cls}" width="${s}" height="${s}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const src=t=>`<span class="src">${t}</span>`;
+const pill=(t,k='pri')=>`<span class="pill ${k}">${t}</span>`;
+const stp=s=>pill(ST[s][0],ST[s][1]);
+const row=(a,b,cls='')=>`<div class="row ${cls}"><span>${a}</span><b>${b}</b></div>`;
+const err=t=>`<p class="err">${ic('alert',16)}<span>${t}</span></p>`;
+const demo=t=>`<div class="demo">${ic('info',16)}<span>${t}</span></div>`;
+const kpi=(l,v,s,cls='')=>`<div class="kpi"><small>${l}</small><b>${v}</b><span class="${cls}">${s}</span></div>`;
+function now(){S.tick=(S.tick||0)+2;const mins=10*60+20+S.tick;const h=Math.floor(mins/60)%24,mm=mins%60;const ap=h>=12?'p. m.':'a. m.';const h12=((h+11)%12)+1;return `${S.period.day} nov, ${h12}:${String(mm).padStart(2,'0')} ${ap}`}
+function log(who,msg){S.audit.unshift({t:now(),who,msg});if(S.audit.length>80)S.audit.length=80}
+function notify(t){S.notifs.unshift({t,d:now(),read:false})}
+function commit(){save();render()}
+function toast(t){const el=$('#toast');el.innerHTML=ic('check',16)+'<span>'+esc(t)+'</span>';el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2600)}
+const adv=id=>S.advances.find(a=>a.id===id);
+const lucAll=()=>S.advances.filter(a=>a.w==='lq');
+const lucAdv=()=>lucAll().filter(a=>a.status!=='anulado');
+const curAdv=()=>adv(U.advId)||lucAll()[0];
+const pendingLuc=()=>lucAdv().reduce((s,a)=>s+a.amount+a.wfee+a.rcost,0);
+const findStaff=d=>S.staff.find(s=>s.dni===d);
+const wshare=f=>S.rules.feePayer==='trabajador'?f:S.rules.feePayer==='empresa'?0:f/2;
+function calc(){const w=S.worker,r=S.rules,att=S.period.att;const worked=att.filter(x=>x==='w').length,faltas=att.filter(x=>x==='f').length;const daily=w.salary/30,earned=daily*worked,lvl=LEVELS[w.level].pct,pct=Math.min(lvl,r.pct),habil=earned*pct/100;const mine=lucAdv(),used=sum(mine,'amount');const disp=Math.max(0,Math.floor((habil-used)*100)/100);return {worked,faltas,daily,earned,lvl,pct,habil,used,disp,count:mine.length,blockFrom:r.cierre-r.corte,perDay:daily*pct/100,maxReq:Math.floor(disp)}}
+function blockReason(){const c=calc();if(S.worker.status==='cesado')return 'cese';if(S.worker.authRevoked)return 'revocada';if(S.period.day>=c.blockFrom)return 'corte';if(c.count>=S.rules.maxAdv)return 'maximo';if(c.disp<S.rules.min)return 'sin-saldo';return null}
+const guardReq=()=>{const r=blockReason();return r==='revocada'?'revocar':r};
+function routes(){const w=S.worker;const r=[{k:'yape',n:'Yape',d:cel(w.cel),eta:'Llega en segundos',cost:0,lg:'Y',c:'#742284'}];if(w.plin)r.push({k:'plin',n:'Plin',d:cel(w.cel),eta:'Llega en segundos',cost:0,lg:'P',c:'#0f8fc0'});r.push({k:'cci',n:'BCP inmediata',d:cciMask(w.cci),eta:'Llega en minutos',cost:1,lg:'',c:'#1a3a7a'},{k:'ccid',n:'BCP diferida',d:cciMask(w.cci),eta:'Siguiente día hábil',cost:0,lg:'',c:'#5b6b8f'});return r}
+const route=k=>routes().find(r=>r.k===k)||routes()[0];
+function clampDraft(){const c=calc();U.draft.amount=Math.max(S.rules.min,Math.min(U.draft.amount,Math.max(S.rules.min,c.maxReq)));if(!U.draft.route)U.draft.route=S.worker.defRoute;if(!routes().some(r=>r.k===U.draft.route))U.draft.route='yape'}
+function setDay(d){while(S.period.day<d&&S.period.day<30){S.period.day++;S.period.att.push('w')}while(S.period.day>d&&S.period.day>1){S.period.day--;S.period.att.pop()}}
+function mkAdv(a,rk,status){const f=fee(a),wf=wshare(f),rt=route(rk);S.bol=(S.bol||2231)+1;return {id:'A-'+(S.seq++),w:'lq',name:'Lucía Quispe',emp:'Agroexport Norte',amount:a,fee:f,wfee:wf,efee:f-wf,rcost:rt.cost,route:rt.k,status,day:S.period.day,time:now(),tries:1,boleta:'B001-00'+S.bol,source:S.rules.funding}}
+function addSynthetic(a){const x=mkAdv(a,'yape','desembolsado');S.advances.unshift(x);log('Lucía Quispe (app)',`Pidió ${x.id} por ${m(a)} a Yape`)}
+function payerText(){return S.rules.feePayer==='trabajador'?'La comisión la pagas tú y se descuenta junto con el adelanto.':S.rules.feePayer==='empresa'?'Tu empresa paga la comisión por ti.':'Tu empresa paga la mitad de la comisión.'}
+function sumRows(a,rk){const f=fee(a),wf=wshare(f),rc=rk?route(rk).cost:0;let h=row('Recibes',m(a));const p=S.rules.feePayer;h+=row('Comisión fija (IGV incluido)',p==='trabajador'?m(f):p==='empresa'?`<span class="strike">${m(f)}</span> ${m(0)}`:`${m(wf)} <span class="muted sm">tu parte</span>`);if(rk)h+=row('Costo de la ruta',rc?m(rc):'Sin costo');h+=row('Total a descontar el 30 nov',m(a+wf+rc),'tot');return h}
+const AUTH_TEXT=()=>`Yo, ${S.worker.name}, DNI ${S.worker.dni}, autorizo a Agroexport Norte S.A.C. a descontar de mi remuneración los adelantos que solicite en Piloto y sus comisiones, y a entregar esos montos a Piloto. Cada adelanto se descuenta en el pago del periodo en que lo pedí. Si dejo de trabajar en la empresa, el saldo pendiente se descuenta de mi liquidación. Puedo revocar esta autorización en cualquier momento desde la app. La revocación no anula los adelantos ya recibidos.`;
+const dots=()=>`<div class="dots" aria-label="${U.pin.length} de 4 dígitos">${[0,1,2,3].map(i=>`<i class="${i<U.pin.length?'f':''}"></i>`).join('')}</div>`;
+const keypad=()=>U.pinTries>=3&&U.scr==='confirmar'?`<button class="btn" data-act="forgot">Recuperar mi PIN</button>`:`<div class="kp">${['1','2','3','4','5','6','7','8','9','','0','del'].map(k=>k===''?'<span></span>':`<button data-act="kp" data-k="${k}" aria-label="${k==='del'?'Borrar':k}">${k==='del'?ic('del',22):k}</button>`).join('')}</div>`;
+const tl=items=>`<ul class="tl">${items.map(([t,s],i)=>`<li class="${s}"><span class="tn">${s==='d'?ic('check',13):s==='x'?ic('x',13):i+1}</span>${t}</li>`).join('')}</ul>`;
+function advSteps(a){const rr=RN[a.route];if(a.status==='en_proceso')return [['Solicitud aprobada','d'],['Enviando a '+rr,'c'],['Llegada confirmada','']];if(a.status==='reintentando')return [['Solicitud aprobada','d'],['Envío anterior falló','x'],[`Intento ${a.tries} de 3 en curso`,'c'],['Llegada confirmada','']];if(a.status==='anulado')return [['Solicitud aprobada','d'],['3 intentos fallidos','x'],['Adelanto anulado y disponible devuelto','d']];const s=[['Solicitud aprobada','d']];if(a.tries>1)s.push([`Llegó en el intento ${a.tries}`,'d']);else s.push(['Enviado a '+rr,'d']);s.push(['Llegada confirmada','d']);return s}
+function scnBanner(t){return U.scenario===t?`<div class="demo">${ic('info',16)}<span>Escenario de demo aplicado para mostrar este caso.</span><button class="link" data-act="reset-scn">Restaurar</button></div>`:''}
+
+/* ============ disbursement engine ============ */
+function later(id,kind,ms){setTimeout(()=>{const a=adv(id);if(!a)return;if((kind==='ok'&&a.status==='en_proceso')||(kind==='retry'&&a.status==='reintentando'))okAdv(a,'Pasarela de pagos')},ms)}
+function okAdv(a,who){a.status='desembolsado';if(a.w==='lq')notify(`Tu adelanto de ${m(a.amount)} llegó a tu ${RN[a.route]}.${a.tries>1?' Llegó en el intento '+a.tries+'.':''}`);log(who,`${a.id} desembolsado${a.tries>1?' en el intento '+a.tries:''}`);save();if(U.view==='app'&&U.scr==='proceso'&&curAdv().id===a.id)go('exito',{stack:['home']});else render()}
+function failAdv(id,who){const a=adv(id);if(!a)return;if(a.tries>=3){a.status='anulado';if(a.w==='lq')notify(`No pudimos enviar tu adelanto de ${m(a.amount)}. Lo anulamos y tu disponible volvió.`);log(who,`${a.id} anulado tras 3 intentos. Asiento de reverso`)}else{a.status='reintentando';a.tries++;a.reason='El banco destino no respondió';if(a.w==='lq'){notify(`Reintentando tu adelanto de ${m(a.amount)}. No tienes que hacer nada.`);later(a.id,'retry',5000)}log(who,`${a.id} marcado como fallido. Intento ${a.tries} programado`)}commit()}
+function createAdvance(){const x=mkAdv(U.draft.amount,U.draft.route,'en_proceso');if(S.worker.autoSave&&S.goals[0]){S.goals[0].saved+=10;x.saved=10}S.advances.unshift(x);log('Lucía Quispe (app)',`Pidió ${x.id} por ${m(x.amount)} a ${route(x.route).n}`);U.advId=x.id;save();later(x.id,'ok',4000);go('proceso',{stack:['home']})}
+
+/* ============ worker app screens ============ */
+const q=(i,l,to)=>`<button data-act="go" data-to="${to}"><span class="qi">${ic(i,18)}</span>${l}</button>`;
+function daysGrid(c){let h='';for(let i=1;i<=30;i++){const a=S.period.att[i-1];h+=`<span class="${a==='w'?'w':a==='f'?'f':''}${i===S.period.day?' t':''}${i>=c.blockFrom?' cut':''}">${i}</span>`}return h}
+const lnk=(i,l,to,right='')=>`<button class="li" data-act="go" data-to="${to}"><span class="lic">${ic(i,16)}</span><span class="lt"><b>${l}</b></span><span class="lr h">${right}${ic('chev-r',16)}</span></button>`;
+function destRow(k,n,d,en){const w=S.worker;return `<div class="li"><span class="lic">${ic(k==='cci'?'bank':'phone',16)}</span><span class="lt"><b>${n}</b><small>${d}</small></span><span class="lr h">${w.defRoute===k?pill('Predeterminada','pri'):en?`<button class="link sm" data-act="def-route" data-r="${k}">Usar por defecto</button>`:''}${k==='plin'?`<button class="link sm" data-act="plin-tg">${w.plin?'Quitar':'Activar'}</button>`:''}${k==='cci'?`<button class="link sm" data-act="cci-edit">Editar</button>`:''}</span></div>`}
+
+const APP={
+registro:{t:'Registro con DNI y celular',g:'Registro',r:()=>`
+ <h2>Activa tu adelanto de sueldo</h2>
+ <p class="lead">Ingresa tu DNI y tu celular. Revisamos si tu empresa tiene convenio con Piloto.</p>
+ <label class="fld"><span>DNI</span><input id="f-dni" inputmode="numeric" maxlength="8" value="${esc(U.reg.dni)}" autocomplete="off"></label>
+ <label class="fld"><span>Celular</span><input id="f-cel" inputmode="numeric" maxlength="9" value="${esc(U.reg.cel)}" autocomplete="off"></label>
+ ${U.reg.err?err(U.reg.err):''}
+ <label class="chk"><input type="checkbox" id="f-terms" checked>Acepto los términos del servicio y el tratamiento de mis datos personales según la Ley 29733.</label>
+ ${demo('Prueba con otro DNI de 8 dígitos para ver el caso de empresa no afiliada.')}
+ <div class="grow"></div>
+ <button class="btn" data-act="reg-send">Enviar código por SMS</button>`},
+otp:{t:'Código por SMS',g:'Registro',back:1,parent:'registro',enter(){U.otpErr=''},r:()=>`
+ <h2>Ingresa el código</h2>
+ <p class="lead">Lo enviamos por SMS al ${celMask(U.reg.cel||S.worker.cel)}. Vence en 5 minutos.</p>
+ <input class="otp" id="f-otp" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" aria-label="Código de 6 dígitos">
+ ${U.otpErr?err(U.otpErr):''}
+ ${demo('Código de demo: 123456')}
+ <button class="link" data-act="otp-resend">${ic('refresh',16)}Reenviar código</button>
+ <div class="grow"></div>
+ <button class="btn" data-act="otp-check">Verificar</button>`},
+'no-afiliada':{t:'Empresa no afiliada',g:'Registro',back:1,parent:'registro',enter(){if(findStaff(U.reg.dni))U.reg.dni='40112233'},r:()=>{const h=U.reg.hr;return `
+ <div class="bigic pri">${ic('building',32)}</div>
+ <h2 class="c">Tu empresa aún no tiene convenio</h2>
+ <p class="lead c">No encontramos el DNI ${esc(U.reg.dni)} en la planilla de una empresa afiliada. El adelanto funciona cuando tu empleador firma el convenio con Piloto.</p>
+ ${h?`<div class="card okc"><b>Listo, avisamos a ${esc(h)}</b><p class="lead sm">Enviamos una invitación a Recursos Humanos. Te mandaremos un SMS cuando tu empresa active el beneficio.</p></div>`:`
+ <label class="fld"><span>Nombre de tu empresa</span><input id="f-emp" placeholder="Ej. Textiles del Sur S.A.C."></label>
+ <label class="fld"><span>Correo de Recursos Humanos (opcional)</span><input id="f-hr" type="email" placeholder="rrhh@empresa.pe"></label>
+ <button class="btn" data-act="notify-hr">Avisar a Recursos Humanos</button>`}
+ <button class="btn ghost" data-act="go" data-to="registro">Probar con otro DNI</button>`}},
+biometria:{t:'Biometría con prueba de vida',g:'Registro',back:1,parent:'otp',enter(){if(U.bio<4)U.bio=0},r:()=>{const b=U.bio;const steps=['Mira al frente','Parpadea dos veces','Gira la cabeza a la derecha'];return `
+ <h2>Valida que eres tú</h2>
+ <p class="lead">Una selfie con prueba de vida. Comparamos tu rostro con tu foto de RENIEC.</p>
+ <div class="face ${b>0&&b<4?'run':''} ${b>=4?'done':''}">${ic(b>=4?'check':'scan',60)}</div>
+ ${tl(steps.map((s,i)=>[s,b>i+1?'d':b===i+1?'c':'']))}
+ ${b>=4?`<div class="card okc"><b>Identidad validada</b><p class="lead sm">Coincidencia con RENIEC 98.7%. Prueba de vida superada.</p></div>`:''}
+ <p class="sm muted c" style="margin-top:8px">Guardamos el resultado de la validación, no tu foto.</p>
+ <div class="grow"></div>
+ ${b>=4?`<button class="btn" data-act="go" data-to="firma">Continuar</button>`:`<button class="btn" data-act="bio-start" ${b?'disabled':''}>${b?'Validando…':'Iniciar prueba de vida'}</button>`}`}},
+firma:{t:'Firma de autorización de descuento',g:'Registro',back:1,parent:'biometria',enter(){U.sigErr=''},r:()=>`
+ <h2>Autoriza el descuento</h2>
+ <p class="lead">Tu empresa descontará de tu sueldo lo que pidas más la comisión, y se lo pagará a Piloto. Sin esta autorización no podemos darte adelantos.</p>
+ <div class="doc">${AUTH_TEXT()}</div>
+ <label class="chk"><input type="checkbox" id="f-auth" data-ch="authchk" ${U.authChk?'checked':''}>Leí y acepto la autorización de descuento por planilla. Sé que puedo revocarla.</label>
+ <div class="sig"><canvas id="sig" width="600" height="200" aria-label="Recuadro de firma"></canvas><span class="sig-h">${U.sig?'':'Firma aquí con tu dedo'}</span></div>
+ <div class="sigb"><button class="link" data-act="sig-type">${ic('pen',16)}Usar firma escrita</button><button class="link" data-act="sig-clear">Borrar firma</button></div>
+ ${U.sigErr?err(U.sigErr):''}
+ <div class="grow"></div>
+ <button class="btn" data-act="sign">Firmar y continuar</button>`},
+'pin-nuevo':{t:'Crear PIN',g:'Registro',back:1,parent:'firma',enter(){U.pin='';U.pinErr=''},r:()=>`
+ <h2>${U.pinCtx==='rec'?'Crea tu nuevo PIN':'Crea tu PIN'}</h2>
+ <p class="lead">4 dígitos. Lo usarás para confirmar cada adelanto. Evita tu fecha de nacimiento o números seguidos.</p>
+ ${dots()}
+ ${U.pinErr?err(U.pinErr):''}
+ <div class="grow"></div>
+ ${keypad()}`},
+home:{t:'Inicio y días trabajados',g:'Uso diario',nav:1,r:()=>{const c=calc(),w=S.worker,un=S.notifs.filter(n=>!n.read).length,br=blockReason();return `
+ <div class="hrow"><h2 class="m0">Hola, ${w.first}</h2><button class="iconb" data-act="go" data-to="notificaciones" aria-label="Notificaciones">${ic('bell',20)}${un?`<span class="badge">${un}</span>`:''}</button></div>
+ ${br==='cese'||br==='revocada'?`<button class="banner bad" data-act="pedir">${ic('lock',16)}<span>${br==='cese'?'Tu acceso a adelantos está cerrado por cese.':'Revocaste tu autorización de descuento.'} Ver detalle</span></button>`:''}
+ ${br==='corte'?`<button class="banner warn" data-act="go" data-to="corte">${ic('clock',16)}<span>Pedidos pausados por cierre de planilla. Ver detalle</span></button>`:''}
+ <div class="hero">
+  <span class="hl">Disponible para pedir hoy</span>
+  <div class="big">${m(c.disp)}</div>
+  <span class="hl">${c.worked} días trabajados en noviembre. Cada día suma ${m(c.perDay)}.</span>
+  <div class="days" aria-label="Días del periodo">${daysGrid(c)}</div>
+  <div class="dleg"><span><i style="background:#9ef0c9"></i>Trabajado</span><span><i style="background:#ffb3bf"></i>Falta</span><span><i class="ring"></i>Hoy</span><span><i class="dash"></i>Corte</span></div>
+ </div>
+ <button class="btn" data-act="pedir">Pedir adelanto</button>
+ <button class="link c" data-act="go" data-to="calculo">${ic('calc',16)}¿Cómo se calcula?</button>
+ <div class="quick">${q('list','Movimientos','movimientos')}${q('target','Ahorro','ahorro')}${q('award','Mi nivel','niveles')}${q('help','Ayuda','ayuda')}</div>
+ <div class="card">
+  ${row('Adelantos del periodo',`${c.count} de ${S.rules.maxAdv}`)}
+  <div class="limitbar">${Array.from({length:S.rules.maxAdv},(_,i)=>`<span class="${i<c.count?'on':''}"></span>`).join('')}</div>
+  ${row('Puedes pedir hasta el',`${c.blockFrom-1} de noviembre`)}
+  ${row('Tu sueldo llega el','30 de noviembre')}
+ </div>`}},
+calculo:{t:'¿Cómo se calcula?',g:'Uso diario',back:1,parent:'home',r:()=>{const c=calc(),r=S.rules;return `
+ <h2>¿Cómo se calcula?</h2>
+ <p class="lead">Tu disponible es la parte de tu sueldo que ya ganaste, menos lo que ya pediste este periodo.</p>
+ <div class="formula">Disponible = sueldo ÷ 30 × días trabajados × % habilitado − adelantos del periodo</div>
+ <div class="card">
+  ${row('Sueldo mensual',m(S.worker.salary))}
+  ${row('Sueldo por día (÷ 30)',m(c.daily))}
+  ${row(`Ganado: × ${c.worked} días trabajados`,m(c.earned))}
+  ${row(`Habilitado: × ${c.pct}%`,m(c.habil))}
+  ${row(`Adelantos del periodo (${c.count})`,m(-c.used))}
+  ${row('Disponible hoy',m(c.disp),'tot')}
+ </div>
+ <p class="lead sm" style="margin-top:10px">Las faltas no suman (${c.faltas} este mes). El % habilitado es el menor entre tu nivel (${c.lvl}%) y el tope que fija tu empresa (${r.pct}%).</p>
+ <h3>Comisión por adelanto</h3>
+ <div class="card">${[['Hasta S/ 100','S/ 4.00'],['Hasta S/ 300','S/ 7.00'],['Hasta S/ 500','S/ 9.00'],['Más de S/ 500','S/ 12.00']].map(x=>row(x[0],x[1])).join('')}</div>
+ <p class="lead sm" style="margin-top:8px">Comisión fija con IGV incluido. Sin intereses. ${payerText()}</p>
+ <button class="link" data-act="go" data-to="niveles">${ic('award',16)}Ver cómo subir de nivel</button>`}},
+movimientos:{t:'Movimientos',g:'Uso diario',nav:1,r:()=>{const all=lucAll(),c=calc(),act=lucAdv();const recv=sum(act,'amount'),fees=act.reduce((s,a)=>s+a.wfee+a.rcost,0),falta=c.faltas*c.daily;return `
+ <h2>Movimientos</h2>
+ <p class="lead">Periodo del 1 al 30 de noviembre</p>
+ <div class="card list">${all.length?all.map(a=>`<button class="li" data-act="det" data-id="${a.id}"><span class="lic">${ic('send',16)}</span><span class="lt"><b>Adelanto a ${RN[a.route]}</b><small>${a.time}</small></span><span class="lr"><b>${m(a.amount)}</b>${stp(a.status)}</span></button>`).join(''):'<p class="muted sm" style="padding:10px 0">Aún no tienes movimientos.</p>'}</div>
+ <div class="card"><b class="sm">Así queda tu pago del 30 nov (estimado)</b>
+  ${row('Sueldo mensual',m(S.worker.salary))}
+  ${row(`Faltas (${c.faltas} ${c.faltas===1?'día':'días'})`,m(-falta))}
+  ${row('Adelantos recibidos',m(-recv))}
+  ${row('Comisiones y costos de ruta',m(-fees))}
+  ${row('Recibirás aprox.',m(S.worker.salary-falta-recv-fees),'tot')}
+ </div>
+ <p class="sm muted" style="margin-top:8px">Antes de AFP u ONP y otros descuentos de ley. ${src('TuSueldoYa! historial, mejora: neto final claro')}</p>`}},
+detalle:{t:'Detalle de un adelanto',g:'Uso diario',back:1,parent:'movimientos',r:()=>{const a=curAdv(),f=a.fee,base=f/1.18;return `
+ <h2>Adelanto ${a.id}</h2>
+ <p class="lead">${a.time}</p>
+ <div class="card">${row('Estado',stp(a.status))}${row('Monto recibido',m(a.amount))}${row('Destino',RNO[a.route])}${row('Comisión',a.wfee===a.fee?m(a.fee):a.wfee===0?'La paga tu empresa':m(a.wfee)+' tu parte')}${row('Costo de la ruta',a.rcost?m(a.rcost):'Sin costo')}${row(a.status==='anulado'?'No se descuenta':'Se descuenta el 30 nov',m(a.status==='anulado'?0:a.amount+a.wfee+a.rcost),'tot')}</div>
+ ${tl(advSteps(a))}
+ <h3>Comprobante</h3>
+ <div class="card">
+  <div class="row"><span><b>Boleta de venta electrónica</b><br><small class="muted">Piloto S.A.C. RUC 20612345678</small></span><b class="sm">${a.boleta||'Pendiente'}</b></div>
+  ${row('Comisión por servicio de adelanto, valor de venta',m(base))}${row('IGV 18%',m(f-base))}${row('Importe total',m(f),'tot')}
+  ${a.wfee<a.fee?`<p class="sm muted" style="padding-bottom:6px">${a.wfee===0?'Emitida a nombre de tu empresa porque ella paga la comisión.':'Tu empresa paga la otra mitad en su factura.'}</p>`:''}
+ </div>
+ <button class="btn ghost" data-act="toast" data-msg="Descarga simulada del PDF">${ic('download',18)}Descargar PDF</button>
+ <button class="link c" data-act="go" data-to="ayuda">${ic('help',16)}¿Algo está mal? Escríbenos</button>`}},
+notificaciones:{t:'Notificaciones',g:'Uso diario',back:1,parent:'home',enter(){U.newN=S.notifs.map(n=>!n.read);S.notifs.forEach(n=>n.read=true);save()},r:()=>`
+ <h2>Notificaciones</h2>
+ <div class="card list">${S.notifs.map((n,i)=>`<div class="li"><span class="lic">${ic('bell',16)}</span><span class="lt"><span>${esc(n.t)}</span><small>${n.d}</small></span>${U.newN[i]?pill('Nuevo','pri'):''}</div>`).join('')}</div>
+ <p class="sm muted" style="margin-top:8px">También llegan por SMS o push, según lo que elijas en tu perfil.</p>`},
+pedir:{t:'Pedir adelanto',g:'Pedir adelanto',back:1,nav:1,parent:'home',guard:guardReq,enter(){clampDraft()},r:()=>{const c=calc(),a=U.draft.amount,min=S.rules.min,max=Math.max(min,c.maxReq);const chips=[50,100,200,300,500].filter(x=>x>=min&&x<max);return `
+ <h2>¿Cuánto necesitas?</h2>
+ <p class="lead">Puedes pedir entre ${m(min,0)} y ${m(c.disp)}.</p>
+ <div class="amount" id="p-amt">${m(a,0)}</div>
+ <input type="range" id="p-rng" min="${min}" max="${max}" step="5" value="${a}" data-on="amt" aria-label="Monto del adelanto">
+ <div class="rlab"><span>${m(min,0)}</span><span>${m(max,0)}</span></div>
+ <div class="chips">${chips.map(x=>`<button class="${x===a?'on':''}" data-act="amt" data-a="${x}">${m(x,0)}</button>`).join('')}<button class="${a===max?'on':''}" data-act="amt" data-a="${max}">Todo</button></div>
+ <div class="card" id="p-sum">${sumRows(a,null)}</div>
+ <p class="sm muted" style="margin-top:8px">Sin intereses. Ves el total antes de confirmar. ${src('Rain, DailyPay')}</p>
+ <div class="grow"></div>
+ <button class="btn" data-act="go" data-to="destino">Elegir dónde recibirlo</button>`}},
+destino:{t:'Elegir destino',g:'Pedir adelanto',back:1,parent:'pedir',guard:guardReq,enter(){clampDraft()},r:()=>`
+ <h2>¿Dónde lo recibes?</h2>
+ <p class="lead">Cada ruta tiene su tiempo y su costo. Yape y Plin no cuestan nada.</p>
+ ${routes().map(r=>`<button class="dest ${U.draft.route===r.k?'on':''}" data-act="route" data-r="${r.k}"><span class="lg" style="background:${r.c}">${r.lg||ic('bank',18)}</span><span class="dt"><b>${r.n}</b><small>${r.d}</small></span><span class="dc"><b>${r.cost?'+ '+m(r.cost):'Sin costo'}</b><small>${r.eta}</small></span></button>`).join('')}
+ <button class="link" data-act="go" data-to="perfil">${ic('settings',16)}Administrar cuentas de destino</button>
+ <div class="card">${sumRows(U.draft.amount,U.draft.route)}</div>
+ <div class="grow"></div>
+ <button class="btn" data-act="go" data-to="confirmar">Continuar</button>`},
+confirmar:{t:'Confirmar con PIN',g:'Pedir adelanto',back:1,parent:'destino',guard:guardReq,enter(){clampDraft();U.pin='';U.pinErr=''},r:()=>{const a=U.draft.amount,r=route(U.draft.route),c=calc(),wf=wshare(fee(a));return `
+ <h2>Confirma tu adelanto</h2>
+ <div class="card">${row('Recibes',m(a))}${row('Destino',r.n)}${row('Total a descontar el 30 nov',m(a+wf+r.cost),'tot')}${row('Disponible después',m(Math.max(0,c.disp-a)))}</div>
+ <p class="sm muted" style="margin-top:8px">Se descuenta según la autorización que firmaste el ${S.worker.signedOn}.</p>
+ <p class="c" style="margin-top:12px;font-weight:600">Ingresa tu PIN</p>
+ ${dots()}
+ ${U.pinErr?err(U.pinErr):''}
+ ${keypad()}
+ <div class="split"><span class="sm muted">PIN de demo: ${S.worker.pin}</span><button class="link" data-act="forgot">Olvidé mi PIN</button></div>`}},
+proceso:{t:'Desembolso en proceso y reintento',g:'Pedir adelanto',r:()=>{const a=curAdv(),rr=RN[a.route],st=a.status;
+ const head=st==='en_proceso'?`<div class="bigic pri">${ic('refresh',32,'spin')}</div><h2 class="c">Enviando tu adelanto</h2><p class="lead c">${m(a.amount)} a tu ${rr}. Suele tardar unos segundos.</p>`
+ :st==='reintentando'?`<div class="bigic warn">${ic('refresh',32,'spin')}</div><h2 class="c">Reintentando el envío</h2><p class="lead c">${a.reason||'El destino no respondió'}. Lo intentamos de nuevo automáticamente. Intento ${a.tries} de 3. No tienes que hacer nada y no se cobra dos veces.</p>`
+ :st==='desembolsado'?`<div class="bigic ok">${ic('check',32)}</div><h2 class="c">Tu adelanto llegó</h2><p class="lead c">${m(a.amount)} en tu ${rr}.</p>`
+ :`<div class="bigic bad">${ic('x',32)}</div><h2 class="c">No pudimos enviarlo</h2><p class="lead c">Tras 3 intentos el destino no respondió. Anulamos el adelanto y tu disponible volvió. No se descontará nada.</p>`;
+ return `${head}${tl(advSteps(a))}
+ <div class="card">${row('Adelanto',a.id)}${row('Estado',stp(st))}${row('Intentos',a.tries+' de 3')}</div>
+ ${st==='en_proceso'?`<button class="link c" data-act="sim-fail" data-id="${a.id}">${ic('alert',16)}Simular fallo del banco destino</button>`:''}
+ <div class="grow"></div>
+ ${st==='desembolsado'?`<button class="btn" data-act="go" data-to="exito">Continuar</button>`:''}
+ <button class="btn ghost" data-act="home">Volver al inicio</button>`}},
+exito:{t:'Éxito con oferta de ahorro',g:'Pedir adelanto',guard:()=>curAdv().status!=='desembolsado'?'proceso':null,r:()=>{const a=curAdv(),c=calc(),g=S.goals[0];return `
+ <div class="bigic ok">${ic('check',34)}</div>
+ <h2 class="c">Listo, ${S.worker.first}</h2>
+ <p class="lead c">Enviamos <b>${m(a.amount)}</b> a tu ${RN[a.route]}.${a.tries>1?' Llegó en el intento '+a.tries+'.':' Llegó en 4 segundos.'}</p>
+ <div class="card">
+  ${row('Se descontará el 30 nov',m(a.amount+a.wfee+a.rcost))}
+  ${row('Disponible restante',m(c.disp))}
+  <button class="row rowb" data-act="det" data-id="${a.id}"><span>Comprobante</span><b class="pri">Boleta ${a.boleta}${ic('chev-r',16)}</b></button>
+ </div>
+ ${g&&!a.saved&&!a.noSave?`<div class="card okc"><b>¿Guardas S/ 10 en tu meta?</b><p class="lead sm">Lo pasamos de tu ${RN[a.route]} a tu meta “${esc(g.name)}”. Puedes sacarlo cuando quieras.</p><div class="split"><button class="btn okb sm" data-act="save-offer" data-id="${a.id}">Sí, guardar S/ 10</button><button class="btn ghost sm" data-act="no-save" data-id="${a.id}">Ahora no</button></div></div>`:a.saved&&g?`<div class="card okc"><b>Guardaste ${m(a.saved)} en “${esc(g.name)}”</b></div>`:''}
+ <div class="grow"></div>
+ <button class="btn ghost" data-act="home">Volver al inicio</button>`}},
+'sin-saldo':{t:'Sin saldo disponible',g:'Casos de bloqueo',back:1,parent:'home',enter(){const c=calc();if(c.disp>=S.rules.min){addSynthetic(Math.floor(c.disp));U.scenario='sin-saldo';save()}},r:()=>{const c=calc(),min=S.rules.min,need=Math.max(0,min-c.disp),days=c.perDay>0?Math.ceil(need/c.perDay):0;return `
+ ${scnBanner('sin-saldo')}
+ <div class="bigic pri">${ic('wallet',32)}</div>
+ <h2 class="c">Aún no tienes saldo para pedir</h2>
+ <p class="lead c">${c.disp>0?`Tu disponible es ${m(c.disp)} y el mínimo por adelanto es ${m(min)}.`:'Ya pediste todo lo que ganaste hasta hoy.'} Cada día trabajado suma ${m(c.perDay)}.</p>
+ <div class="card">${row('Disponible hoy',m(c.disp))}${row('Monto mínimo',m(min))}${row('Podrás pedir de nuevo',days<=0?'Hoy':days===1?'Mañana':`En ${days} días trabajados`,'tot')}</div>
+ <button class="link c" data-act="go" data-to="calculo">${ic('calc',16)}Ver cómo se calcula</button>
+ <div class="grow"></div>
+ <button class="btn ghost" data-act="home">Volver al inicio</button>`}},
+corte:{t:'Bloqueado por ventana de corte',g:'Casos de bloqueo',back:1,parent:'home',enter(){const c=calc();if(S.period.day<c.blockFrom){setDay(c.blockFrom);U.scenario='corte';log('Demo','Escenario: día '+S.period.day+' del periodo');save()}},r:()=>{const c=calc(),r=S.rules;let cal='';for(let d=Math.max(1,c.blockFrom-6);d<=30;d++)cal+=`<span class="${d>=c.blockFrom&&d<30?'blk':''}${d===r.cierre?' cie':''}${d===S.period.day?' t':''}${d===30?' pay':''}">${d}</span>`;return `
+ ${scnBanner('corte')}
+ <div class="bigic warn">${ic('clock',32)}</div>
+ <h2 class="c">Pedidos pausados por cierre de planilla</h2>
+ <p class="lead c">Tu empresa cierra la planilla el ${r.cierre} de noviembre. Desde el día ${c.blockFrom} y hasta tu pago no se aceptan pedidos, para que el descuento salga completo en tu boleta.</p>
+ <div class="cal">${cal}</div>
+ <div class="dleg dk"><span><i class="blk"></i>Sin pedidos</span><span><i class="cie"></i>Cierre</span><span><i class="pay"></i>Pago</span></div>
+ <div class="card">${row('Hoy es','día '+S.period.day)}${row('Tu sueldo llega el','30 de noviembre')}${row('Vuelves a pedir desde el','1 de diciembre','tot')}</div>
+ <div class="grow"></div>
+ <button class="btn ghost" data-act="go" data-to="movimientos">Ver mis movimientos</button>
+ <button class="btn" data-act="home">Volver al inicio</button>`}},
+maximo:{t:'Bloqueado por máximo de adelantos',g:'Casos de bloqueo',back:1,parent:'home',enter(){const c=calc();if(c.count<S.rules.maxAdv){let n=S.rules.maxAdv-c.count;while(n-->0)addSynthetic(50);U.scenario='maximo';save()}},r:()=>{const c=calc(),mx=S.rules.maxAdv;return `
+ ${scnBanner('maximo')}
+ <div class="bigic pri">${ic('lock',32)}</div>
+ <h2 class="c">Llegaste al máximo de adelantos</h2>
+ <p class="lead c">Tu empresa permite ${mx} adelantos por periodo. Ya usaste ${c.count}. El límite te protege de llegar sin sueldo a fin de mes.</p>
+ <div class="card">${row('Adelantos usados',`${c.count} de ${mx}`)}<div class="limitbar">${Array.from({length:mx},(_,i)=>`<span class="${i<c.count?'on':''}"></span>`).join('')}</div>${row('Disponible que sigue ganado',m(c.disp))}${row('Se reinicia el','1 de diciembre','tot')}</div>
+ <div class="card list">${lucAdv().slice(0,4).map(a=>`<button class="li" data-act="det" data-id="${a.id}"><span class="lt"><b>${m(a.amount)} a ${RN[a.route]}</b><small>${a.time}</small></span>${ic('chev-r',16)}</button>`).join('')}</div>
+ <div class="grow"></div>
+ <button class="btn ghost" data-act="home">Volver al inicio</button>`}},
+cese:{t:'Bloqueado por cese',g:'Casos de bloqueo',back:1,parent:'home',enter(){if(S.worker.status!=='cesado'){S.worker.status='cesado';S.worker.ceseDay=S.period.day;log('Agroexport Norte (portal)','Registró el cese de Lucía Quispe');notify('Agroexport Norte registró tu cese. Ya no puedes pedir adelantos.');U.scenario='cese';save()}},r:()=>`
+ ${scnBanner('cese')}
+ <div class="bigic bad">${ic('ban',32)}</div>
+ <h2 class="c">Tu acceso a adelantos está cerrado</h2>
+ <p class="lead c">Agroexport Norte registró tu cese el ${S.worker.ceseDay||S.period.day} de noviembre. Desde ese momento no puedes pedir adelantos.</p>
+ <div class="card">${row('Saldo pendiente',m(pendingLuc()))}${row('Se descuenta de','tu liquidación','tot')}</div>
+ <p class="lead sm" style="margin-top:8px">Tus movimientos y comprobantes siguen disponibles. Si crees que es un error, avisa a Recursos Humanos o escríbenos.</p>
+ <div class="grow"></div>
+ <button class="btn ghost" data-act="go" data-to="movimientos">Ver mis movimientos</button>
+ <button class="btn" data-act="go" data-to="ayuda">Ayuda y reclamos</button>`},
+'olvide-pin':{t:'Olvidé mi PIN',g:'Cuenta',back:1,parent:'perfil',enter(){U.rec=0;U.recErr=''},r:()=>{const s=U.rec,si=s<=1?s:s<4?2:3;return `
+ <h2>Recupera tu PIN</h2>
+ <p class="lead">Confirmamos que eres tú con un código y una selfie. Luego creas un PIN nuevo.</p>
+ <div class="mini">${['Código','Selfie','PIN nuevo'].map((x,i)=>`<span class="${i<si?'d':i===si?'c':''}">${i<si?ic('check',12):''}${x}</span>`).join('')}</div>
+ ${s===0?`<div class="card">${row('Enviaremos un SMS al',celMask(S.worker.cel))}</div><div class="grow"></div><button class="btn" data-act="rec-send">Enviar código</button>`:''}
+ ${s===1?`<input class="otp" id="f-rotp" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="Código de 6 dígitos">${U.recErr?err(U.recErr):''}${demo('Código de demo: 123456')}<div class="grow"></div><button class="btn" data-act="rec-otp">Verificar código</button>`:''}
+ ${s>=2?`<div class="face ${s===3?'run':''} ${s===4?'done':''}">${ic(s===4?'check':'scan',54)}</div><p class="lead c">${s===4?'Identidad confirmada.':'Mira a la cámara y parpadea.'}</p><div class="grow"></div>${s===4?`<button class="btn" data-act="rec-pin">Crear PIN nuevo</button>`:`<button class="btn" data-act="rec-selfie" ${s===3?'disabled':''}>${s===3?'Validando…':'Tomar selfie'}</button>`}`:''}`}},
+perfil:{t:'Perfil y cuentas de destino',g:'Cuenta',nav:1,r:()=>{const w=S.worker;return `
+ <div class="prof"><span class="av">LQ</span><div><h2 class="m0">${w.name}</h2><p class="muted sm">${w.cargo}, Agroexport Norte S.A.C.</p></div></div>
+ <div class="card">${row('DNI',w.dni)}${row('Celular',cel(w.cel))}${row('Sueldo registrado',m(w.salary))}${row('Estado',w.status==='cesado'?pill('Cesado','bad'):pill('Activo','ok'))}</div>
+ <p class="sm muted" style="margin-top:6px">Tus datos laborales vienen de la planilla de tu empresa. Si algo está mal, avisa a Recursos Humanos.</p>
+ <h3>Cuentas de destino</h3>
+ <div class="card list">${destRow('yape','Yape',cel(w.cel),true)}${destRow('plin','Plin',w.plin?cel(w.cel):'Desactivado',w.plin)}${destRow('cci','Cuenta BCP',cciMask(w.cci),true)}</div>
+ ${U.editCci?`<label class="fld"><span>CCI de 20 dígitos</span><input id="f-cci" inputmode="numeric" maxlength="20" value="${w.cci}"></label>${U.cciErr?err(U.cciErr):''}<div class="split"><button class="btn sm" data-act="cci-save">Guardar CCI</button><button class="btn ghost sm" data-act="cci-cancel">Cancelar</button></div>`:''}
+ <h3>Seguridad y permisos</h3>
+ <div class="card list">${lnk('lock','Cambiar PIN','olvide-pin')}${lnk('file','Autorización de descuento','revocar',w.authRevoked?pill('Revocada','bad'):pill('Vigente','ok'))}${lnk('bell','Notificaciones','notificaciones')}${lnk('help','Ayuda y reclamos','ayuda')}</div>`}},
+niveles:{t:'Niveles',g:'Cuenta',back:1,parent:'home',r:()=>{const w=S.worker,c=calc(),L=LEVELS[w.level],nx=LEVELS[w.level+1];const crit=[['No más de 2 adelantos por periodo',c.count<=2],['Sin reclamos por desconocer descuentos',true],['Una meta de ahorro activa',S.goals.length>0]];return `
+ <h2>Tu nivel</h2>
+ <p class="lead">Mientras mejor uses Piloto, mayor parte de lo ganado puedes adelantar.</p>
+ <div class="lvls">${LEVELS.map((l,i)=>`<div class="${i<=w.level?'on':''} ${i===w.level?'cur':''}"><span></span><b>${l.pct}%</b><small>${l.n}</small></div>`).join('')}</div>
+ <div class="card">${row(`${L.n}, ${L.d}`,`Hasta ${L.pct}% de lo ganado`)}${nx?`${row(`Para llegar a ${nx.n} (${nx.pct}%)`,`${w.progress} de 3 periodos`)}<div class="meter"><i style="width:${w.progress/3*100}%;background:var(--ok)"></i></div>`:'<p class="sm" style="padding:6px 0">Llegaste al nivel más alto.</p>'}</div>
+ <h3>Qué cuenta como buen uso</h3>
+ <div class="card list">${crit.map(x=>`<div class="li"><span class="lic ${x[1]?'okc':'no'}">${ic(x[1]?'check':'x',14)}</span><span class="lt">${x[0]}</span></div>`).join('')}</div>
+ <div class="info">${ic('info',16)}<span>Tu empresa fija un tope de ${S.rules.pct}%. Se usa el menor entre tu nivel y ese tope. Hoy aplica ${c.pct}%.</span></div>
+ ${nx?`<button class="btn ghost" data-act="lvl-sim">Simular un periodo con buen uso</button>`:''}`}},
+ahorro:{t:'Ahorro con metas',g:'Cuenta',nav:1,r:()=>{const tot=sum(S.goals,'saved');return `
+ <h2>Mi ahorro</h2>
+ <p class="lead">Guardar poco y seguido, sin pensarlo.</p>
+ <div class="card">${row('Total ahorrado',m(tot))}</div>
+ ${S.goals.map(g=>{const p=Math.min(100,Math.round(g.saved/g.target*100));return `<div class="card"><div class="row"><b style="text-align:left">${esc(g.name)}</b>${pill(p+'%','ok')}</div><div class="meter"><i style="width:${p}%;background:var(--ok)"></i></div><div class="row sm"><span class="muted">${m(g.saved)} de ${m(g.target)}</span><span class="muted">Meta: ${g.date}</span></div><div class="split" style="margin-bottom:6px"><button class="btn ghost sm" data-act="goal-add" data-id="${g.id}">${ic('plus',16)}Agregar S/ 10</button><button class="btn ghost sm" data-act="goal-out" data-id="${g.id}" ${g.saved<10?'disabled':''}>Retirar S/ 10</button></div></div>`}).join('')}
+ <div class="card"><div class="row"><span><b>Ahorro automático</b><br><small class="muted">Guardar S/ 10 de cada adelanto en tu primera meta</small></span><label class="switch"><input type="checkbox" data-ch="autosave" ${S.worker.autoSave?'checked':''} aria-label="Ahorro automático"><span class="tg"></span></label></div></div>
+ <h3>Nueva meta</h3>
+ <label class="fld"><span>Nombre</span><input id="f-gn" placeholder="Ej. Pasajes de fin de año"></label>
+ <label class="fld"><span>Monto meta en soles</span><input id="f-gt" inputmode="numeric" placeholder="300"></label>
+ ${U.goalErr?err(U.goalErr):''}
+ <button class="btn ghost" data-act="goal-new">Crear meta</button>
+ <p class="sm muted" style="margin-top:8px">El ahorro queda en una cuenta de una entidad aliada supervisada.</p>`}},
+ayuda:{t:'Ayuda y reclamos',g:'Cuenta',back:1,parent:'home',r:()=>{const mine=S.tickets.filter(t=>t.w==='lq');return `
+ <h2>Ayuda</h2>
+ <div class="faq">${FAQ.map(f=>`<details><summary>${f[0]}${ic('chev-d',16)}</summary><p>${f[1]}</p></details>`).join('')}</div>
+ <h3>Escríbenos</h3>
+ <label class="fld"><span>¿En qué te ayudamos?</span><textarea id="f-msg" placeholder="Cuéntanos qué pasó"></textarea></label>
+ ${U.tErr?err(U.tErr):''}
+ <button class="btn ghost" data-act="ticket">${ic('send',16)}Enviar a soporte</button>
+ ${mine.length?`<div class="card list">${mine.map(t=>`<div class="li"><span class="lt"><b>${t.id}, ${t.type}</b><small>${esc(t.text)}</small></span>${pill(t.status,t.status==='respondido'?'ok':'warn')}</div>`).join('')}</div>`:''}
+ <button class="card linkcard" data-act="go" data-to="reclamo"><span class="lic">${ic('book',18)}</span><span class="lt"><b>Libro de reclamaciones virtual</b><small>Registra un reclamo o una queja formal</small></span>${ic('chev-r',16)}</button>`}},
+reclamo:{t:'Libro de reclamaciones',g:'Cuenta',back:1,parent:'ayuda',r:()=>U.reclamo?`
+ <div class="bigic ok">${ic('book',30)}</div>
+ <h2 class="c">Registramos tu ${U.reclamo.type.toLowerCase()}</h2>
+ <div class="card">${row('Código',U.reclamo.id)}${row('Fecha',U.reclamo.d)}${row('Respuesta máxima','15 días hábiles','tot')}</div>
+ <p class="lead sm" style="margin-top:8px">Te enviamos la constancia por SMS. Puedes ver el estado en Ayuda.</p>
+ <div class="grow"></div>
+ <button class="btn ghost" data-act="reclamo-new">Registrar otro</button>
+ <button class="btn" data-act="home">Volver al inicio</button>`:`
+ <h2>Libro de reclamaciones</h2>
+ <p class="lead">Conforme al Código de Protección y Defensa del Consumidor.</p>
+ <div class="card">${row('Proveedor','Piloto S.A.C.')}${row('Consumidor',S.worker.name)}${row('DNI',S.worker.dni)}</div>
+ <div class="fld"><span>Tipo</span><div class="seg">${['Reclamo','Queja'].map(x=>`<button class="${U.rtype===x?'on':''}" data-act="rtype" data-v="${x}">${x}</button>`).join('')}</div></div>
+ <p class="sm muted" style="margin-top:6px">${U.rtype==='Reclamo'?'Reclamo: no estás de acuerdo con el servicio.':'Queja: malestar por la atención, sin relación directa con el servicio.'}</p>
+ <label class="fld"><span>Detalle</span><textarea id="f-rd" placeholder="Qué pasó y cuándo"></textarea></label>
+ <label class="fld"><span>Pedido</span><textarea id="f-rp" placeholder="Qué solución esperas"></textarea></label>
+ ${U.rErr?err(U.rErr):''}
+ <button class="btn" data-act="reclamo-send">Enviar ${U.rtype.toLowerCase()}</button>`},
+revocar:{t:'Revocar autorización',g:'Cuenta',back:1,parent:'perfil',r:()=>{const w=S.worker;return `
+ <h2>Autorización de descuento</h2>
+ <div class="card">${row('Estado',w.authRevoked?pill('Revocada','bad'):pill('Vigente','ok'))}${row('Firmada el',w.signedOn)}${w.authRevoked?row('Revocada el',w.revokedOn):''}</div>
+ <button class="link" data-act="auth-doc">${ic('file',16)}Ver documento firmado</button>
+ <h3>Si la revocas</h3>
+ <div class="card list">
+  <div class="li"><span class="lic">${ic('lock',14)}</span><span class="lt">Ya no podrás pedir adelantos nuevos.</span></div>
+  <div class="li"><span class="lic">${ic('calc',14)}</span><span class="lt">Lo que ya recibiste (${m(pendingLuc())}) se descuenta igual el 30 nov, porque lo autorizaste al pedirlo.</span></div>
+  <div class="li"><span class="lic">${ic('bell',14)}</span><span class="lt">Tu empresa y Piloto reciben el aviso al instante.</span></div>
+ </div>
+ <div class="grow"></div>
+ ${w.authRevoked?`<button class="btn" data-act="resign">Volver a autorizar</button>`:`<button class="btn danger" data-act="revoke-ask">Revocar autorización</button>`}`}}
+};
+
+function navbar(){const s=U.scr;const M={home:['home'],pedir:['pedir','destino'],ahorro:['ahorro'],movimientos:['movimientos'],perfil:['perfil']};return `<nav class="navbar">${[['home','home','Inicio','go'],['pedir','send','Pedir','pedir'],['ahorro','target','Ahorro','go'],['movimientos','list','Movimientos','go'],['perfil','user','Perfil','go']].map(([k,i,l,a])=>`<button class="${M[k].includes(s)?'on':''}" data-act="${a}" data-to="${k}" data-root="1">${ic(i,20)}${l}</button>`).join('')}</nav>`}
+function livePanel(){const c=calc(),r=S.rules,br=blockReason();return `<aside class="live"><h3>Estado compartido</h3><p class="sm muted">Lo que leen las tres vistas en este momento.</p>
+ <div class="row"><span>Día del periodo</span><span class="stepn s"><button data-act="day" data-d="-1" aria-label="Día anterior">${ic('minus',14)}</button><b>${S.period.day} de 30</b><button data-act="day" data-d="1" aria-label="Pasar un día trabajado">${ic('plus',14)}</button></span></div>
+ ${row('Días trabajados',`${c.worked}, ${c.faltas} ${c.faltas===1?'falta':'faltas'}`)}
+ ${row('% efectivo',`${c.pct}%`)}
+ ${row('Disponible',m(c.disp))}
+ ${row('Adelantos',`${c.count} de ${r.maxAdv}`)}
+ ${row('Pedidos hasta el día',c.blockFrom-1)}
+ ${row('Comisión la paga',PAYER[r.feePayer])}
+ ${row('Fondeo',FUND[r.funding])}
+ ${row('Estado',br?pill(BR[br],'warn'):pill('Puede pedir','ok'))}
+ <div class="split"><button class="bw g s" data-act="falta">${S.period.att[S.period.day-1]==='f'?'Quitar falta de hoy':'Marcar falta hoy'}</button><button class="bw g s" data-act="day" data-d="1">Pasar un día</button></div>
+ <h3 style="margin-top:16px">Últimos eventos</h3>
+ <ul class="ev">${S.audit.slice(0,6).map(a=>`<li><b>${esc(a.who)}</b><span>${esc(a.msg)}</span><small>${a.t}</small></li>`).join('')}</ul></aside>`}
+function renderApp(){const d=APP[U.scr];return `<div class="appstage"><div class="phone"><div class="screen">
+ <div class="sbar"><span>9:41</span><span>${ic('signal',16)}${ic('battery',20)}</span></div>
+ ${d.back?`<div class="abar"><button class="backb" data-act="back">${ic('chev-l',18)}Atrás</button></div>`:''}
+ <div class="pbody" id="pbody">${d.r()}</div>
+ ${d.nav?navbar():''}
+ </div></div>${livePanel()}</div>`}
+
+/* ============ employer portal ============ */
+function lucDesc(){const a=lucAdv();return {name:'Lucía Quispe Huamán',dni:'45218890',k:a.length,amt:sum(a,'amount'),wf:a.reduce((s,x)=>s+x.wfee+x.rcost,0),ef:sum(a,'efee'),live:1}}
+const descRows=()=>[lucDesc(),...STATIC_DESC];
+function descTotals(){const t={k:0,amt:0,wf:0,ef:0};descRows().forEach(r=>{t.k+=r.k;t.amt+=r.amt;t.wf+=r.wf;t.ef+=r.ef});t.desc=t.amt+t.wf;t.users=129+(lucAdv().length?1:0);return t}
+const stepper=(steps,cur)=>`<div class="stepper">${steps.map((s,i)=>`<div class="${i<cur?'d':i===cur?'c':''}"><span class="sn">${i<cur?ic('check',14):i+1}</span>${s}</div>`).join('')}</div>`;
+const inp=(l,v,id='')=>`<label class="fld"><span>${l}</span><input ${id?`id="${id}"`:''} value="${esc(v)}"></label>`;
+const setting=(t,p,ctl)=>`<div class="setting"><div><b>${t}</b><p>${p}</p></div><div class="ctl">${ctl}</div></div>`;
+const stepn=(k,v,pre,suf='')=>`<div class="stepn"><button data-act="rule" data-k="${k}" data-d="-1" aria-label="Menos">${ic('minus',14)}</button><b>${pre}${v}${suf}</b><button data-act="rule" data-k="${k}" data-d="1" aria-label="Más">${ic('plus',14)}</button></div>`;
+const seg=(k,opts)=>`<div class="seg">${Object.entries(opts).map(([v,l])=>`<button class="${S.rules[k]===v?'on':''}" data-act="rset" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+function ruleRows(keys){const r=S.rules;const R={
+ pct:()=>setting('Porcentaje habilitado','Parte de lo ya ganado que se puede adelantar. Entre 30% y 70%.',`<div class="rngc"><input type="range" min="30" max="70" step="5" value="${r.pct}" data-on="pct" data-ch="pct" aria-label="Porcentaje habilitado"><b id="v-pct">${r.pct}%</b></div>`),
+ maxAdv:()=>setting('Máximo de adelantos por periodo','Cuántas veces puede pedir cada persona.',stepn('maxAdv',r.maxAdv,'')),
+ min:()=>setting('Monto mínimo','Monto más bajo por adelanto.',stepn('min',r.min,'S/ ')),
+ corte:()=>setting('Ventana de corte','Días antes del cierre en que no se aceptan pedidos.',stepn('corte',r.corte,'',r.corte===1?' día':' días')),
+ cierre:()=>setting('Día de cierre de planilla','Día en que se genera el archivo de descuentos.',stepn('cierre',r.cierre,'Día ')),
+ feePayer:()=>setting('Quién paga la comisión','Aplica a los adelantos nuevos. '+src('Payflow, Minu'),seg('feePayer',PAYER_S)),
+ funding:()=>setting('Fuente de fondeo','De dónde sale el dinero de los adelantos nuevos.',seg('funding',FUND_S))};
+ return keys.map(k=>R[k]()).join('')}
+function conn(k,n,lg,col,desc){const s=S.emp.conns[k];return `<div class="conn ${s==='activo'?'on':''}"><div class="ch"><span class="lgo" style="background:${col}">${lg}</span><div><b>${n}</b><br><small>${desc}</small></div></div><div class="split" style="margin-top:0">${s==='activo'?pill('Conectado','ok'):s==='conectando'?pill('Conectando…','warn'):pill('Sin conectar','mu')}${s==='conectando'?'':`<button class="bw ${s==='activo'?'g':''} s" data-act="conn" data-k="${k}" data-n="${n}">${s==='activo'?'Desconectar':'Conectar'}</button>`}</div></div>`}
+function rowErr(x,i){const r=x.rows[i];if(x.removed.includes(i))return [];const e=[];if(r.t==='DNI'&&!/^\d{8}$/.test(r.n))e.push('DNI inválido, debe tener 8 dígitos');if(r.t==='CE'&&!/^\d{9}$/.test(r.n))e.push('Carné inválido');if(!r.s)e.push('Sueldo vacío');const j=x.rows.findIndex((o,k)=>k<i&&!x.removed.includes(k)&&o.n===r.n);if(j>-1)e.push('Duplicado de la fila '+(j+2));if(!/^9\d{8}$/.test(r.c))e.push('Celular debe tener 9 dígitos');return e}
+function xlsTable(x){if(x.busy)return `<div class="drop">${ic('refresh',22,'spin')}<b>Validando ${x.file}</b><small>Revisando 415 filas</small></div>`;const errs=x.rows.map((_,i)=>rowErr(x,i));const bad=errs.filter(e=>e.length).length,valid=x.rows.length-bad-x.removed.length;return `
+ <div class="xsum"><b>${x.file}</b><span class="muted">Subido ${x.when}. 415 filas, se muestran 8.</span><span class="sp"></span>${bad?pill(bad+' con errores','bad'):pill('Sin errores','ok')}${pill(valid+' válidas','ok')}${x.imported?pill('Importado','pri'):''}</div>
+ <div class="tw"><table><tr><th>Fila</th><th>Documento</th><th>Celular</th><th class="n">Sueldo</th><th class="n">% máx.</th><th>Inicio</th><th>Validación</th></tr>
+ ${x.rows.map((r,i)=>{const e=errs[i],rm=x.removed.includes(i);const bn=e.some(s=>s.startsWith('DNI')||s.startsWith('Carné')||s.startsWith('Duplicado')),bs=e.includes('Sueldo vacío'),bc=e.some(s=>s.startsWith('Celular'));return `<tr class="${rm?'rm':e.length?'er':''}"><td>${i+2}</td><td class="${bn?'bad':''}">${r.t} ${r.n}</td><td class="${bc?'bad':''}">${r.c}</td><td class="n ${bs?'bad':''}">${r.s||'vacío'}</td><td class="n">${r.p}%</td><td>${r.i}</td><td class="wr">${rm?'<span class="muted sm">Fila quitada</span>':e.length?`<div class="acts" style="justify-content:flex-start;align-items:center"><span class="emsg">${ic('alert',14)}${e[0]}</span><button class="bw g s" data-act="xls-fix" data-i="${i}">${e[0].startsWith('Duplicado')?'Quitar fila':'Corregir'}</button></div>`:`<span class="okmsg">${ic('check',14)}OK</span>`}</td></tr>`}).join('')}</table></div>
+ <div class="pact"><button class="bw" data-act="xls-import" ${x.imported?'disabled':''}>Importar ${valid} filas válidas</button><button class="bw g" data-act="toast" data-msg="Descarga simulada del reporte de errores">${ic('download',16)}Descargar errores</button><button class="bw g" data-act="xls-up">${ic('upload',16)}Subir otro archivo</button></div>`}
+function empConvenio(){const s=U.onb,r=S.rules;const steps=['Datos de la empresa','Reglas iniciales','Firma digital'];return `
+ <h1>Onboarding de convenio</h1>
+ <p class="sub">Así se suma una empresa nueva. Agroexport Norte lo completó el 1 de septiembre de 2026. Puedes recorrerlo de nuevo.</p>
+ ${stepper(steps,s)}
+ <div class="panel">${s===0?`<h3>Datos de la empresa</h3>
+  <div class="fgrid">${inp('RUC','20601234567')}${inp('Razón social','Agroexport Norte S.A.C.')}${inp('Rubro','Agroexportación')}${inp('Trabajadores en planilla','412')}${inp('Contacto de RR.HH.','Patricia Linares')}${inp('Correo','plinares@agroexportnorte.pe')}</div>
+  <div class="pact"><button class="bw" data-act="onb" data-s="1">Continuar</button></div>`
+ :s===1?`<h3>Reglas iniciales</h3><p class="sm" style="margin-bottom:6px">Quedan activas al firmar. Se pueden cambiar después en Reglas.</p>${ruleRows(['pct','maxAdv','feePayer','funding'])}
+  <div class="pact"><button class="bw g" data-act="onb" data-s="0">Atrás</button><button class="bw" data-act="onb" data-s="2">Continuar</button></div>`
+ :s===2?`<h3>Firma digital del convenio</h3>
+  <div class="doc" style="max-height:none">Convenio de adelanto de remuneraciones entre Agroexport Norte S.A.C. y Piloto S.A.C. La empresa pone a disposición de sus trabajadores el adelanto de la parte ya ganada de su sueldo, envía la planilla y la asistencia, descuenta en planilla los montos autorizados por cada trabajador y los transfiere a Piloto en la fecha de pago. Reglas iniciales: ${r.pct}% habilitado, ${r.maxAdv} adelantos por periodo, comisión a cargo de ${PAYER[r.feePayer].toLowerCase()}, fondeo con ${FUND[r.funding].toLowerCase()}.</div>
+  <div class="fgrid">${inp('Firmante','Ricardo Paredes Soto')}${inp('Cargo','Gerente General')}</div>
+  <label class="chk"><input type="checkbox" id="f-pod">Declaro que tengo poderes vigentes para firmar en nombre de la empresa.</label>
+  ${U.onbErr?err(U.onbErr):''}
+  <div class="pact"><button class="bw g" data-act="onb" data-s="1">Atrás</button><button class="bw" data-act="onb-sign">${ic('pen',16)}Firmar con certificado digital</button></div>`
+ :`<div class="done-w"><div class="bigic ok">${ic('check',30)}</div><h3>Convenio activo</h3><p class="sm">Firmado por Ricardo Paredes Soto con certificado digital. Siguiente paso: conectar la planilla.</p><div class="pact c"><a class="bw" href="#emp:planilla">Conectar planilla</a><button class="bw g" data-act="onb" data-s="0">Ver de nuevo</button></div></div>`}</div>`}
+function empResumen(){const t=descTotals(),ces=S.worker.status==='cesado',x=S.emp.excel;const bad=x&&!x.busy?x.rows.filter((_,i)=>rowErr(x,i).length).length:0;const al=[];
+ if(bad)al.push(['var(--bad)',`${bad} filas con errores en la última carga`,'Corrígelas en Conexión de planilla.','#emp:planilla']);
+ if(ces)al.push(['var(--bad)','Cese de Lucía Quispe registrado',`Saldo pendiente ${m(pendingLuc())} va a su liquidación.`,'#emp:altas']);
+ if(S.worker.authRevoked)al.push(['var(--warn)','Lucía Quispe revocó su autorización','Lo ya recibido se descuenta igual el 30 nov.','#emp:descuentos']);
+ al.push(['var(--pri)',`Cierre de planilla el ${S.rules.cierre} de noviembre`,'El archivo de descuentos se genera ese día.','#emp:descuentos']);
+ al.push(['var(--ok)','Octubre conciliado','S/ 44,310 recibidos el 31 oct. Sin diferencias.','#emp:facturas']);
+ const recent=S.advances.filter(a=>a.emp==='Agroexport Norte').slice(0,4);
+ return `<h1>Resumen de noviembre</h1><p class="sub">Beneficio activo desde el 1 de septiembre de 2026. Periodo del 1 al 30, hoy es día ${S.period.day}.</p>
+ <div class="kpis">${kpi('Trabajadores habilitados',fmtN(412-(ces?1:0)),'Desde la última carga')}${kpi('Usaron el beneficio',t.users,Math.round(t.users/412*100)+'% del total')}${kpi('Adelantado este periodo',m(t.amt,0),'Promedio '+m(t.amt/t.k,0)+' por adelanto')}${kpi('A descontar el 30 nov',m(t.desc,0),'Incluye comisiones del trabajador')}</div>
+ <div class="grid2"><div class="panel"><h3>Adelantos por semana ${src('DailyPay, reportes')}</h3><div class="bars"><div style="height:38%" data-l="S1"></div><div style="height:52%" data-l="S2"></div><div style="height:46%" data-l="S3"></div><div class="hi" style="height:80%" data-l="S4"></div><div style="height:62%" data-l="S5"></div><div style="height:58%" data-l="S6"></div><div style="height:70%" data-l="S7"></div><div class="hi" style="height:92%" data-l="S8"></div></div><p class="sm muted">Los picos coinciden con fin de mes e inicio de clases.</p></div>
+ <div class="panel"><h3>Pendientes</h3>${al.map(a=>`<a class="alert" href="${a[3]}"><span class="dot" style="background:${a[0]}"></span><div><b>${a[1]}</b>${a[2]}</div></a>`).join('')}</div></div>
+ <div class="panel"><h3>Últimos adelantos de tu planilla <a class="bw g s" href="#emp:descuentos">Ver descuentos</a></h3><div class="tw"><table><tr><th>Adelanto</th><th>Trabajador</th><th class="n">Monto</th><th>Estado</th><th>Fecha</th></tr>${recent.map(a=>`<tr class="${a.w==='lq'?'hl':''}"><td>${a.id}</td><td>${a.name}</td><td class="n">${m(a.amount)}</td><td>${stp(a.status)}</td><td>${a.time}</td></tr>`).join('')}</table></div></div>`}
+function empPlanilla(){const x=S.emp.excel;return `<h1>Conexión de planilla</h1><p class="sub">Altas, bajas, sueldos y asistencia. Sin estos datos no hay cálculo de disponible.</p>
+ <div class="panel"><h3>Carga por Excel ${src('TuSueldoYa! portal empresa')}</h3>
+  <div class="cols">${COLS.map(c=>`<code>${c}</code>`).join('')}</div>
+  ${x?xlsTable(x):`<button class="drop" data-act="xls-up">${ic('upload',22)}<b>Subir planilla_noviembre.xlsx</b><small>Simulado. Se validan las filas antes de importar.</small></button>`}
+ </div>
+ <div class="panel"><h3>Conectar software de planilla ${src('Payflow con Ofisis')}</h3>
+  <div class="int">${conn('ofisis','Ofisis','Of','#0f6db3','Sincroniza cada noche por API')}${conn('buk','Buk','Bk','#e0474c','Sincroniza cada noche por API')}${conn('excel','Excel','XLS','#1d7a46','Carga manual cada periodo')}</div>
+ </div>`}
+function empAltas(){const rows=S.staff.map(s=>{const isL=s.id==='lq';const st=isL?S.worker.status:s.st;const pend=isL?pendingLuc():s.pend;return `<tr class="${isL?'hl':''}"><td>${s.name}</td><td>${s.dni}</td><td>${s.cargo}</td><td class="n">${m(s.sal,0)}</td><td>${st==='cesado'?pill('Cesado','bad'):s.nuevo?pill('Alta nueva','pri'):pill('Activo','ok')}</td><td class="n">${m(pend)}</td><td class="n">${st==='cesado'?`<button class="bw g s" data-act="reactivar" data-dni="${s.dni}">Reactivar</button>`:`<button class="bw d s" data-act="baja-ask" data-dni="${s.dni}">Dar de baja</button>`}</td></tr>`}).join('');
+ return `<h1>Altas y bajas</h1><p class="sub">Dar de baja bloquea los adelantos de esa persona al instante. Lo pendiente se descuenta en su liquidación.</p>
+ <div class="panel"><h3><span>Trabajadores <span class="muted sm" style="font-weight:500">412 en planilla, se muestran ${S.staff.length}</span></span><button class="bw g s" data-act="alta-open">${ic('plus',14)}Agregar alta</button></h3>
+ ${U.altaOpen?`<div class="inv" style="margin:0 0 12px"><label class="fld"><span>DNI</span><input id="f-adni" inputmode="numeric" maxlength="8" placeholder="8 dígitos"></label><label class="fld"><span>Nombre completo</span><input id="f-anom"></label><label class="fld"><span>Sueldo (S/)</span><input id="f-asal" inputmode="numeric" placeholder="1500"></label><button class="bw" data-act="alta-save">Registrar alta</button><button class="bw g" data-act="alta-cancel">Cancelar</button></div>${U.altaErr?err(U.altaErr):''}`:''}
+ <div class="tw"><table><tr><th>Trabajador</th><th>DNI</th><th>Cargo</th><th class="n">Sueldo</th><th>Estado</th><th class="n">Pendiente</th><th></th></tr>${rows}</table></div></div>`}
+function empReglas(){const c=calc(),L=LEVELS[S.worker.level];return `<h1>Reglas del beneficio</h1><p class="sub">La empresa decide los límites. Cada cambio se aplica al instante en la app y en la consola. Los adelantos ya hechos no cambian.</p>
+ <div class="grid2"><div class="panel">${ruleRows(['pct','maxAdv','min','corte','cierre','feePayer','funding'])}</div>
+ <div class="panel prev"><h3>Así lo ve Lucía ahora</h3>
+  ${row('Disponible',`<span id="pv-disp">${m(c.disp)}</span>`)}
+  ${row('% efectivo',`<span id="pv-pct">${c.pct}%</span>`)}
+  ${row('Puede pedir',`${m(S.rules.min,0)} a ${m(Math.max(S.rules.min,c.maxReq),0)}`)}
+  ${row('Adelantos',`${c.count} de ${S.rules.maxAdv}`)}
+  ${row('Pedidos hasta el día',c.blockFrom-1)}
+  ${row('Comisión de un adelanto de S/ 200',`${m(wshare(7))} trabajador, ${m(7-wshare(7))} empresa`)}
+  ${row('Fondeo de nuevos adelantos',FUND[S.rules.funding])}
+  <p class="sm muted" style="margin:8px 0 10px">El % efectivo es el menor entre el nivel de cada trabajador y este tope. Lucía está en ${L.n} (${L.pct}%).</p>
+  <a class="bw g" href="#app:home">${ic('phone',16)}Abrir la app de Lucía</a>
+ </div></div>`}
+function empDesc(){const t=descTotals(),cy=S.emp.cycle,r=S.rules;const steps=['Cierre del periodo','Archivo de descuentos','Pago de la empresa','Conciliación'];let act='';
+ if(cy===0)act=`<p>El periodo cierra el ${r.cierre} de noviembre. Hasta entonces cada adelanto nuevo se suma a esta tabla en vivo. Los pedidos se pausan desde el día ${r.cierre-r.corte}.</p><div class="pact"><button class="bw" data-act="cyc" data-s="1">Simular cierre del día ${r.cierre}</button></div>`;
+ if(cy===1)act=`<p>Archivo listo con 130 trabajadores y ${m(t.desc)} a descontar.</p><div class="pact"><button class="bw g" data-act="file-prev">${ic('download',16)}Ver y descargar archivo</button><button class="bw" data-act="cyc" data-s="2">${S.emp.conns.ofisis==='activo'?'Enviar a Ofisis':'Marcar como cargado en planilla'}</button></div>`;
+ if(cy===2)act=`<p>Después del pago del 30, transfiere a Piloto lo descontado.</p><div class="payrow"><label class="fld"><span>Monto transferido en soles</span><input id="f-pay" inputmode="decimal" value="${t.desc.toFixed(2)}"></label><button class="bw" data-act="pay">Registrar pago</button></div><p class="sm muted" style="margin-top:6px">Cambia el monto para ver cómo aparece una diferencia en conciliación.</p>`;
+ if(cy===3){const d=S.emp.paid-t.desc;act=Math.abs(d)<0.005?`<div class="okline">${ic('check',16)}Recibido ${m(S.emp.paid)}. Sin diferencias.</div><div class="pact"><button class="bw" data-act="cyc" data-s="4">Cerrar conciliación</button></div>`:`<div class="warnline">${ic('alert',16)}Recibido ${m(S.emp.paid)}. Diferencia de ${m(d)}. Piloto la revisa con tu equipo de Finanzas.</div><div class="pact"><a class="bw g" href="#ops:conciliacion">Ver en la consola de operaciones</a><button class="bw" data-act="cyc" data-s="2">Corregir pago</button></div>`}
+ if(cy===4)act=`<div class="okline">${ic('check',16)}Noviembre conciliado.</div><div class="pact"><button class="bw g" data-act="cyc" data-s="0">Reiniciar ciclo</button></div>`;
+ return `<h1>Descuentos del periodo</h1><p class="sub">Noviembre 2026. Así se cierra el periodo sin correos ni hojas de cálculo.</p>
+ ${stepper(steps,cy)}
+ <div class="panel"><h3>${cy<4?'Paso '+(cy+1)+': '+steps[cy]:'Periodo cerrado'}</h3>${act}</div>
+ <div class="panel"><h3>Detalle por trabajador <span class="muted sm" style="font-weight:500">Se actualiza con cada adelanto</span></h3><div class="tw"><table>
+ <tr><th>Trabajador</th><th>DNI</th><th class="n">Adelantos</th><th class="n">Monto</th><th class="n">Comisión trabajador</th><th class="n">Comisión empresa</th><th class="n">A descontar</th></tr>
+ ${descRows().map(x=>`<tr class="${x.live?'hl':''}"><td>${x.name}${x.live?' '+pill('En vivo','pri'):''}</td><td>${x.dni}</td><td class="n">${x.k}</td><td class="n">${m(x.amt)}</td><td class="n">${m(x.wf)}</td><td class="n">${m(x.ef)}</td><td class="n"><b>${m(x.amt+x.wf)}</b></td></tr>`).join('')}
+ <tr class="tot"><td>Total</td><td></td><td class="n">${t.k}</td><td class="n">${m(t.amt)}</td><td class="n">${m(t.wf)}</td><td class="n">${m(t.ef)}</td><td class="n">${m(t.desc)}</td></tr></table></div>
+ <p class="sm muted" style="margin-top:8px">La comisión a cargo de la empresa no se descuenta al trabajador. Se factura aparte en Facturas.</p></div>`}
+function empFact(){const t=descTotals(),cur=t.ef;return `<h1>Facturas</h1><p class="sub">Piloto factura a la empresa solo la comisión que la empresa decidió asumir.</p>
+ <div class="panel"><div class="tw"><table><tr><th>Número</th><th>Periodo</th><th>Concepto</th><th class="n">Importe</th><th>Estado</th><th></th></tr>
+ <tr class="hl"><td>${cur>0?'F001-000671':'No aplica'}</td><td>Noviembre 2026</td><td class="wr">Comisiones asumidas por la empresa</td><td class="n">${m(cur)}</td><td>${cur>0?pill('Se emite el 30 nov','pri'):pill('Sin cargo','ok')}</td><td class="n">${cur>0?`<button class="bw g s" data-act="inv" data-i="nov">Ver</button>`:''}</td></tr>
+ <tr><td>F001-000538</td><td>Octubre 2026</td><td>Comisiones asumidas por la empresa, 50%</td><td class="n">${m(905)}</td><td>${pill('Pagada','ok')}</td><td class="n"><button class="bw g s" data-act="inv" data-i="oct">Ver</button></td></tr>
+ <tr><td>F001-000412</td><td>Septiembre 2026</td><td>Comisiones asumidas por la empresa, 50%</td><td class="n">${m(812)}</td><td>${pill('Pagada','ok')}</td><td class="n"><button class="bw g s" data-act="inv" data-i="sep">Ver</button></td></tr></table></div>
+ <p class="sm muted" style="margin-top:10px">${S.rules.feePayer==='trabajador'?'Este periodo la comisión la paga cada trabajador. Si no hay comisiones a cargo de la empresa, no se emite factura.':'La factura de noviembre crece con cada adelanto nuevo.'} Cambia quién paga en <a class="pri" href="#emp:reglas">Reglas</a>.</p></div>`}
+function empBien(){return `<h1>Bienestar</h1><p class="sub">Datos agregados. Nunca se muestra qué pidió cada persona ni sus metas de ahorro.</p>
+ <div class="kpis">${kpi('Rotación mensual de usuarios','2.1%','vs 3.4% de no usuarios')}${kpi('Personas que ahorran','58','S/ 9,840 en metas')}${kpi('Satisfacción','4.7 de 5','212 respuestas')}${kpi('Préstamos informales evitados','S/ 31k aprox.','Estimado por encuesta')}</div>
+ <div class="grid2"><div class="panel"><h3>Para qué usan el adelanto</h3><div class="stack"><div style="background:#4b36d6;width:34%">Comida 34%</div><div style="background:#7c6cf0;width:22%">Salud 22%</div><div style="background:#12a26b;width:18%">Educación 18%</div><div style="background:#e48a00;width:14%">Transporte</div><div style="background:#8a87a3;width:12%">Otros</div></div><p class="sm muted">Encuesta opcional dentro de la app. Transporte 14%, otros 12%.</p></div>
+ <div class="panel"><h3>Uso por área</h3><div class="tw"><table><tr><th>Área</th><th class="n">Personas</th><th class="n">Usan</th><th class="n">Promedio</th></tr><tr><td>Empaque</td><td class="n">168</td><td class="n">41%</td><td class="n">S/ 182</td></tr><tr><td>Campo</td><td class="n">152</td><td class="n">29%</td><td class="n">S/ 196</td></tr><tr><td>Almacén</td><td class="n">64</td><td class="n">25%</td><td class="n">S/ 170</td></tr><tr><td>Administración</td><td class="n">22</td><td class="n">18%</td><td class="n">S/ 240</td></tr><tr><td class="muted">Transporte</td><td class="muted wr" colspan="3">Menos de 10 personas, no se muestra</td></tr></table></div></div></div>
+ <p class="sm muted" style="margin-top:12px">Cifras de ejemplo. Sirven para que RR.HH. vea el retorno del beneficio en rotación.</p>`}
+function empUsers(){return `<h1>Usuarios y roles</h1><p class="sub">Quién entra al portal y qué puede hacer.</p>
+ <div class="panel"><h3>Usuarios</h3><div class="tw"><table><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th></tr>${S.emp.users.map(u=>`<tr><td>${esc(u.n)}</td><td>${esc(u.e)}</td><td>${u.r}</td><td>${u.st==='activo'?pill('Activo','ok'):pill('Invitación enviada','warn')}</td></tr>`).join('')}</table></div>
+ <div class="inv"><label class="fld"><span>Invitar por correo</span><input id="f-ue" type="email" placeholder="nombre@agroexportnorte.pe"></label><label class="fld"><span>Rol</span><select id="f-ur">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select></label><button class="bw" data-act="invite">Enviar invitación</button></div>${U.uErr?err(U.uErr):''}</div>
+ <div class="panel"><h3>Permisos por rol</h3><div class="tw"><table><tr><th>Permiso</th>${ROLES.map(r=>`<th class="c">${r}</th>`).join('')}</tr>${PERMS.map(p=>`<tr><td>${p[0]}</td>${p[1].map(v=>`<td class="c">${v?`<span class="okc-i">${ic('check',16)}</span>`:`<span class="muted">${ic('minus',16)}</span>`}</td>`).join('')}</tr>`).join('')}</table></div></div>`}
+const EMP={convenio:{t:'Onboarding de convenio',s:'Convenio',ic:'sign',r:empConvenio},resumen:{t:'Resumen',ic:'grid',r:empResumen},planilla:{t:'Conexión de planilla',s:'Planilla',ic:'link',r:empPlanilla},altas:{t:'Altas y bajas',ic:'users',r:empAltas},reglas:{t:'Reglas',ic:'settings',r:empReglas},descuentos:{t:'Descuentos del periodo',s:'Descuentos',ic:'check',r:empDesc},facturas:{t:'Facturas',ic:'receipt',r:empFact},bienestar:{t:'Bienestar agregado',s:'Bienestar',ic:'heart',r:empBien},usuarios:{t:'Usuarios y roles',s:'Usuarios',ic:'shield',r:empUsers}};
+
+/* ============ ops console ============ */
+const liveNew=()=>lucAdv().filter(a=>a.id!=='A-10198');
+function srcUsed(k){return SRC[k].base+liveNew().filter(a=>a.source===k).reduce((s,a)=>s+a.amount,0)}
+function qActions(a){if(a.status==='en_proceso')return `<div class="acts"><button class="bw g s" data-act="q-ok" data-id="${a.id}">Confirmar</button><button class="bw d s" data-act="q-fail" data-id="${a.id}">Marcar fallido</button></div>`;if(a.status==='reintentando')return `<div class="acts"><button class="bw s" data-act="q-ok" data-id="${a.id}">Reintentar</button><button class="bw d s" data-act="q-fail" data-id="${a.id}">Falló otra vez</button></div>`;if(a.status==='desembolsado'&&a.day===S.period.day)return `<div class="acts"><button class="bw d s" data-act="q-fail" data-id="${a.id}">Marcar devuelto</button></div>`;return ''}
+function opsCartera(){const ex=sum(liveNew(),'amount'),cy=S.emp.cycle,t=descTotals();const agSt=['En periodo','Archivo generado','Archivo en planilla',Math.abs((S.emp.paid||0)-t.desc)<0.005?'Pago recibido':'Con diferencia','Conciliado'][cy];return `<h1>Cartera</h1><p class="sub">Al ${S.period.day} de noviembre de 2026. 14 empresas y 3,902 trabajadores habilitados.</p>
+ <div class="kpis">${kpi('Cartera viva',m(412600+ex,0),'Desembolsado sin cobrar')}${kpi('Adelantos del mes',fmtN(4318+liveNew().length),'+12% vs octubre')}${kpi('Ingreso neto del mes',m(25600+liveNew().reduce((s,a)=>s+a.fee/1.18,0),0),'Comisiones sin IGV')}${kpi('Mora a 30 días','0.6%','Meta: menos de 1%')}</div>
+ <div class="grid2"><div class="panel"><h3>Cobro por empresa</h3><div class="tw"><table><tr><th>Empresa</th><th class="n">A cobrar</th><th>Fecha</th><th>Estado</th></tr>
+ <tr class="hl"><td>Agroexport Norte</td><td class="n">${m(t.desc,0)}</td><td>30 nov</td><td>${pill(agSt,cy===4?'ok':cy===3&&agSt!=='Pago recibido'?'warn':'pri')}</td></tr>
+ <tr><td>Contact Center Lima</td><td class="n">S/ 96,410</td><td>30 nov</td><td>${pill('En periodo','pri')}</td></tr>
+ <tr><td>Seguridad Andina</td><td class="n">S/ 38,220</td><td>15 nov</td><td>${pill('Pagado con diferencia','warn')}</td></tr>
+ <tr><td>Retail Sur</td><td class="n">S/ 27,905</td><td>15 nov</td><td>${pill(S.ops.rsSent?'Recordatorio enviado':'3 días tarde','bad')}</td></tr></table></div></div>
+ <div class="panel"><h3>Desembolsos en vivo <a class="bw g s" href="#ops:desembolsos">Ver cola</a></h3>${S.advances.slice(0,5).map(a=>`<div class="alert"><span class="dot" style="background:var(--${ST[a.status][1]==='pri'?'pri':ST[a.status][1]})"></span><div><b>${RNO[a.route]}, ${m(a.amount)}</b>${a.name}, ${a.emp}</div><div class="acts">${stp(a.status)}</div></div>`).join('')}</div></div>`}
+function opsDes(){const f=U.qf,list=S.advances.filter(a=>f==='todos'||a.status===f),cnt=k=>S.advances.filter(a=>a.status===k).length;return `<h1>Cola de desembolsos</h1><p class="sub">Cada adelanto pasa por la pasarela de pagos. Si el destino no responde, se reintenta hasta 3 veces sin doble cobro.</p>
+ <div class="kpis">${kpi('En proceso',cnt('en_proceso'),'Esperando confirmación')}${kpi('Reintentando',cnt('reintentando'),'El destino no respondió')}${kpi('Desembolsados hoy',212+S.advances.filter(a=>a.status==='desembolsado'&&a.day===S.period.day).length,'Tiempo medio 6 s')}${kpi('Anulados',cnt('anulado'),'Disponible devuelto')}</div>
+ <div class="panel"><h3>Cola <div class="seg">${[['todos','Todos'],['en_proceso','En proceso'],['reintentando','Reintentando'],['desembolsado','Desembolsados'],['anulado','Anulados']].map(([k,l])=>`<button class="${f===k?'on':''}" data-act="qf" data-v="${k}">${l}</button>`).join('')}</div></h3>
+ <div class="tw"><table><tr><th>Adelanto</th><th>Trabajador</th><th>Destino</th><th class="n">Monto</th><th>Estado</th><th class="n">Acciones</th></tr>
+ ${list.map(a=>`<tr class="${a.w==='lq'&&a.id!=='A-10198'?'hl':''}"><td>${a.id}<small class="d">${a.time}</small></td><td>${a.name}<small class="d">${a.emp}</small></td><td>${RNO[a.route]}</td><td class="n">${m(a.amount)}</td><td>${stp(a.status)}<small class="d">Intento ${a.tries} de 3${a.status==='reintentando'?', banco no respondió':''}</small></td><td class="n">${qActions(a)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">Sin adelantos en este estado.</td></tr>'}</table></div>
+ <p class="sm muted" style="margin-top:10px">Prueba: pide un adelanto en la app y márcalo como fallido aquí. La app muestra Reintentando y luego el éxito.</p></div>`}
+function ledger(a){const f=a.fee,b=f/1.18,ca=a.source==='empresa'?'Fondo de Agroexport Norte':'Caja, '+SRC[a.source].n.toLowerCase();const L=[['Cuenta por cobrar a Agroexport Norte',a.amount+f+a.rcost,0],[ca,0,a.amount],['Ingreso por comisión',0,b],['IGV por pagar',0,f-b]];if(a.rcost)L.push(['Cuenta por pagar a la pasarela',0,a.rcost]);const td=sum(L.map(x=>({v:x[1]})),'v'),th=sum(L.map(x=>({v:x[2]})),'v');return `<div class="tw"><table><tr><th>Cuenta</th><th class="n">Debe</th><th class="n">Haber</th></tr>${L.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]?m(x[1]):''}</td><td class="n">${x[2]?m(x[2]):''}</td></tr>`).join('')}<tr class="tot"><td>Total ${a.id}</td><td class="n">${m(td)}</td><td class="n">${m(th)}</td></tr></table></div>`}
+function opsFondeo(){const ks=Object.keys(SRC),tot=ks.reduce((s,k)=>s+srcUsed(k),0),lim=ks.reduce((s,k)=>s+SRC[k].lim,0),cur=S.rules.funding,last=lucAdv()[0];const col={propio:'#4b36d6',fondo:'#12a26b',empresa:'#e48a00'};return `<h1>Fondeo por fuente</h1><p class="sub">Cada adelanto guarda de qué fuente salió el dinero. Así se suma un fondo o un banco sin rehacer el sistema.</p>
+ <div class="kpis">${kpi('Capital utilizado',m(tot,0),Math.round(tot/lim*100)+'% del límite total')}${kpi('Límite total',m(lim,0),'3 fuentes')}${kpi('Disponible para desembolsar',m(lim-tot,0),'Antes de pedir más fondeo')}${kpi('Agroexport Norte usa',SRC[cur].n,'Según sus reglas')}</div>
+ <div class="panel"><h3>Uso por fuente</h3><div class="stack">${ks.map(k=>`<div style="background:${col[k]};width:${srcUsed(k)/tot*100}%">${FUND_S[k]} ${Math.round(srcUsed(k)/tot*100)}%</div>`).join('')}</div>
+ <div class="tw"><table><tr><th>Fuente</th><th class="n">Límite</th><th class="n">Utilizado</th><th>Uso</th><th>Costo</th><th>Empresas</th></tr>${ks.map(k=>{const s=SRC[k],u=srcUsed(k),p=u/s.lim*100,em=[...s.emp];if(k===cur)em.push('Agroexport Norte');return `<tr class="${k===cur?'hl':''}"><td class="wr"><b>${s.n}</b><small class="d">${s.note}</small></td><td class="n">${m(s.lim,0)}</td><td class="n">${m(u,0)}</td><td style="min-width:100px"><div class="meter"><i style="width:${p}%;background:${p>80?'var(--warn)':col[k]}"></i></div><small class="muted">${p.toFixed(0)}%</small></td><td>${s.cost}</td><td class="wr">${em.join(', ')}</td></tr>`}).join('')}</table></div>
+ <p class="sm muted" style="margin-top:8px">Cambia la fuente de Agroexport en <a class="pri" href="#emp:reglas">Reglas del portal de empresa</a>. Los adelantos nuevos se cargan a esa fuente.</p></div>
+ <div class="panel"><h3>Asiento del último adelanto de Lucía ${src('ledger: asiento doble')}</h3>${last?ledger(last):'<p>Sin adelantos.</p>'}</div>`}
+function opsConc(){const t=descTotals(),cy=S.emp.cycle;const rec=cy>=3?S.emp.paid:null,d=rec==null?null:rec-t.desc;const ag=rec==null?[pill(['En periodo','Archivo generado','Esperando pago'][cy]||'Esperando pago','pri'),'']:Math.abs(d)<0.005||cy===4?[pill('Conciliado','ok'),'']:[pill('Con diferencia','warn'),`<button class="bw s" data-act="conc-ok">Marcar resuelto</button>`];return `<h1>Conciliación y diferencias</h1><p class="sub">Lo esperado sale del archivo de descuentos. Lo recibido, de la transferencia de cada empresa.</p>
+ <div class="panel"><div class="tw"><table><tr><th>Empresa</th><th class="n">Esperado</th><th class="n">Recibido</th><th class="n">Diferencia</th><th>Estado</th><th>Motivo</th><th class="n"></th></tr>
+ <tr class="hl"><td>Agroexport Norte</td><td class="n">${m(t.desc)}</td><td class="n">${rec==null?'Pendiente':m(rec)}</td><td class="n">${d==null?'':m(d)}</td><td>${ag[0]}</td><td>${d!=null&&Math.abs(d)>=0.005&&cy!==4?'Pago distinto al archivo':''}</td><td class="n">${ag[1]}</td></tr>
+ <tr><td>Contact Center Lima</td><td class="n">S/ 96,410.00</td><td class="n">S/ 96,410.00</td><td class="n">S/ 0.00</td><td>${pill('Conciliado','ok')}</td><td></td><td></td></tr>
+ <tr><td>Seguridad Andina</td><td class="n">S/ 38,220.00</td><td class="n">S/ 37,860.00</td><td class="n">−S/ 360.00</td><td>${S.ops.saDone?pill('En cobranza','pri'):pill('Con diferencia','warn')}</td><td class="wr">1 cese no descontado en planilla</td><td class="n">${S.ops.saDone?'':`<button class="bw s" data-act="conc-cob">Pasar a cobranza</button>`}</td></tr>
+ <tr><td>Retail Sur</td><td class="n">S/ 27,905.00</td><td class="n">Pendiente</td><td class="n"></td><td>${pill('3 días tarde','bad')}</td><td class="wr">Pago fuera de fecha</td><td class="n">${S.ops.rsSent?pill('Recordatorio enviado','mu'):`<button class="bw g s" data-act="conc-rem">Enviar recordatorio</button>`}</td></tr></table></div>
+ <p class="sm muted" style="margin-top:8px">El paso 3 del portal de empresa registra el pago de Agroexport. Si el monto no coincide, la diferencia aparece aquí.</p></div>`}
+function moraCases(){const p=pendingLuc();const c=[{id:'M-41',who:'Jorge Ramos Paucar',emp:'Agroexport Norte',why:'Cese con saldo',amt:214,days:12,st:'En liquidación'},{id:'M-39',who:'Luis Paredes',emp:'Seguridad Andina',why:'Revocó autorización',amt:240,days:34,st:'Acuerdo de pago'},{id:'M-37',who:'Retail Sur S.A.',emp:'Retail Sur',why:'Pago tarde de la empresa',amt:27905,days:3,st:'Por contactar'}];
+ if(S.worker.status==='cesado'&&p>0)c.unshift({id:'M-LQ',who:'Lucía Quispe Huamán',emp:'Agroexport Norte',why:'Cese con saldo',amt:p,days:0,st:'En liquidación',live:1});
+ else if(S.worker.authRevoked&&p>0)c.unshift({id:'M-LQ',who:'Lucía Quispe Huamán',emp:'Agroexport Norte',why:'Revocó autorización',amt:p,days:0,st:'Descuento ya autorizado',live:1});
+ if(S.ops.saDone)c.push({id:'M-44',who:'Seguridad Andina S.A.C.',emp:'Seguridad Andina',why:'Diferencia en conciliación',amt:360,days:11,st:'Por contactar'});
+ return c.map(x=>({...x,st:S.ops.moraSt[x.id]||x.st}))}
+function opsMora(){const c=moraCases(),risk=sum(c,'amt');return `<h1>Mora y cobranza</h1><p class="sub">El negocio vive o muere aquí. La defensa principal es bloquear al instante con cada cese y descontar en la liquidación.</p>
+ <div class="kpis">${kpi('Casos abiertos',c.length,'Ceses, revocaciones y empresas','dn')}${kpi('Monto en riesgo',m(risk,0),'Incluye pagos tarde de empresas','dn')}${kpi('Mora a 30 días','0.6%','Meta: menos de 1%')}${kpi('Recuperado este mes','S/ 2,410','De meses anteriores')}</div>
+ <div class="panel"><h3>Casos</h3><div class="tw"><table><tr><th>Caso</th><th>Deudor</th><th>Motivo</th><th class="n">Monto</th><th class="n">Días</th><th>Estado</th><th class="n">Acciones</th></tr>
+ ${c.map(x=>`<tr class="${x.live?'hl':''}"><td>${x.id}</td><td>${x.who}<small class="d">${x.emp}</small></td><td class="wr">${x.why}</td><td class="n">${m(x.amt)}</td><td class="n">${x.days}</td><td>${pill(x.st,'mu')}</td><td class="n"><div class="acts"><button class="bw g s" data-act="mora-act" data-id="${x.id}" data-v="Recordatorio enviado">Recordatorio</button><button class="bw g s" data-act="mora-act" data-id="${x.id}" data-v="Acuerdo de pago">Acuerdo</button></div></td></tr>`).join('')}</table></div></div>
+ <div class="panel"><h3>Concentración por empresa</h3>${[['Contact Center Lima',31,'var(--warn)'],['Agroexport Norte',18,'var(--pri)'],['Seguridad Andina',12,'var(--pri)']].map(x=>`<div class="row" style="padding:6px 0 0;border:0"><span>${x[0]}</span><b>${x[1]}%</b></div><div class="meter"><i style="width:${x[1]}%;background:${x[2]}"></i></div>`).join('')}<p class="sm muted" style="margin-top:6px">Alerta automática si una empresa supera el 25% de la cartera.</p></div>`}
+function opsCumpl(){const al=S.ops.alerts.filter(a=>a.st==='abierta').length+S.ops.screen.filter(s=>s.st==='revisar').length,recl=S.tickets.filter(t=>t.type==='Reclamo'&&t.status!=='respondido').length;return `<h1>Cumplimiento</h1><p class="sub">Registro SBS de empresas de préstamo, prevención de lavado, datos personales e Indecopi.</p>
+ <div class="kpis">${kpi('Revisados en listas','3,902','PEP, ONU, OFAC y UIF')}${kpi('Por revisar',al,'Para el oficial de cumplimiento',al?'dn':'')}${kpi('Autorizaciones vigentes',S.worker.authRevoked?'3,901':'3,902',S.worker.authRevoked?'1 revocada hoy':'Firmadas y con hash')}${kpi('Reclamos abiertos',recl,'Plazo de 15 días hábiles')}</div>
+ <div class="grid2"><div class="panel"><h3>Listas PEP y lavado</h3><div class="tw"><table><tr><th>Persona</th><th>Lista</th><th>Resultado</th><th class="n"></th></tr>${S.ops.screen.map((s,i)=>`<tr><td>${s.n}<small class="d">${s.e}</small></td><td>${s.l}</td><td>${s.st==='ok'?pill(s.c,'ok'):s.st==='revisar'?pill(s.c,'warn'):pill('Descartada','mu')}</td><td class="n">${s.st==='revisar'?`<button class="bw g s" data-act="scr-desc" data-i="${i}">Descartar</button>`:''}</td></tr>`).join('')}</table></div></div>
+ <div class="panel"><h3>Alertas</h3>${S.ops.alerts.map(a=>`<div class="alert"><span class="dot" style="background:${a.st==='abierta'?'var(--warn)':'var(--mute)'}"></span><div><b>${a.t}</b>${a.d}<small class="d">${a.st==='abierta'?'Abierta':a.st}</small></div>${a.st==='abierta'?`<div class="acts"><button class="bw g s" data-act="al-act" data-id="${a.id}" data-v="Descartada">Descartar</button><button class="bw s" data-act="al-act" data-id="${a.id}" data-v="Escalada a la UIF">Escalar</button></div>`:''}</div>`).join('')}</div></div>
+ <div class="panel"><h3>Auditoría de acciones <span class="muted sm" style="font-weight:500">Todo lo que se hace en las tres vistas</span></h3><div class="tw"><table><tr><th>Hora</th><th>Quién</th><th>Acción</th></tr>${S.audit.slice(0,12).map(a=>`<tr><td style="white-space:nowrap">${a.t}</td><td>${esc(a.who)}</td><td class="wr">${esc(a.msg)}</td></tr>`).join('')}</table></div></div>`}
+function opsEmp(){const r=S.rules;const rows=[['Agroexport Norte S.A.C.','20601234567','412','1 sep 2026',`${r.pct}%, ${r.maxAdv} adelantos, corte ${r.corte} días`,PAYER_S[r.feePayer],FUND_S[r.funding],pill('Activo','ok'),1],['Contact Center Lima S.A.','20554433221','1,240','15 jun 2026','50%, 2 adelantos, corte 2 días','Empresa','La empresa',pill('Activo','ok')],['Seguridad Andina S.A.C.','20511122233','860','1 jul 2026','40%, 3 adelantos, corte 3 días','Compartido','Capital propio',pill('Activo','ok')],['Retail Sur S.A.','20488877766','530','1 ago 2026','50%, 3 adelantos, corte 3 días','Trabajador','Fondo',pill('Pago tarde','bad')],['Textiles del Sur S.A.C.','20603344556','290','En firma','Por definir','Por definir','Por definir',pill('Convenio en firma','pri')]];return `<h1>Empresas y convenios</h1><p class="sub">Reglas vigentes por empresa. Las de Agroexport Norte vienen en vivo de su portal.</p>
+ <div class="panel"><div class="tw"><table><tr><th>Empresa</th><th class="n">Trabajadores</th><th>Convenio</th><th>Reglas</th><th>Comisión</th><th>Fondeo</th><th>Estado</th></tr>${rows.map(x=>`<tr class="${x[8]?'hl':''}"><td>${x[0]}<small class="d">RUC ${x[1]}</small></td><td class="n">${x[2]}</td><td>${x[3]}</td><td class="wr">${x[4]}</td><td>${x[5]}</td><td>${x[6]}</td><td>${x[7]}</td></tr>`).join('')}</table></div></div>
+ <div class="panel"><h3>Empresas referidas por trabajadores</h3>${S.leads.length?`<div class="tw"><table><tr><th>Empresa</th><th>Correo RR.HH.</th><th>DNI que avisó</th><th>Fecha</th><th class="n"></th></tr>${S.leads.map((l,i)=>`<tr><td>${esc(l.emp)}</td><td>${esc(l.hr||'No indicado')}</td><td>${esc(l.dni)}</td><td>${l.d}</td><td class="n">${l.asg?pill('Asignada a comercial','ok'):`<button class="bw g s" data-act="lead-asg" data-i="${i}">Asignar a comercial</button>`}</td></tr>`).join('')}</table></div>`:`<p>Aún no hay. Aparecen cuando un trabajador sin convenio avisa a su RR.HH. desde la app. <a class="pri" href="#app:no-afiliada">Probar</a></p>`}</div>`}
+function opsSop(){return `<h1>Soporte</h1><p class="sub">Consultas de la app y reclamos del libro de reclamaciones en una sola bandeja.</p>
+ <div class="panel"><div class="tw"><table><tr><th>Código</th><th>Trabajador</th><th>Tipo</th><th>Detalle</th><th>Estado</th><th>Vence</th><th class="n"></th></tr>${S.tickets.map(t=>`<tr class="${t.w==='lq'?'hl':''}"><td>${t.id}</td><td>${esc(t.who)}<small class="d">${t.emp}</small></td><td>${t.type==='Reclamo'||t.type==='Queja'?pill(t.type,'warn'):t.type}</td><td class="wr">${esc(t.text)}</td><td>${pill(t.status,t.status==='respondido'?'ok':'mu')}</td><td>${t.due||''}</td><td class="n">${t.status==='respondido'?'':`<button class="bw g s" data-act="tk-reply" data-id="${t.id}">Responder</button>`}</td></tr>`).join('')}</table></div>
+ <p class="sm muted" style="margin-top:8px">Escribe desde Ayuda en la app para ver un caso nuevo aquí.</p></div>`}
+const OPS={cartera:{t:'Cartera',ic:'chart',r:opsCartera},desembolsos:{t:'Cola de desembolsos',s:'Desembolsos',ic:'send',r:opsDes},fondeo:{t:'Fondeo por fuente',s:'Fondeo',ic:'layers',r:opsFondeo},conciliacion:{t:'Conciliación y diferencias',s:'Conciliación',ic:'scale',r:opsConc},mora:{t:'Mora y cobranza',ic:'alert',r:opsMora},cumplimiento:{t:'Cumplimiento',ic:'shield',r:opsCumpl},empresas:{t:'Empresas y convenios',s:'Empresas',ic:'building',r:opsEmp},soporte:{t:'Soporte',ic:'inbox',r:opsSop}};
+function renderPortal(v){const P=v==='emp'?EMP:OPS,cur=U[v];return `<div class="web"><div class="whd">${v==='emp'?'<b>Agroexport Norte S.A.C.</b><span>Portal de empresa. Patricia Linares, RR.HH.</span>':'<b>Piloto, operaciones</b><span>Usuario: tesorería</span>'}</div><nav class="side" aria-label="Secciones">${Object.entries(P).map(([k,p])=>`<a href="#${v}:${k}" class="${k===cur?'on':''}">${p.s||p.t}</a>`).join('')}</nav><div class="main" id="main">${P[cur].r()}</div></div>`}
+
+/* ============ notes ============ */
+const NOTES={
+'app:registro':[['i','Alta con DNI y celular, sin formularios largos','TuSueldoYa!, Minu'],['i','Los datos laborales llegan de la planilla, no los llena el trabajador','Clair, Payflow'],['l','Busca el DNI en el padrón de empresas afiliadas','servicio de padrón: tabla trabajadores por empresa'],['l','Consentimiento de datos guardado con fecha y versión','tabla consentimientos, Ley 29733']],
+'app:otp':[['i','Código de un solo uso por SMS','práctica de billeteras digitales'],['l','OTP de 6 dígitos, vence en 5 minutos, 3 intentos','servicio de identidad']],
+'app:no-afiliada':[['i','El trabajador avisa a RR.HH. y se vuelve canal de venta','propuesta propia'],['l','Se guarda como prospecto y aparece en Empresas y convenios','tabla prospectos']],
+'app:biometria':[['i','Biometría con prueba de vida','TuSueldoYa! usa FacePhi Selphi'],['i','Comparación con la foto de RENIEC','TuSueldoYa!'],['l','Se guarda el resultado y el puntaje, no la imagen','servicio KYC con proveedor externo']],
+'app:firma':[['i','Autorización de descuento revocable','requisito legal'],['i','Firma en pantalla dentro del alta','TuSueldoYa!, Minu'],['l','Documento firmado con hash, fecha, dispositivo y versión','tabla autorizaciones, auditoría']],
+'app:pin-nuevo':[['i','PIN para confirmar cada adelanto sin repetir la selfie','propuesta propia'],['l','PIN guardado como hash, nunca en texto','servicio de identidad']],
+'app:home':[['i','Disponible = habilitado − adelantos del mes','TuSueldoYa! (lo mejoramos con días trabajados)'],['i','Saldo que crece con cada día trabajado','DailyPay, Branch'],['l','Asistencia diaria desde la planilla','sincronización nocturna: tabla asistencia'],['l','Disponible calculado en el momento','motor de reglas más ledger']],
+'app:calculo':[['i','Fórmula visible para el trabajador','propuesta propia, contra la opacidad de préstamos informales'],['i','Comisión fija por tramos, sin intereses','Minu, EarnIn'],['l','% efectivo = menor entre nivel y tope de la empresa','motor de reglas']],
+'app:movimientos':[['i','Historial del periodo','TuSueldoYa!'],['i','Neto final estimado del pago','propuesta propia, mejora sobre TuSueldoYa!'],['l','Lee los asientos del trabajador por periodo','ledger']],
+'app:detalle':[['i','Detalle con estado de cada intento','DailyPay'],['i','Comprobante electrónico por cada comisión','requisito SUNAT'],['l','Boleta con valor de venta e IGV separados','servicio de facturación con OSE']],
+'app:notificaciones':[['i','Aviso cuando la empresa cambia una regla','propuesta propia'],['l','Eventos del motor de reglas y de la cola de pagos generan avisos','servicio de notificaciones, push y SMS']],
+'app:pedir':[['i','Precio visible antes de confirmar','Rain, DailyPay'],['i','Monto mínimo y máximo claros','TuSueldoYa!'],['l','Tarifa por tramo, IGV incluido','tabla tarifas'],['l','Quién paga la comisión lo define la empresa','motor de reglas']],
+'app:destino':[['i','Elegir destino con costo por ruta','Payactiv'],['i','Yape y Plin','propuesta propia, Ley 32413 permite sueldos en billeteras'],['l','Cada ruta tiene su proveedor, tiempo y costo','enrutador de pagos']],
+'app:confirmar':[['i','Confirmar con PIN, sin volver a la selfie','propuesta propia'],['l','Bloqueo tras 3 intentos fallidos','servicio de identidad'],['l','Al confirmar se crea el asiento y se reserva la fuente de fondeo','ledger: asiento doble']],
+'app:proceso':[['i','Estado del envío en tiempo real','DailyPay'],['l','Reintento automático hasta 3 veces sin doble cobro','cola de desembolsos, idempotencia por id'],['l','Si falla 3 veces se anula y el disponible vuelve','ledger: asiento de reverso']],
+'app:exito':[['i','Oferta de ahorro justo después del adelanto','Stream, Payactiv'],['i','Comprobante a un toque','requisito SUNAT'],['l','La meta vive en una cuenta de entidad aliada','servicio de ahorro con socio regulado']],
+'app:sin-saldo':[['i','Explicar cuándo vuelve a haber saldo','Branch, DailyPay'],['l','Proyección = días que faltan × monto por día','motor de reglas']],
+'app:corte':[['i','Ventana de corte antes del cierre','TuSueldoYa! (días de bloqueo)'],['l','Corte = día de cierre − días de ventana, regla por empresa','motor de reglas'],['l','Asegura que el descuento entre completo en la boleta','conciliación']],
+'app:maximo':[['i','Máximo de adelantos por periodo','TuSueldoYa!, Minu'],['l','Contador por periodo','motor de reglas más ledger']],
+'app:cese':[['i','Bloqueo inmediato por cese','Clair, Payflow (sincronización de bajas)'],['l','La baja llega por planilla o por el portal y bloquea al instante','servicio de padrón'],['l','Saldo pendiente pasa a liquidación','cobranza']],
+'app:olvide-pin':[['i','Recuperar PIN con OTP y selfie','TuSueldoYa! usa FacePhi Selphi'],['l','PIN nuevo cierra sesiones abiertas','servicio de identidad']],
+'app:perfil':[['i','Cuentas de destino guardadas','Payactiv, DailyPay'],['l','CCI validado con 20 dígitos y titularidad','enrutador de pagos']],
+'app:niveles':[['i','Niveles por buen uso','propuesta propia'],['i','Límite que sube con el buen uso','EarnIn'],['l','Puntaje por periodo: pocos adelantos, sin reclamos, ahorro activo','motor de reglas']],
+'app:ahorro':[['i','Ahorro con metas','Minu, Stream'],['l','Cuenta de ahorro en entidad aliada','propuesta propia, requiere socio regulado']],
+'app:ayuda':[['i','Soporte dentro de la app','DailyPay, Minu'],['l','Cada mensaje crea un ticket en la consola de soporte','tabla tickets']],
+'app:reclamo':[['i','Libro de reclamaciones','Indecopi'],['l','Código de reclamo y respuesta en 15 días hábiles','tabla reclamos, cumplimiento']],
+'app:revocar':[['i','Autorización de descuento revocable','requisito legal'],['l','Revocar bloquea pedidos nuevos y avisa a empresa y cobranza','motor de reglas, cobranza']],
+'emp:convenio':[['i','Onboarding de convenio con firma digital','TuSueldoYa!, Payflow'],['l','Convenio, firmante y reglas iniciales se guardan con versión','tabla convenios']],
+'emp:resumen':[['i','Reportes de uso para RR.HH.','DailyPay'],['l','Indicadores desde el ledger y el padrón','vista de reportes']],
+'emp:planilla':[['i','Carga Excel con columnas DOCUMENT_TYPE, DOCUMENT_NUMBER, CELLPHONE, EMAIL, SALARY, PMAXAVAILABLE, INITPLANILLA','TuSueldoYa! portal empresa'],['i','Integración con software de planilla','Payflow con Ofisis'],['l','Validación por fila antes de importar','servicio de padrón']],
+'emp:altas':[['i','Bloqueo inmediato al dar de baja','Clair'],['l','La baja crea un evento que bloquea la app y abre cobranza en liquidación','servicio de padrón, cobranza']],
+'emp:reglas':[['i','Reglas por empresa','TuSueldoYa!, DailyPay'],['i','Quién paga la comisión','Payflow, Minu'],['l','Cada cambio se aplica al siguiente cálculo del disponible','motor de reglas'],['l','Cambio guardado con usuario y hora','auditoría']],
+'emp:descuentos':[['i','Archivo de descuentos para la planilla','TuSueldoYa! (conciliaciones)'],['i','Envío directo al software de planilla','Payflow'],['l','Archivo generado desde el ledger al cierre','ledger, conciliación']],
+'emp:facturas':[['i','Factura por la comisión que asume la empresa','Payflow'],['l','Factura electrónica vía OSE','servicio de facturación']],
+'emp:bienestar':[['i','Bienestar agregado sin datos personales','Stream, Rain'],['l','Solo grupos de 10 o más personas','vista anonimizada']],
+'emp:usuarios':[['i','Roles separados para RR.HH. y Finanzas','DailyPay'],['l','Permisos por rol','servicio de acceso']],
+'ops:cartera':[['i','Consola interna de caja y empresas','TuSueldoYa! (consola no pública)'],['l','Cartera viva = desembolsado sin cobrar','ledger']],
+'ops:desembolsos':[['i','Cola con reintentos','DailyPay, Payactiv'],['l','Cada envío es idempotente por id de adelanto','cola de desembolsos']],
+'ops:fondeo':[['i','Fuentes de fondeo separadas','DailyPay, Rain, Facio, Prestamype'],['l','Cada adelanto guarda su fuente','ledger: asiento doble']],
+'ops:conciliacion':[['i','Conciliación por empresa','TuSueldoYa!'],['l','Esperado vs recibido por archivo de descuentos','conciliación']],
+'ops:mora':[['i','Cobranza en liquidación por cese','Clair'],['l','Casos por motivo, monto y antigüedad','cobranza']],
+'ops:cumplimiento':[['i','Listas PEP y lavado','requisito SBS y UIF'],['l','Auditoría de cada acción en las tres vistas','tabla auditoría']],
+'ops:empresas':[['i','Empresas y convenios','TuSueldoYa!'],['l','Reglas vigentes por empresa','motor de reglas']],
+'ops:soporte':[['i','Reclamos del libro en la misma bandeja','Indecopi'],['l','Plazo de 15 días hábiles por reclamo','tabla reclamos']]};
+function curKey(){return U.view+':'+(U.view==='app'?U.scr:U[U.view])}
+function curDef(){return U.view==='app'?APP[U.scr]:(U.view==='emp'?EMP:OPS)[U[U.view]]}
+function renderNotes(){const N=NOTES[curKey()]||[];return `<h3>${curDef().t}</h3><p class="hashk">#${curKey()}</p>
+ <h4>De dónde viene cada idea</h4>${N.filter(n=>n[0]==='i').map(n=>`<div class="nt">${n[1]}<div class="from"><span class="src">${n[2]}</span></div></div>`).join('')}
+ <h4>Qué lo respalda en el sistema</h4>${N.filter(n=>n[0]==='l').map(n=>`<div class="nt">${n[1]}<div class="from"><span class="lgt">${n[2]}</span></div></div>`).join('')}`}
+
+/* ============ index ============ */
+function renderIndex(){const cur=curKey();const li=(h,t)=>`<a class="ji ${h===cur?'on':''}" href="#${h}"><span class="dt0"></span>${t}</a>`;const grp=(v,title,i,items)=>`<details class="vgrp" data-v="${v}" ${U.view===v||U.openG[v]?'open':''}><summary>${ic(i,16)}${title}${ic('chev-d',14,'chev')}</summary>${items}</details>`;
+ let app='';['Registro','Uso diario','Pedir adelanto','Casos de bloqueo','Cuenta'].forEach(g=>{app+=`<div class="sgrp">${g}</div>`+Object.entries(APP).filter(([,d])=>d.g===g).map(([k,d])=>li('app:'+k,d.t)).join('')});
+ const n=Object.keys(APP).length+Object.keys(EMP).length+Object.keys(OPS).length;
+ return `<button class="idx-tg" data-act="idx">${ic('list',16)}Recorridos <span class="muted sm">${n}</span>${ic('chev-d',14,'chev')}</button><div class="idx-body">${grp('app','App del trabajador','phone',app)}${grp('emp','Portal de la empresa','building',Object.entries(EMP).map(([k,d])=>li('emp:'+k,d.t)).join(''))}${grp('ops','Consola de operaciones','grid',Object.entries(OPS).map(([k,d])=>li('ops:'+k,d.t)).join(''))}</div>`}
+
+/* ============ render and routing ============ */
+let lastKey='';
+function renderModal(){const M=U.modal;return `<div class="mbg" data-act="mclose-bg"><div class="mdl" role="dialog" aria-modal="true" aria-label="${esc(M.t)}"><div class="mh"><h3>${M.t}</h3><button class="iconb" data-act="mclose" aria-label="Cerrar">${ic('x',18)}</button></div>${M.b}<div class="mact">${(M.a||[]).map(a=>`<button class="bw ${a.cls||''}" data-act="${a.act}" ${a.attr||''}>${a.l}</button>`).join('')}</div></div></div>`}
+function render(){const key=curKey(),keep=key===lastKey;const pb=$('#pbody'),mn=$('#main'),st=$('#stage');const ps=pb?pb.scrollTop:0,ms=mn?mn.scrollTop:0,ss=st.scrollTop;
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===U.view));
+ $('#index').innerHTML=renderIndex();
+ $('#stage').innerHTML=U.view==='app'?renderApp():renderPortal(U.view);
+ $('#notes').innerHTML=renderNotes();
+ $('#modal').innerHTML=U.modal?renderModal():'';
+ if(keep){const p2=$('#pbody');if(p2)p2.scrollTop=ps;const m2=$('#main');if(m2)m2.scrollTop=ms;$('#stage').scrollTop=ss}
+ lastKey=key;const h='#'+key;if(location.hash!==h)history.replaceState(null,'',h);bindSig()}
+function go(id,o={}){let d=APP[id];if(!d)return;if(d.guard){const g=d.guard();if(g&&APP[g]){id=g;d=APP[g]}}
+ if(o.stack)U.stack=o.stack.slice();else if(o.root)U.stack=[];else if(!o.back&&U.view==='app'&&U.scr!==id)U.stack.push(U.scr);
+ U.stack=U.stack.slice(-30);U.view='app';U.scr=id;if(d.enter)d.enter(o);$('#index').classList.remove('open');render();const pb=$('#pbody');if(pb)pb.scrollTop=0;$('#stage').scrollTop=0}
+function page(v,p){U.view=v;U[v]=p;$('#index').classList.remove('open');render();$('#stage').scrollTop=0}
+const ALIAS={s1:'app:registro',s2:'app:biometria',s3:'app:home',s4:'app:pedir',s5:'app:destino',s6:'app:exito',s8:'app:movimientos',s9:'app:ahorro',s10:'app:niveles','v-app':'app:home','v-emp':'emp:resumen','v-emp:e1':'emp:resumen','v-emp:e2':'emp:planilla','v-emp:e3':'emp:reglas','v-emp:e4':'emp:descuentos','v-emp:e5':'emp:bienestar','v-ops':'ops:cartera','v-ops:o1':'ops:cartera','v-ops:o2':'ops:fondeo','v-ops:o3':'ops:mora','v-ops:o4':'ops:cumplimiento'};
+function fromHash(){let h=decodeURIComponent(location.hash.slice(1));if(ALIAS[h])h=ALIAS[h];const [v,p]=h.split(':');if(v==='app'&&APP[p])go(p);else if(v==='emp'&&EMP[p])page('emp',p);else if(v==='ops'&&OPS[p])page('ops',p);else render()}
+window.addEventListener('hashchange',fromHash);
+
+/* ============ signature pad ============ */
+function bindSig(){const c=$('#sig');if(!c)return;const x=c.getContext('2d');x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#14122b';if(U.sigData){const im=new Image();im.onload=()=>x.drawImage(im,0,0);im.src=U.sigData}let dn=false;const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.onpointerdown=e=>{dn=true;c.setPointerCapture(e.pointerId);const [p,q]=pos(e);x.beginPath();x.moveTo(p,q)};
+ c.onpointermove=e=>{if(!dn)return;const [p,q]=pos(e);x.lineTo(p,q);x.stroke();if(!U.sig){U.sig=true;const h=$('.sig-h');if(h)h.textContent=''}};
+ c.onpointerup=()=>{if(dn){dn=false;U.sigData=c.toDataURL()}}}
+
+/* ============ actions ============ */
+function pinSet(){S.worker.pin=U.pin;U.pin='';U.pinTries=0;log('Lucía Quispe (app)',U.pinCtx==='rec'?'Recuperó su PIN con OTP y selfie':'Creó su PIN');if(U.pinCtx==='rec'){U.pinCtx='reg';save();toast('PIN actualizado');if(U.draft.fromConfirm){U.draft.fromConfirm=false;go('confirmar',{stack:['home','pedir','destino']})}else go('perfil',{root:1})}else{notify('Tu cuenta Piloto está activa. Ya puedes pedir adelantos.');save();go('home',{root:1});toast('Cuenta activada')}}
+function pinCheck(){if(U.pin===S.worker.pin){U.pin='';U.pinTries=0;createAdvance();return}U.pinTries++;U.pin='';if(U.pinTries>=3){U.pinErr='PIN bloqueado por seguridad. Recupéralo con tu celular y una selfie.';log('Servicio de identidad','PIN de Lucía Quispe bloqueado tras 3 intentos');save()}else U.pinErr=`PIN incorrecto. Te quedan ${3-U.pinTries} ${3-U.pinTries===1?'intento':'intentos'}.`;render()}
+function ruleChanged(k){const r=S.rules;const v=k==='pct'?r.pct+'%':k==='min'?m(r.min,0):k==='corte'?r.corte+' días':k==='cierre'?'día '+r.cierre:k==='feePayer'?PAYER[r.feePayer].toLowerCase():k==='funding'?FUND[r.funding].toLowerCase():r[k];if(k!=='funding')notify(`Tu empresa actualizó ${RULE_N[k]}: ahora es ${v}.`);log('Agroexport Norte (portal)',`Cambió ${RULE_N[k]} a ${v}`);commit();toast('Guardado. La app de Lucía ya usa la nueva regla')}
+function resetAll(msg){try{localStorage.removeItem(KEY)}catch(e){}S=BASE();Object.assign(U,{stack:[],draft:{amount:200,route:null,fromConfirm:false},advId:null,pin:'',pinErr:'',pinTries:0,scenario:null,modal:null,reclamo:null,onb:0,bio:0,rec:0,sig:false,sigData:null,authChk:false,resign:false,editCci:false,altaOpen:false,reg:{dni:'45218890',cel:'987654321',err:'',hr:null}});if(U.view==='app')go('home',{root:1});else render();toast(msg)}
+const ACT={
+ tab(el){const v=el.dataset.v;if(v==='app')go(U.scr||'home');else page(v,U[v])},
+ go(el){go(el.dataset.to,el.dataset.root?{root:1}:{})},
+ back(){const p=U.stack.pop()||APP[U.scr].parent||'home';go(p,{back:1})},
+ home(){go('home',{root:1})},
+ pedir(el){const r=guardReq();go(r||'pedir',el.dataset.root?{root:1}:{})},
+ idx(){$('#index').classList.toggle('open')},
+ toast(el){toast(el.dataset.msg)},
+ reset(){resetAll('Demo reiniciada')},
+ 'reset-scn'(){resetAll('Escenario base restaurado')},
+ mclose(){U.modal=null;render()},
+ 'mclose-bg'(el,e){if(e.target===el){U.modal=null;render()}},
+ 'reg-send'(){const dni=$('#f-dni').value.replace(/\D/g,''),c=$('#f-cel').value.replace(/\D/g,'');U.reg.dni=dni;U.reg.cel=c;
+  if(dni.length!==8){U.reg.err='El DNI debe tener 8 dígitos.';return render()}
+  if(!/^9\d{8}$/.test(c)){U.reg.err='El celular debe tener 9 dígitos y empezar con 9.';return render()}
+  if(!$('#f-terms').checked){U.reg.err='Para continuar acepta los términos y el tratamiento de datos.';return render()}
+  U.reg.err='';U.reg.hr=null;go(findStaff(dni)?'otp':'no-afiliada')},
+ 'otp-check'(){if($('#f-otp').value.trim()==='123456'){U.bio=0;go('biometria')}else{U.otpErr='El código no coincide. Revisa el SMS e inténtalo otra vez.';render()}},
+ 'otp-resend'(){toast('Enviamos un código nuevo')},
+ 'notify-hr'(){const e=$('#f-emp').value.trim()||'tu empresa',hr=$('#f-hr').value.trim();U.reg.hr=e;S.leads.unshift({emp:e,hr,dni:U.reg.dni,d:now()});log('Trabajador sin convenio',`Pidió afiliar a ${e}`);commit()},
+ 'bio-start'(){U.bio=1;render();const tick=()=>{if(U.scr!=='biometria'||U.bio>=4)return;U.bio++;render();if(U.bio<4)setTimeout(tick,900)};setTimeout(tick,900)},
+ 'sig-type'(){const c=$('#sig');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle='#14122b';x.font='italic 600 64px Inter, Georgia, serif';x.fillText(S.worker.first+' Quispe',36,128);U.sig=true;U.sigData=c.toDataURL();const h=$('.sig-h');if(h)h.textContent=''},
+ 'sig-clear'(){U.sig=false;U.sigData=null;render()},
+ sign(){U.authChk=$('#f-auth').checked;if(!U.authChk){U.sigErr='Marca la casilla para aceptar la autorización.';return render()}if(!U.sig){U.sigErr='Falta tu firma.';return render()}
+  const w=S.worker;w.authRevoked=false;w.revokedOn=null;w.signedOn=S.period.day+' nov 2026';log('Lucía Quispe (app)','Firmó la autorización de descuento');
+  if(U.resign){U.resign=false;notify('Tu autorización de descuento está vigente otra vez.');save();go('home',{root:1});toast('Autorización vigente');return}
+  U.pinCtx='reg';save();go('pin-nuevo')},
+ kp(el){const k=el.dataset.k;U.pinErr='';if(k==='del')U.pin=U.pin.slice(0,-1);else if(U.pin.length<4)U.pin+=k;if(U.pin.length===4){if(U.scr==='pin-nuevo')return pinSet();if(U.scr==='confirmar')return pinCheck()}render()},
+ forgot(){U.draft.fromConfirm=U.scr==='confirmar';U.pinCtx='rec';go('olvide-pin')},
+ 'rec-send'(){U.rec=1;render();toast('Código enviado por SMS')},
+ 'rec-otp'(){if($('#f-rotp').value.trim()==='123456'){U.rec=2;U.recErr=''}else U.recErr='El código no coincide.';render()},
+ 'rec-selfie'(){U.rec=3;render();setTimeout(()=>{if(U.scr!=='olvide-pin')return;U.rec=4;render()},1300)},
+ 'rec-pin'(){U.pinCtx='rec';U.pinTries=0;go('pin-nuevo')},
+ amt(el){U.draft.amount=+el.dataset.a;render()},
+ route(el){U.draft.route=el.dataset.r;render()},
+ 'sim-fail'(el){failAdv(el.dataset.id,'Demo: banco destino')},
+ det(el){U.advId=el.dataset.id;go('detalle')},
+ 'save-offer'(el){const a=adv(el.dataset.id),g=S.goals[0];g.saved+=10;a.saved=10;log('Lucía Quispe (app)',`Guardó S/ 10.00 en ${g.name}`);save();toast('Guardaste S/ 10 en tu meta');go('ahorro',{root:1})},
+ 'no-save'(el){adv(el.dataset.id).noSave=true;commit()},
+ day(el){const d=+el.dataset.d;if(d>0&&S.period.day<30){S.period.day++;S.period.att.push('w');notify(`Sumaste un día trabajado. Tu disponible creció ${m(calc().perDay)}.`);log('Sincronización de planilla',`Día ${S.period.day} registrado como trabajado`)}else if(d<0&&S.period.day>1){S.period.day--;S.period.att.pop();log('Demo',`Día del periodo vuelve a ${S.period.day}`)}commit()},
+ falta(){const i=S.period.day-1,a=S.period.att;a[i]=a[i]==='f'?'w':'f';log('Sincronización de planilla',`Día ${S.period.day} registrado como ${a[i]==='f'?'falta':'trabajado'}`);commit()},
+ 'def-route'(el){S.worker.defRoute=el.dataset.r;U.draft.route=el.dataset.r;commit();toast('Cuenta predeterminada actualizada')},
+ 'plin-tg'(){const w=S.worker;w.plin=!w.plin;if(!w.plin&&w.defRoute==='plin')w.defRoute='yape';if(!w.plin&&U.draft.route==='plin')U.draft.route='yape';commit()},
+ 'cci-edit'(){U.editCci=true;U.cciErr='';render()},
+ 'cci-cancel'(){U.editCci=false;render()},
+ 'cci-save'(){const v=$('#f-cci').value.replace(/\D/g,'');if(v.length!==20){U.cciErr='El CCI debe tener 20 dígitos.';return render()}S.worker.cci=v;U.editCci=false;log('Lucía Quispe (app)','Actualizó su CCI');commit();toast('CCI guardado')},
+ 'lvl-sim'(){const w=S.worker;w.progress++;if(w.progress>=3&&w.level<3){w.level++;w.progress=0;notify(`Subiste a ${LEVELS[w.level].n}. Ahora tu nivel permite hasta ${LEVELS[w.level].pct}% de lo ganado.`);log('Motor de reglas',`Lucía Quispe subió a ${LEVELS[w.level].n}`)}commit()},
+ 'goal-add'(el){const g=S.goals.find(x=>x.id==el.dataset.id);g.saved+=10;commit()},
+ 'goal-out'(el){const g=S.goals.find(x=>x.id==el.dataset.id);g.saved=Math.max(0,g.saved-10);commit()},
+ 'goal-new'(){const n=$('#f-gn').value.trim(),t=parseFloat($('#f-gt').value);if(!n||!(t>0)){U.goalErr='Escribe un nombre y un monto mayor a cero.';return render()}U.goalErr='';S.goals.push({id:Date.now(),name:n,saved:0,target:t,date:'Sin fecha'});commit();toast('Meta creada')},
+ ticket(){const t=$('#f-msg').value.trim();if(!t){U.tErr='Escribe tu mensaje.';return render()}U.tErr='';const id='T-0'+(312+S.tickets.length);S.tickets.unshift({id,w:'lq',who:'Lucía Quispe',emp:'Agroexport Norte',type:'Consulta',text:t,status:'abierto',d:S.period.day+' nov',due:(S.period.day+1)+' nov'});log('Lucía Quispe (app)',`Abrió el ticket ${id}`);commit();toast('Enviado. Te respondemos en la app.')},
+ rtype(el){U.rtype=el.dataset.v;render()},
+ 'reclamo-send'(){const d=$('#f-rd').value.trim(),p=$('#f-rp').value.trim();if(!d||!p){U.rErr='Completa el detalle y tu pedido.';return render()}U.rErr='';const id='R-2026-000'+(117+S.tickets.filter(t=>t.id.startsWith('R')).length);U.reclamo={id,type:U.rtype,d:S.period.day+' nov 2026'};S.tickets.unshift({id,w:'lq',who:'Lucía Quispe',emp:'Agroexport Norte',type:U.rtype,text:d,status:'abierto',d:S.period.day+' nov',due:'15 días hábiles'});log('Lucía Quispe (app)',`Registró ${U.rtype.toLowerCase()} ${id} en el libro de reclamaciones`);commit()},
+ 'reclamo-new'(){U.reclamo=null;render()},
+ 'auth-doc'(){U.modal={t:'Autorización de descuento',b:`<p>${AUTH_TEXT()}</p><p class="sm muted">Firmada el ${S.worker.signedOn}. Huella del documento: 9f2c 41ab 77e0.</p>`,a:[{l:'Cerrar',act:'mclose',cls:'g'}]};render()},
+ 'revoke-ask'(){U.modal={t:'¿Revocar la autorización?',b:`<p>Ya no podrás pedir adelantos. Lo que ya recibiste (${m(pendingLuc())}) se descuenta igual el 30 nov.</p>`,a:[{l:'Cancelar',act:'mclose',cls:'g'},{l:'Sí, revocar',act:'revoke-do',cls:'d'}]};render()},
+ 'revoke-do'(){const w=S.worker;w.authRevoked=true;w.revokedOn=S.period.day+' nov 2026';U.modal=null;notify('Revocaste tu autorización de descuento. Ya no puedes pedir adelantos.');log('Lucía Quispe (app)','Revocó la autorización de descuento');commit();toast('Autorización revocada')},
+ resign(){U.resign=true;U.authChk=false;U.sig=false;U.sigData=null;go('firma')},
+ onb(el){U.onb=+el.dataset.s;U.onbErr='';render()},
+ 'onb-sign'(){if(!$('#f-pod').checked){U.onbErr='Confirma que tienes poderes para firmar.';return render()}U.onb=3;U.onbErr='';log('Agroexport Norte (portal)','Firmó el convenio con certificado digital');commit()},
+ conn(el){const k=el.dataset.k,n=el.dataset.n,c=S.emp.conns;if(c[k]==='activo'){c[k]='no';log('Agroexport Norte (portal)',`Desconectó ${n}`);commit();return}c[k]='conectando';render();setTimeout(()=>{c[k]='activo';log('Agroexport Norte (portal)',`Conectó ${n}. Primera sincronización: 412 trabajadores`);save();render();toast(n+' conectado')},1200)},
+ 'xls-up'(){S.emp.excel={rows:XLS(),removed:[],imported:false,file:'planilla_noviembre.xlsx',when:'hace un momento',busy:true};render();setTimeout(()=>{S.emp.excel.busy=false;log('Agroexport Norte (portal)','Subió planilla_noviembre.xlsx. 415 filas leídas');commit()},1200)},
+ 'xls-fix'(el){const x=S.emp.excel,i=+el.dataset.i,r=x.rows[i],e=rowErr(x,i)[0]||'';if(e.startsWith('Duplicado'))x.removed.push(i);else if(e.startsWith('DNI'))r.n='46677120';else if(e.startsWith('Sueldo'))r.s='2100';else if(e.startsWith('Celular'))r.c='981234567';else if(e.startsWith('Carné'))r.n='001234567';log('Agroexport Norte (portal)',`Corrigió la fila ${i+2} de la planilla`);commit()},
+ 'xls-import'(){const x=S.emp.excel,n=x.rows.length-x.removed.length-x.rows.filter((_,i)=>rowErr(x,i).length).length;x.imported=true;log('Agroexport Norte (portal)',`Importó ${n} filas válidas de la planilla`);commit();toast(n+' filas importadas')},
+ 'alta-open'(){U.altaOpen=true;U.altaErr='';render()},
+ 'alta-cancel'(){U.altaOpen=false;render()},
+ 'alta-save'(){const d=$('#f-adni').value.replace(/\D/g,''),n=$('#f-anom').value.trim(),s=parseFloat($('#f-asal').value);if(d.length!==8||!n||!(s>0)){U.altaErr='Completa DNI de 8 dígitos, nombre y sueldo.';return render()}if(findStaff(d)){U.altaErr='Ese DNI ya está en la planilla.';return render()}S.staff.push({dni:d,name:n,cargo:'Por asignar',sal:s,st:'activo',pend:0,nuevo:1});U.altaOpen=false;log('Agroexport Norte (portal)',`Registró el alta de ${n}`);commit();toast('Alta registrada. Ya puede registrarse en la app con su DNI.')},
+ 'baja-ask'(el){const s=findStaff(el.dataset.dni),isL=s.id==='lq',p=isL?pendingLuc():s.pend;U.modal={t:'Dar de baja a '+s.name,b:`<p>Fecha de cese: ${S.period.day} de noviembre de 2026.</p><label class="fld"><span>Motivo</span><select><option>Renuncia</option><option>Término de contrato</option><option>Despido</option></select></label><p>Al confirmar, su app queda bloqueada al instante. El saldo pendiente de ${m(p)} se descuenta en su liquidación.</p>`,a:[{l:'Cancelar',act:'mclose',cls:'g'},{l:'Confirmar baja',act:'baja-do',cls:'d',attr:`data-dni="${s.dni}"`}]};render()},
+ 'baja-do'(el){const s=findStaff(el.dataset.dni);if(s.id==='lq'){S.worker.status='cesado';S.worker.ceseDay=S.period.day;notify('Agroexport Norte registró tu cese. Ya no puedes pedir adelantos.')}else s.st='cesado';U.modal=null;log('Agroexport Norte (portal)',`Dio de baja a ${s.name}`);commit();toast(`Baja registrada. La app de ${s.name.split(' ')[0]} quedó bloqueada.`)},
+ reactivar(el){const s=findStaff(el.dataset.dni);if(s.id==='lq'){S.worker.status='activo';S.worker.ceseDay=null;notify('Tu acceso a adelantos está activo otra vez.')}else s.st='activo';log('Agroexport Norte (portal)',`Reactivó a ${s.name}`);commit();toast('Trabajador reactivado')},
+ rule(el){const k=el.dataset.k,d=+el.dataset.d,[lo,hi,st]=LIM[k];const nv=Math.max(lo,Math.min(hi,S.rules[k]+d*st));if(nv===S.rules[k])return;S.rules[k]=nv;ruleChanged(k)},
+ rset(el){const k=el.dataset.k;if(S.rules[k]===el.dataset.v)return;S.rules[k]=el.dataset.v;ruleChanged(k)},
+ cyc(el){const s=+el.dataset.s;S.emp.cycle=s;if(s===0)S.emp.paid=null;const L=['Reinició el ciclo de descuentos','Cerró el periodo y generó el archivo de descuentos',S.emp.conns.ofisis==='activo'?'Envió el archivo de descuentos a Ofisis':'Cargó el archivo de descuentos en su planilla','','Cerró la conciliación de noviembre'];if(L[s])log('Agroexport Norte (portal)',L[s]);commit()},
+ 'file-prev'(){const lines=['TIPO_DOC,NRO_DOC,NOMBRE,CONCEPTO,MONTO'];descRows().filter(r=>r.dni).forEach(r=>lines.push(`DNI,${r.dni},${r.name},ADELANTO PILOTO,${(r.amt+r.wf).toFixed(2)}`));lines.push('... 126 filas más');lines.push('TOTAL,,,,'+descTotals().desc.toFixed(2));U.modal={t:'descuentos_agroexport_2026-11.csv',b:`<p>Formato listo para cargar en el software de planilla.</p><pre>${esc(lines.join('\n'))}</pre>`,a:[{l:'Cerrar',act:'mclose',cls:'g'},{l:'Descargar',act:'dl-sim'}]};render()},
+ 'dl-sim'(){U.modal=null;render();toast('Descarga simulada del archivo de descuentos')},
+ pay(){const v=parseFloat(($('#f-pay').value||'').replace(/,/g,''));if(!(v>=0))return toast('Escribe un monto válido');S.emp.paid=v;S.emp.cycle=3;log('Agroexport Norte (portal)',`Registró pago de ${m(v)}`);commit()},
+ inv(el){const i=el.dataset.i,amt=i==='nov'?descTotals().ef:i==='oct'?905:812,b=amt/1.18;U.modal={t:'Factura '+(i==='nov'?'F001-000671':i==='oct'?'F001-000538':'F001-000412'),b:`<div class="card" style="margin-top:4px">${row('Cliente','Agroexport Norte S.A.C.')}${row('Concepto','Comisiones asumidas por la empresa')}${row('Valor de venta',m(b))}${row('IGV 18%',m(amt-b))}${row('Total',m(amt),'tot')}</div>`,a:[{l:'Cerrar',act:'mclose',cls:'g'},{l:'Descargar PDF',act:'dl-inv'}]};render()},
+ 'dl-inv'(){U.modal=null;render();toast('Descarga simulada de la factura')},
+ invite(){const e=$('#f-ue').value.trim(),r=$('#f-ur').value;if(!/^\S+@\S+\.\S+$/.test(e)){U.uErr='Escribe un correo válido.';return render()}U.uErr='';S.emp.users.push({n:e.split('@')[0],e,r,st:'pendiente'});log('Agroexport Norte (portal)',`Invitó a ${e} como ${r}`);commit();toast('Invitación enviada')},
+ qf(el){U.qf=el.dataset.v;render()},
+ 'q-ok'(el){okAdv(adv(el.dataset.id),'Operaciones')},
+ 'q-fail'(el){failAdv(el.dataset.id,'Operaciones')},
+ 'conc-ok'(){S.emp.cycle=4;log('Operaciones','Diferencia de Agroexport Norte resuelta con Finanzas');commit()},
+ 'conc-cob'(){S.ops.saDone=true;log('Operaciones','Diferencia de Seguridad Andina pasada a cobranza');commit()},
+ 'conc-rem'(){S.ops.rsSent=true;log('Operaciones','Recordatorio de pago enviado a Retail Sur');commit();toast('Recordatorio enviado')},
+ 'mora-act'(el){S.ops.moraSt[el.dataset.id]=el.dataset.v;log('Cobranza',`${el.dataset.id}: ${el.dataset.v}`);commit()},
+ 'scr-desc'(el){const s=S.ops.screen[+el.dataset.i];s.st='descartada';log('Oficial de cumplimiento',`Descartó coincidencia de ${s.n}`);commit()},
+ 'al-act'(el){const a=S.ops.alerts.find(x=>x.id==el.dataset.id);a.st=el.dataset.v;log('Oficial de cumplimiento',`${a.t}: ${el.dataset.v.toLowerCase()}`);commit()},
+ 'lead-asg'(el){S.leads[+el.dataset.i].asg=1;log('Operaciones',`Prospecto ${S.leads[+el.dataset.i].emp} asignado a comercial`);commit()},
+ 'tk-reply'(el){const t=S.tickets.find(x=>x.id===el.dataset.id);U.modal={t:'Responder '+t.id,b:`<p>${esc(t.who)}: ${esc(t.text)}</p><label class="fld"><span>Respuesta</span><textarea id="f-tk">Hola, revisamos tu caso. Tu adelanto está registrado y lo puedes ver en Movimientos.</textarea></label>`,a:[{l:'Cancelar',act:'mclose',cls:'g'},{l:'Enviar y cerrar',act:'tk-send',attr:`data-id="${t.id}"`}]};render()},
+ 'tk-send'(el){const t=S.tickets.find(x=>x.id===el.dataset.id);t.status='respondido';if(t.w==='lq')notify(`Soporte respondió tu ${t.type.toLowerCase()} ${t.id}.`);U.modal=null;log('Soporte',`Respondió ${t.id}`);commit();toast('Respuesta enviada')}
+};
+const ON={
+ amt(t){U.draft.amount=+t.value;$('#p-amt').textContent=m(U.draft.amount,0);$('#p-sum').innerHTML=sumRows(U.draft.amount,null);document.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('on',+b.dataset.a===U.draft.amount))},
+ pct(t){$('#v-pct').textContent=t.value+'%'}};
+const CH={
+ pct(t){const v=+t.value;if(v===S.rules.pct)return;S.rules.pct=v;ruleChanged('pct')},
+ authchk(t){U.authChk=t.checked},
+ autosave(t){S.worker.autoSave=t.checked;log('Lucía Quispe (app)',t.checked?'Activó el ahorro automático':'Desactivó el ahorro automático');commit()}};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=ACT[el.dataset.act];if(!f)return;if(el.tagName==='A')e.preventDefault();f(el,e)});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.on;if(k&&ON[k])ON[k](t)});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.ch;if(k&&CH[k])CH[k](t)});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('vgrp'))U.openG[d.dataset.v]=d.open},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&U.modal){U.modal=null;render()}});
+
+/* ============ init ============ */
+(function(){let on=true;try{on=localStorage.getItem('piloto-notes')!=='0'}catch(e){}$('#notesT').checked=on;document.body.classList.toggle('nonotes',!on);
+ $('#notesT').addEventListener('change',e=>{document.body.classList.toggle('nonotes',!e.target.checked);try{localStorage.setItem('piloto-notes',e.target.checked?'1':'0')}catch(x){}});
+ lucAll().forEach(a=>{if(a.status==='en_proceso')later(a.id,'ok',1500);if(a.status==='reintentando')later(a.id,'retry',3000)});
+ if(location.hash)fromHash();else go('home',{root:1})})();
+</script>
+</body>
+</html>

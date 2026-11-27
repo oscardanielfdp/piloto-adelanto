@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piloto · Adelanto de sueldo en Perú · Caso de negocio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f5f1;--card:#ffffff;--line:#e4e1d8;--line2:#d3cfc3;
+  --ink:#14122b;--ink2:#46435e;--ink3:#6b6880;
+  --pri:#4b36d6;--pri2:#ece9ff;--pri3:#2f1fa3;
+  --ok:#12a26b;--ok2:#e3f6ee;--warn:#c07400;--warn2:#fff2dc;--bad:#d6334a;--bad2:#fde8eb;
+  --gray2:#efede7;
+  --r:14px;--sh:0 1px 2px rgba(20,18,43,.05),0 8px 24px -12px rgba(20,18,43,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:var(--pri);color:#fff}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:6px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:10px;border:2px solid var(--paper)}
+a{color:var(--pri);text-underline-offset:3px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.018em;text-wrap:balance;line-height:1.1}
+h2{font-size:clamp(26px,3vw,38px);font-weight:700;max-width:22ch}
+h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+p{max-width:68ch}
+.wrap{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;padding:28px 18px;border-right:1px solid var(--line);background:var(--paper);overflow:auto}
+nav.side .brand{font-family:"Inter Tight";font-weight:800;font-size:20px;letter-spacing:-.03em;margin-bottom:4px}
+nav.side .sub{font-size:12px;color:var(--ink3);margin-bottom:22px}
+nav.side a{display:block;color:var(--ink2);text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:8px}
+nav.side a:hover{background:var(--gray2);color:var(--ink)}
+nav.side a.on{background:var(--pri2);color:var(--pri3);font-weight:600}
+nav.side .cta{margin-top:18px;background:var(--ink);color:#fff;text-align:center;font-weight:600}
+nav.side .cta:hover{background:var(--pri);color:#fff}
+main{min-width:0}
+section{padding:72px 56px;border-bottom:1px solid var(--line)}
+section>.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+section>.head p{color:var(--ink2);max-width:46ch}
+.lead{font-size:17px;color:var(--ink2);margin-top:12px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.box{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.muted{color:var(--ink3)}.small{font-size:13px}.xs{font-size:12px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;text-decoration:none}
+.t-pub{background:var(--ok2);color:#0b7a50}.t-sup{background:var(--warn2);color:#8a5400}.t-rea{background:var(--pri2);color:var(--pri3)}.t-gray{background:var(--gray2);color:var(--ink2)}.t-bad{background:var(--bad2);color:#a3192e}
+a.tag:hover{text-decoration:underline}
+td .tag{white-space:normal;line-height:1.35;padding:3px 8px}
+#costos td:first-child{min-width:170px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;color:var(--ink3);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line2)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;white-space:nowrap}
+
+#resumen{padding-top:64px;background:var(--ink);color:#fff;border:0}
+#resumen h1{font-size:clamp(40px,5.4vw,76px);font-weight:800;letter-spacing:-.028em;max-width:14ch}
+#resumen h1 em{font-style:normal;color:#b3a8ff}
+#resumen .lead{color:#c9c6dd;max-width:60ch}
+.conds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.12);border-radius:var(--r);overflow:hidden;margin-top:40px}
+.conds div{background:#1d1a3a;padding:20px}
+.conds b{display:block;font-family:"Inter Tight";font-size:17px;margin:8px 0 6px;letter-spacing:-.01em}
+.conds span{font-size:13.5px;color:#c9c6dd}
+.conds i{font-style:normal;font-size:12px;color:#b3a8ff;font-weight:600}
+.tl{margin-top:40px;position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.tl:before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(255,255,255,.18)}
+.tl div{position:relative;padding-top:28px;padding-right:12px}
+.tl div:before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:#1d1a3a;border:3px solid #b3a8ff}
+.tl div.done:before{background:#b3a8ff}
+.tl b{display:block;font-family:"Inter Tight";font-size:22px;letter-spacing:-.02em}
+.tl span{font-size:13px;color:#c9c6dd}
+.keyrow{display:flex;gap:40px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14)}
+.keyrow div{font-size:13px;color:#c9c6dd}
+.keyrow b{display:block;font-family:"Inter Tight";color:#fff;font-size:26px;letter-spacing:-.02em}
+.btnrow{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;text-decoration:none;font-size:14px}
+.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:#b3a8ff}
+.btn.o{border:1px solid rgba(255,255,255,.3);color:#fff}.btn.o:hover{background:rgba(255,255,255,.08)}
+
+.sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sys .col{display:flex;flex-direction:column;gap:10px}
+.sys .colh{font-size:12px;font-weight:600;color:var(--ink3);padding:0 2px}
+.node{background:var(--card);border-radius:10px;box-shadow:var(--sh);padding:11px 12px;font-size:13px}
+.node b{display:block;font-size:13.5px}
+.node .xs{color:var(--ink3);overflow-wrap:anywhere}
+.node.weak{box-shadow:0 0 0 1.5px var(--bad) inset,var(--sh)}
+.proc{display:flex;gap:0;margin-top:14px;overflow-x:auto;padding-bottom:6px}
+.proc div{flex:1 0 132px;padding:12px 18px 12px 24px;font-size:12.5px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);margin-right:-6px}
+.proc div:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);padding-left:14px}
+.proc div:nth-child(odd){background:#fff}.proc div:nth-child(even){background:#e9e6f7}
+.proc b{display:block;font-size:13px}
+.proc .red{color:var(--bad);font-weight:600}
+.vs{display:grid;grid-template-columns:1fr 28px 1fr;gap:0}
+.vs>div{padding:11px 14px;border-bottom:1px solid var(--line);font-size:13.5px}
+.vs>div:nth-last-child(-n+3){border-bottom:0}
+.vs .a{color:var(--ink2)}.vs .arr{display:flex;align-items:center;justify-content:center;color:var(--pri)}
+.vs .b{font-weight:600}
+.vs .h{font-size:12px;font-weight:600;color:var(--ink3);border-bottom:1px solid var(--line2)}
+.tsyue{display:flex;gap:10px;align-items:flex-end;height:200px;margin-top:14px}
+.tsyue .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:12px;text-align:center;line-height:1.3}
+.tsyue .bar i{display:block;width:100%;border-radius:6px 6px 2px 2px}
+
+.mx{overflow-x:auto}
+.mx table{min-width:900px}
+.mx th{text-align:center;vertical-align:bottom;font-size:11.5px;line-height:1.25}
+.mx th:first-child{text-align:left}
+.mx td{text-align:center;padding:8px 6px}
+.mx td:first-child{text-align:left;font-weight:500}
+.mx .us{background:var(--pri2)}
+.d{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}
+.d.y{background:var(--ok)}.d.n{background:transparent;box-shadow:0 0 0 1.5px var(--line2) inset}.d.q{background:var(--gray2);box-shadow:0 0 0 1.5px var(--line2) inset}
+.d.p{background:var(--pri)}.d.h{background:linear-gradient(90deg,var(--ok) 50%,var(--gray2) 50%)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink3);margin-top:12px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.refs td{font-size:13px}
+.refs td:first-child{font-weight:600;white-space:nowrap}
+.refs .take{color:var(--pri3);font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.shots figure{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.shots img{width:100%;height:260px;object-fit:cover;object-position:top;display:block;background:var(--gray2)}
+.shots figcaption{padding:10px 12px;font-size:12.5px;color:var(--ink2)}
+.shots figcaption b{display:block;font-size:13px;color:var(--ink)}
+
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.pillars div{background:var(--card);padding:22px}
+.pillars b{font-family:"Inter Tight";font-size:18px;display:block;margin-bottom:6px;letter-spacing:-.015em}
+.pillars p{font-size:13.5px;color:var(--ink2)}
+.pillars .from{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;padding:0;background:none}
+
+.band{border-radius:var(--r);padding:16px}
+.band>.bh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:12px;flex-wrap:wrap}
+.band .items{display:grid;gap:10px}
+.b1{background:#ebe8fb}.b1 .items{grid-template-columns:repeat(3,1fr)}
+.b2{background:var(--ink);color:#fff}.b2 .items{grid-template-columns:repeat(7,1fr)}
+.b2 .node{background:#24204a;color:#fff;box-shadow:none}.b2 .node .xs{color:#b9b5d6}
+.b2 .bh .xs{color:#b9b5d6}
+.b3{background:var(--gray2)}.b3 .items{grid-template-columns:repeat(3,1fr)}
+.conn{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.flowpipe{display:flex;justify-content:center;gap:60px;padding:8px 0;color:var(--ink3);font-size:12px}
+
+.swim{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow-x:auto}
+.swim-in{position:relative;min-width:1080px}
+.lane{display:grid;grid-template-columns:120px repeat(10,1fr);border-bottom:1px solid var(--line);min-height:100px}
+.lane:last-child{border-bottom:0}
+.lane .ln{display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:13px;background:#faf9f6;border-right:1px solid var(--line)}
+.lane .cell{display:flex;align-items:center;justify-content:center;padding:10px 7px;position:relative;z-index:2}
+.step{background:var(--card);border-radius:10px;padding:8px 9px;font-size:12px;line-height:1.3;box-shadow:0 0 0 1.5px var(--line2) inset;width:100%}
+.step b{display:block;font-size:11px;color:var(--pri);margin-bottom:2px}
+.step.pl{background:var(--pri2);box-shadow:0 0 0 1.5px #cfc8ff inset}
+#swimsvg{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+
+.scr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.scr a{display:block;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s cubic-bezier(.16,1,.3,1)}
+.scr a:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,18,43,.06),0 18px 32px -14px rgba(20,18,43,.32)}
+.scr img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center top;display:block;background:var(--gray2)}
+.scr div{padding:10px 12px;font-size:13px}
+.scr div b{display:block}
+.scr div span{color:var(--ink3);font-size:12px}
+.journeys{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-top:20px}
+.journeys ul{list-style:none;font-size:13px;margin-top:8px}
+#j-app{columns:2;column-gap:20px}#j-app li{break-inside:avoid}
+.journeys li{padding:6px 0;border-bottom:1px solid var(--line)}
+.journeys li:last-child{border-bottom:0}
+.journeys li a{color:var(--ink);text-decoration:none}.journeys li a:hover{color:var(--pri)}
+
+.ctrls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 22px}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.ctrl label b{color:var(--ink);font-size:13.5px;white-space:nowrap}
+.ctrl input[type=range]{width:100%;accent-color:var(--pri)}
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.sc{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px;display:flex;flex-direction:column}
+.sc .who{font-size:12.5px;color:var(--ink3);margin:4px 0 14px;min-height:38px}
+.wf{display:grid;grid-template-columns:110px 1fr 56px;gap:7px 8px;align-items:center;font-size:12.5px}
+.wf .bar{height:14px;border-radius:4px;background:var(--gray2);position:relative;overflow:hidden}
+.wf .bar i{position:absolute;top:0;bottom:0;border-radius:4px}
+.wf .v{text-align:right;font-weight:600}
+.wf .tot{font-weight:700}
+.sc .big{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc .wf{margin-bottom:16px}
+.sc .big div{font-size:12px;color:var(--ink3)}
+.sc .big b{display:block;font-family:"Inter Tight";font-size:22px;color:var(--ink);letter-spacing:-.02em}
+.sc .big b.neg{color:var(--bad)}
+.vol{margin-top:16px}
+.vol td.hi{font-weight:700}
+
+.gantt{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow-x:auto}
+.gin{min-width:1000px;position:relative}
+.grow{display:grid;grid-template-columns:320px repeat(12,1fr);align-items:center;border-bottom:1px solid var(--line);min-height:36px}
+.grow.gh{font-size:11.5px;color:var(--ink3);font-weight:600;min-height:32px;background:#faf9f6}
+.grow.gh div{text-align:center}
+.grow.gh div:first-child{text-align:left}
+.grow .gl{padding:6px 14px;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center;grid-column:1}
+.grow.sec{background:#faf9f6;min-height:30px}
+.grow.sec .gl{font-weight:700;font-size:12px;color:var(--ink2)}
+.gb{height:18px;border-radius:5px;margin:0 3px;position:relative;z-index:2;grid-row:1}
+.gb.dev{background:var(--pri)}.gb.ctr{background:#8b7cf0}.gb.cx{background:var(--ok)}.gb.slow{background:#c9c4ea}
+.gb.blk{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--bad)}
+.gms{position:absolute;top:32px;bottom:0;width:0;border-left:2px dashed var(--ink);z-index:3}
+.gms span{position:absolute;top:4px;left:6px;font-size:11px;font-weight:700;background:var(--ink);color:#fff;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.blocks .box{padding:16px}
+.blocks b{display:block;font-size:14px;margin:8px 0 4px}
+.blocks p{font-size:13px;color:var(--ink2)}
+.blocks .wa{margin-top:8px;font-size:12.5px;color:#0b7a50;font-weight:600}
+
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.phases>div{background:var(--card);padding:20px;border-right:1px solid var(--line)}
+.phases>div:last-child{border-right:0}
+.phases .ph{font-size:12px;font-weight:600;color:var(--pri)}
+.phases h3{margin:4px 0 4px;font-size:20px}
+.phases .when{font-size:12.5px;color:var(--ink3);margin-bottom:12px}
+.phases ul{list-style:none;font-size:13px}
+.phases li{padding:5px 0 5px 16px;position:relative}
+.phases li:before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--pri)}
+.phases .kpi{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+.phases .kpi b{color:var(--ink)}
+.chan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.chan b{display:block;margin:8px 0 4px;font-size:14px}
+
+.req td:nth-child(5){white-space:nowrap}
+.yes{color:var(--bad);font-weight:700}.no{color:var(--ok);font-weight:700}
+.opps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.opps .box b{display:block;font-size:14px;margin-bottom:4px}
+.opps .box p{font-size:13px;color:var(--ink2)}
+
+.risk{display:grid;grid-template-columns:1fr 90px 1.3fr;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.risk>div{padding:13px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+.risk>div:nth-last-child(-n+3){border-bottom:0}
+.risk .rh{font-size:12px;font-weight:600;color:var(--ink3);background:#faf9f6}
+.lvl{display:inline-flex;gap:3px}.lvl i{width:12px;height:12px;border-radius:3px;background:var(--gray2)}
+.lvl.l3 i{background:var(--bad)}.lvl.l2 i:nth-child(-n+2){background:var(--warn)}.lvl.l1 i:first-child{background:var(--ok)}
+
+.meth{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.meth>div{padding:0 22px 0 0;position:relative}
+.meth .n{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.meth:before{content:"";position:absolute;top:18px;left:18px;right:18px;height:2px;background:var(--line2)}
+.meth b{display:block;font-size:15px;margin-bottom:4px}
+.meth p{font-size:13px;color:var(--ink2)}
+.meth .out{margin-top:8px;font-size:12px;color:var(--pri3);font-weight:600}
+.foot{padding:28px 56px;font-size:12px;color:var(--ink3)}
+
+@media (max-width:1100px){
+  .wrap{grid-template-columns:1fr}
+  nav.side{position:sticky;top:0;height:auto;z-index:50;display:flex;gap:4px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}
+  nav.side .brand,nav.side .sub{display:none}
+  nav.side a{white-space:nowrap}
+  nav.side .cta{margin-top:0}
+  section{padding:48px 22px}
+  .conds,.g4,.ctrls,.blocks,.opps,.chan,.phases,.meth,.shots,.scr,.sys{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scen,.pillars,.g3,.journeys,.g2{grid-template-columns:1fr}
+  .b2 .items{grid-template-columns:repeat(2,1fr)}.b1 .items,.b3 .items{grid-template-columns:1fr}
+  .tl{grid-template-columns:repeat(2,1fr);row-gap:18px}.tl:before{display:none}
+  .meth:before{display:none}.meth>div{margin-bottom:18px}
+  .phases>div{border-bottom:1px solid var(--line)}
+  .risk{grid-template-columns:1fr}.risk .rh{display:none}.risk>div:nth-child(3n+1){padding-bottom:4px;border-bottom:0}.risk>div:nth-child(3n+2){padding-top:0;padding-bottom:4px;border-bottom:0}
+  .vs{grid-template-columns:1fr 20px 1fr}
+}
+@media (max-width:560px){
+  .conds,.g4,.ctrls,.blocks,.opps,.chan,.phases,.meth,.shots,.scr,.sys,.b2 .items{grid-template-columns:1fr}
+  .keyrow{gap:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="side" id="nav">
+  <div class="brand">Piloto</div>
+  <div class="sub">Adelanto de sueldo · Perú · nov 2026</div>
+  <a href="#resumen">Resumen</a>
+  <a href="#tsy">Ingeniería inversa</a>
+  <a href="#referencias">Referencias</a>
+  <a href="#propuesta">Propuesta</a>
+  <a href="#arquitectura">Arquitectura</a>
+  <a href="#flujo">Flujo del proceso</a>
+  <a href="#pantallas">Pantallas y MVP</a>
+  <a href="#economia">Unit economics</a>
+  <a href="#roadmap">Roadmap técnico</a>
+  <a href="#costos">Costos</a>
+  <a href="#plan">MVP, piloto y GTM</a>
+  <a href="#requisitos">Requisitos para operar</a>
+  <a href="#riesgos">Riesgos</a>
+  <a href="#metodo">Cómo se hizo</a>
+  <a class="cta" href="../mockups/index.html" target="_blank" rel="noopener">Abrir el MVP</a>
+</nav>
+<main>
+
+<section id="resumen">
+  <h1>Se puede lanzar. <em>Con cuatro condiciones.</em></h1>
+  <p class="lead">El producto se construye con IA en semanas y con costo fijo bajo. Lo que marca el ritmo no es el código. Son cuatro condiciones y una empresa piloto.</p>
+  <div class="conds">
+    <div><i>Condición 1</i><b>Una empresa piloto firmada</b><span>De la red del fundador. Sin ella no hay a quién adelantar.</span></div>
+    <div><i>Condición 2</i><b>Opinión legal de la comisión</b><span>Confirma que es comisión y no interés, y si toca registro SBS.</span></div>
+    <div><i>Condición 3</i><b>Capital o empresa que fondee</b><span>S/ 150 mil por cada 1,000 usuarios activos. S/ 0 si la empresa pone el dinero.</span></div>
+    <div><i>Condición 4</i><b>Cuenta empresarial con transferencias</b><span>Al inicio se paga a mano desde la banca empresa. La API llega después.</span></div>
+  </div>
+  <div class="tl">
+    <div class="done"><b>Hoy</b><span>Estudio, ingeniería inversa y MVP navegable</span></div>
+    <div><b>Semana 4</b><span>Producto funcionando con datos de prueba</span></div>
+    <div><b>Semana 7</b><span>Primer adelanto real, desembolso manual</span></div>
+    <div><b>Semana 12</b><span>Desembolso automático y apps en tiendas</span></div>
+    <div><b>Mes 6</b><span>10 empresas y data real de mora</span></div>
+  </div>
+  <div class="keyrow">
+    <div><b>S/ 3,300</b>costo fijo mensual</div>
+    <div><b>S/ 6k a 11k</b>inversión inicial sin capital</div>
+    <div><b>S/ 2.09</b>margen por adelanto, capital propio</div>
+    <div><b>≈ 530</b>usuarios activos para cubrir costos</div>
+  </div>
+  <div class="btnrow">
+    <a class="btn w" href="../mockups/index.html" target="_blank" rel="noopener">Abrir el MVP funcional</a>
+    <a class="btn o" href="#economia">Ver los números y sus fuentes</a>
+  </div>
+</section>
+
+<section id="tsy">
+  <div class="head">
+    <div><h2>TuSueldoYa! funciona sobre piezas de 2020. Ahí está la entrada.</h2></div>
+    <p class="small">Leído desde lo que el navegador descarga de sus dos portales y de sus servidores públicos. Sin entrar a ninguna cuenta.</p>
+  </div>
+
+  <h3 style="margin-bottom:12px">Su sistema</h3>
+  <div class="sys">
+    <div class="col"><div class="colh">Pantallas</div>
+      <div class="node"><b>Web pública</b><span class="xs">WordPress en Apache, Amazon Linux</span></div>
+      <div class="node"><b>Portal trabajador</b><span class="xs">Next.js · 51 archivos, 472 módulos</span></div>
+      <div class="node"><b>Portal empresa</b><span class="xs">Next.js · mismo balanceador AWS</span></div>
+      <div class="node weak"><b>Apps iOS y Android</b><span class="xs">2.5 estrellas en Play, 3.1 en App Store</span></div>
+    </div>
+    <div class="col"><div class="colh">Servidor</div>
+      <div class="node"><b>API principal</b><span class="xs">api2.tusueldoya.com · Node.js Express</span></div>
+      <div class="node"><b>Microservicios</b><span class="xs">ms.tusueldoya.com · AWS API Gateway</span></div>
+      <div class="node"><b>Consola interna</b><span class="xs">No pública. Caja, empresas, promociones, auditoría</span></div>
+    </div>
+    <div class="col"><div class="colh">Servicios que llama</div>
+      <div class="node"><b>Login, registro, biometría</b><span class="xs">/securities/login · /biometric/evaluate-liveness</span></div>
+      <div class="node"><b>Planilla por Excel</b><span class="xs">/customers/bulk-load · bulk-variable-salary · bulk-drop</span></div>
+      <div class="node"><b>Conciliación</b><span class="xs">/conciliations/discounts · bulk-results</span></div>
+      <div class="node"><b>Caja y tarjetas</b><span class="xs">/cash/opening · /cash/closing · credit-cards-tokens</span></div>
+    </div>
+    <div class="col"><div class="colh">Proveedores</div>
+      <div class="node"><b>FacePhi Selphi</b><span class="xs">Biometría con prueba de vida</span></div>
+      <div class="node"><b>Google reCAPTCHA y Analytics</b><span class="xs">Login y medición</span></div>
+      <div class="node weak"><b>Bancos por transferencia</b><span class="xs">Sin billeteras. Estados Pendiente y Abonado</span></div>
+      <div class="node weak"><b>Excel de la empresa</b><span class="xs">DOCUMENT_TYPE, DOCUMENT_NUMBER, CELLPHONE, EMAIL, SALARY, PMAXAVAILABLE, INITPLANILLA</span></div>
+    </div>
+  </div>
+  <div class="legend"><span><i class="d" style="background:#fff;box-shadow:0 0 0 1.5px var(--bad) inset;border-radius:4px"></i>Punto débil</span></div>
+
+  <h3 style="margin:34px 0 0">Su proceso</h3>
+  <div class="proc">
+    <div><b>1. Convenio</b>Contrato cargado en el portal</div>
+    <div><b>2. Excel</b><span class="red">RR.HH. sube la planilla cada mes</span></div>
+    <div><b>3. Registro</b>DNI, cuenta, CCI, selfie</div>
+    <div><b>4. Disponible</b><span class="red">Monto fijo menos adelantos</span></div>
+    <div><b>5. Pedido</b>Monto y comisión</div>
+    <div><b>6. Abono</b><span class="red">Transferencia a banco</span></div>
+    <div><b>7. Descuentos</b>Archivo a la empresa</div>
+    <div><b>8. Resultados</b><span class="red">Otro Excel de vuelta</span></div>
+    <div><b>9. Pago</b>La empresa paga</div>
+  </div>
+
+  <div class="grid g2" style="margin-top:34px;align-items:start">
+    <div class="box">
+      <h3>Su precio frente al nuestro</h3>
+      <p class="small muted" style="margin-top:4px">Comisión por adelanto, IGV incluido</p>
+      <div class="tsyue">
+        <div class="bar"><b>S/ 3.90</b><i style="height:70px;background:var(--line2)"></i>TSY por S/ 50<br><span class="muted">7.8% del monto</span></div>
+        <div class="bar"><b>S/ 7.80</b><i style="height:140px;background:var(--bad)"></i>TSY por S/ 100<br><span class="muted">si escala igual</span></div>
+        <div class="bar"><b>S/ 4.00</b><i style="height:72px;background:var(--pri)"></i>Piloto por S/ 100<br><span class="muted">4% del monto</span></div>
+        <div class="bar"><b>S/ 7.00</b><i style="height:126px;background:#8b7cf0"></i>Piloto por S/ 300<br><span class="muted">2.3% del monto</span></div>
+      </div>
+      <p class="xs muted" style="margin-top:12px"><span class="tag t-pub">Público</span> S/ 3.90 por S/ 50: descripción de TuSueldoYa! en App Store Perú. Su tarifario completo viene del servidor y no es visible.</p>
+    </div>
+    <div class="box">
+      <h3>Su economía por adelanto de S/ 50</h3>
+      <table style="margin-top:10px">
+        <tr><td>Comisión cobrada</td><td class="num">S/ 3.90</td><td><span class="tag t-pub">Público</span></td></tr>
+        <tr><td>Menos IGV (18%)</td><td class="num">− S/ 0.59</td><td><span class="tag t-pub">Ley</span></td></tr>
+        <tr><td>Menos transferencia bancaria</td><td class="num">− S/ 0.30</td><td><span class="tag t-sup">Supuesto</span></td></tr>
+        <tr><td>Menos mora 1%</td><td class="num">− S/ 0.50</td><td><span class="tag t-sup">Supuesto</span></td></tr>
+        <tr><td><b>Margen por adelanto</b></td><td class="num"><b>S/ 2.51</b></td><td></td></tr>
+      </table>
+      <p class="xs muted" style="margin-top:10px">Su costo fijo es más alto que el nuestro: servidores propios en AWS, licencia de FacePhi, tres aplicaciones separadas y un equipo de agencia. No es público, por eso no lo cuantificamos.</p>
+    </div>
+  </div>
+
+  <h3 style="margin:34px 0 10px">Debilidades de 2020 y lo que hacemos con cada una</h3>
+  <div class="box" style="padding:6px 8px">
+    <div class="vs">
+      <div class="h">TuSueldoYa! hoy</div><div class="h"></div><div class="h">Piloto</div>
+      <div class="a">RR.HH. sube un Excel cada mes y otro de resultados</div><div class="arr">→</div><div class="b">Conexión con su software de planilla. El Excel queda de respaldo</div>
+      <div class="a">Disponible fijo, no sigue lo trabajado</div><div class="arr">→</div><div class="b">El disponible crece cada día trabajado</div>
+      <div class="a">Solo transferencia a cuenta bancaria, con estado Pendiente</div><div class="arr">→</div><div class="b">Yape, Plin o cuenta, en segundos</div>
+      <div class="a">S/ 3.90 por cada S/ 50</div><div class="arr">→</div><div class="b">S/ 4 hasta S/ 100, precio a la vista antes de confirmar</div>
+      <div class="a">2.5 estrellas en Google Play con 180 reseñas</div><div class="arr">→</div><div class="b">Una app web instalable primero, satisfacción medida desde el día 1</div>
+      <div class="a">Tres aplicaciones separadas y páginas viejas en producción</div><div class="arr">→</div><div class="b">Una sola base de código para las tres vistas</div>
+      <div class="a">Solo adelanto</div><div class="arr">→</div><div class="b">Ahorro con metas y niveles por buen uso</div>
+    </div>
+  </div>
+</section>
+
+<section id="referencias">
+  <div class="head">
+    <div><h2>Once apps de referencia. Lo que tomamos de cada una.</h2></div>
+    <p class="small">Fuente: capturas oficiales de App Store y Google Play y la descripción de cada tienda. Calificación de la tienda principal.</p>
+  </div>
+  <div class="box mx">
+    <table>
+      <thead><tr><th>Función</th><th>TuSueldoYa!<br>PE</th><th>Anticípate<br>PE</th><th>BCP<br>PE</th><th>Payflow<br>ES PE CO</th><th>Minu<br>MX</th><th>DailyPay<br>US</th><th>Payactiv<br>US</th><th>EarnIn<br>US</th><th>Rain<br>US</th><th>Stream<br>GB</th><th>Branch<br>US</th><th class="us">Piloto</th></tr></thead>
+      <tbody id="mxb"></tbody>
+      <tfoot><tr><td class="xs muted">Calificación</td><td class="xs">2.5</td><td class="xs">5.0 (4)</td><td class="xs">4.8</td><td class="xs">3.9</td><td class="xs">4.3</td><td class="xs">4.8</td><td class="xs">4.7</td><td class="xs">4.8</td><td class="xs">4.9</td><td class="xs">4.8</td><td class="xs">4.8</td><td class="xs us"></td></tr></tfoot>
+    </table>
+    <div class="legend"><span><i class="d y"></i>Sí, visto en capturas</span><span><i class="d h"></i>Parcial (Excel)</span><span><i class="d n"></i>No</span><span><i class="d q"></i>No visible</span><span><i class="d p"></i>Piloto, MVP</span><span><i class="d p" style="opacity:.35"></i>Piloto, fase 2</span></div>
+  </div>
+
+  <div class="box refs" style="margin-top:16px;padding:8px 10px;overflow-x:auto">
+    <table>
+      <thead><tr><th>App</th><th>Modelo</th><th>Lo mejor</th><th>Lo débil</th><th>Tomamos</th></tr></thead>
+      <tbody>
+        <tr><td>Payflow</td><td>La empresa paga cerca de US$ 2 por trabajador al mes. Gratis para el trabajador</td><td>Alianza con Ofisis para entrar por el software de planilla</td><td>3.9 estrellas. Depende de que la empresa pague</td><td class="take">Canal por software de planilla. Opción de fondeo por la empresa</td></tr>
+        <tr><td>Rain</td><td>El trabajador paga US$ 2.99 por transferencia</td><td>Comisión visible antes de confirmar. Reporta 35% más retención</td><td>Cobra por cada retiro</td><td class="take">Precio a la vista en la pantalla de confirmar</td></tr>
+        <tr><td>Payactiv</td><td>Programa del empleador, tarifa por ruta</td><td>"A dónde lo envío" con costo por ruta y una opción gratis</td><td>Muchas rutas confunden</td><td class="take">Elegir destino con el costo de cada uno</td></tr>
+        <tr><td>DailyPay</td><td>US$ 3.49 inmediato o gratis al día hábil siguiente</td><td>Opción lenta gratuita. Tope de US$ 1,000 por día</td><td>Comisión alta en montos chicos</td><td class="take">Tope diario y opción sin costo a futuro</td></tr>
+        <tr><td>Minu</td><td>Plan por trabajador desde 59 MXN al mes</td><td>Ahorro con metas, 50+ beneficios. 60% de adopción reportada</td><td>Paquete complejo de vender</td><td class="take">Ahorro con metas después del adelanto</td></tr>
+        <tr><td>Stream</td><td>Beneficio del empleador</td><td>Coach financiero y revisión de beneficios. 16% menos rotación</td><td>No muestra la comisión en el retiro</td><td class="take">Tablero de bienestar para RR.HH.</td></tr>
+        <tr><td>EarnIn</td><td>Directo al trabajador, propina opcional</td><td>Topes claros: US$ 200 al día, US$ 1,000 por periodo</td><td>No aplica en Perú sin planilla</td><td class="take">Límites simples y visibles</td></tr>
+        <tr><td>BCP, BBVA, Interbank</td><td>Adelanto dentro de la banca. Interbank 4.5% con mínimo S/ 14</td><td>Desde S/ 20, dinero en segundos</td><td>Solo para clientes del banco</td><td class="take">Mínimo de S/ 20. Son el precio a vencer</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="shots">
+    <figure><img src="img/store/rain-appstore-us-04.jpg" alt="Rain, captura de App Store" loading="lazy"><figcaption><b>Rain</b>Precio antes de confirmar</figcaption></figure>
+    <figure><img src="img/store/payactiv-appstore-us-02.png" alt="Payactiv, captura de App Store" loading="lazy"><figcaption><b>Payactiv</b>Destino con costo por ruta</figcaption></figure>
+    <figure><img src="img/store/minu-appstore-mx-01.jpg" alt="Minu, captura de App Store" loading="lazy"><figcaption><b>Minu</b>Disponible y beneficios</figcaption></figure>
+    <figure><img src="img/store/payflow-appstore-es-01.jpg" alt="Payflow, captura de App Store" loading="lazy"><figcaption><b>Payflow</b>Retiro gratis, paga la empresa</figcaption></figure>
+  </div>
+</section>
+
+<section id="propuesta">
+  <div class="head">
+    <div><h2>Piloto: lo mejor del sector, armado para Perú.</h2></div>
+    <p class="small">Seis decisiones de producto. Cada una dice de dónde viene.</p>
+  </div>
+  <div class="pillars">
+    <div><b>Disponible por día trabajado</b><p>El saldo crece cada día. Menos riesgo que un monto fijo y más justo para el trabajador.</p><div class="from"><span class="tag t-rea">DailyPay, Payactiv</span><span class="tag t-gray">Mejora sobre TSY</span></div></div>
+    <div><b>Yape, Plin o cuenta, en segundos</b><p>El trabajador elige el destino. La Ley 32413 ya permite sueldos en billeteras.</p><div class="from"><span class="tag t-rea">Payactiv</span><span class="tag t-gray">Propio</span></div></div>
+    <div><b>Precio a la vista</b><p>S/ 4 hasta S/ 100. Monto, comisión y total a descontar antes de confirmar.</p><div class="from"><span class="tag t-rea">Rain, DailyPay</span></div></div>
+    <div><b>RR.HH. sin Excel</b><p>Conexión con Ofisis, Buk o el sistema de la empresa. El Excel queda de respaldo, con validación por fila.</p><div class="from"><span class="tag t-rea">Payflow con Ofisis</span><span class="tag t-gray">Mejora sobre TSY</span></div></div>
+    <div><b>Fondeo configurable por empresa</b><p>Capital propio, un fondo o la propia empresa. Se cambia sin reescribir nada.</p><div class="from"><span class="tag t-rea">Payflow</span><span class="tag t-gray">Propio</span></div></div>
+    <div><b>Ahorro y niveles</b><p>Metas de ahorro y más porcentaje habilitado por buen uso. Del adelanto a la salud financiera.</p><div class="from"><span class="tag t-rea">Minu, Stream</span><span class="tag t-gray">Propio</span></div></div>
+  </div>
+</section>
+
+<section id="arquitectura">
+  <div class="head">
+    <div><h2>Tres pantallas, un núcleo, nueve conexiones.</h2></div>
+    <p class="small">Stack: Next.js en Vercel y Supabase (base de datos PostgreSQL, usuarios y funciones). Una sola base de código.</p>
+  </div>
+  <div class="band b1">
+    <div class="bh"><b>Pantallas</b><span class="xs muted">Lo que ve cada usuario</span></div>
+    <div class="items">
+      <div class="node"><b>App del trabajador</b><span class="xs">Web instalable primero. iOS y Android en semana 12</span></div>
+      <div class="node"><b>Portal de la empresa</b><span class="xs">Planilla, reglas, descuentos, facturas, bienestar</span></div>
+      <div class="node"><b>Consola de operaciones</b><span class="xs">Desembolsos, fondeo, mora, cumplimiento, soporte</span></div>
+    </div>
+  </div>
+  <div class="flowpipe"><span>↓ pedidos y reglas</span><span>↑ saldos y estados</span></div>
+  <div class="band b2">
+    <div class="bh"><b>Núcleo Piloto</b><span class="xs">Supabase · PostgreSQL · tareas programadas para cortes y conciliación</span></div>
+    <div class="items">
+      <div class="node"><b>Motor de reglas</b><span class="xs">Cuánto, cuándo, cuántas veces</span></div>
+      <div class="node"><b>Libro contable</b><span class="xs">Doble partida. No se borra, se corrige</span></div>
+      <div class="node"><b>Desembolsos</b><span class="xs">Cola y reintentos</span></div>
+      <div class="node"><b>Cobro y conciliación</b><span class="xs">Archivo de descuentos y pago</span></div>
+      <div class="node"><b>Comprobantes</b><span class="xs">Factura o boleta por comisión</span></div>
+      <div class="node"><b>Cumplimiento</b><span class="xs">Listas, alertas, auditoría</span></div>
+      <div class="node"><b>Avisos</b><span class="xs">Código, estado, recordatorio</span></div>
+    </div>
+  </div>
+  <div class="flowpipe"><span>↓ llamadas</span><span>↑ respuestas</span></div>
+  <div class="band b3">
+    <div class="bh"><b>Conexiones externas</b><span class="legend" style="margin:0"><span><i class="d y"></i>Día 1</span><span><i class="d" style="background:var(--warn)"></i>Requiere contrato</span><span><i class="d n"></i>Fase 2</span></span></div>
+    <div class="items" id="conns"></div>
+  </div>
+</section>
+
+<section id="flujo">
+  <div class="head">
+    <div><h2>Un adelanto, de punta a punta.</h2></div>
+    <p class="small">Diez pasos, cuatro actores. Los pasos de Piloto son automáticos.</p>
+  </div>
+  <div class="swim"><div class="swim-in" id="swimin"><svg id="swimsvg"></svg></div></div>
+</section>
+
+<section id="pantallas">
+  <div class="head">
+    <div><h2>El MVP ya funciona. Así se ve la lógica.</h2></div>
+    <p class="small">HTML navegable con estado compartido: lo que pide el trabajador aparece en el portal de la empresa y en la consola. Cada pantalla trae notas de dónde sale cada idea.</p>
+  </div>
+  <div class="scr" id="scr"></div>
+  <div class="journeys">
+    <div class="box"><h3>Recorridos del trabajador · 27</h3><ul id="j-app"></ul></div>
+    <div class="box"><h3>Recorridos de la empresa · 9</h3><ul id="j-emp"></ul></div>
+    <div class="box"><h3>Recorridos de operaciones · 8</h3><ul id="j-ops"></ul></div>
+  </div>
+</section>
+
+<section id="economia">
+  <div class="head">
+    <div><h2>Tres formas de fondear. Mueve los supuestos.</h2></div>
+    <p class="small">Cada dato dice si es público o un supuesto a validar. Los valores iniciales son los de la tabla de datos usados.</p>
+  </div>
+  <div class="box">
+    <div class="ctrls">
+      <div class="ctrl"><label>Usuarios activos <b id="o-u"></b></label><input type="range" id="i-u" min="100" max="20000" step="100" value="1000"><span class="tag t-sup">Supuesto</span></div>
+      <div class="ctrl"><label>Adelantos por usuario al mes <b id="o-n"></b></label><input type="range" id="i-n" min="1" max="5" step="0.5" value="3"><span class="tag t-sup">Supuesto. Payflow: 5</span></div>
+      <div class="ctrl"><label>Monto promedio <b id="o-m"></b></label><input type="range" id="i-m" min="50" max="500" step="10" value="100"><span class="tag t-sup">Supuesto. Payflow: S/ 70</span></div>
+      <div class="ctrl"><label>Comisión con IGV <b id="o-f"></b></label><input type="range" id="i-f" min="2" max="12" step="0.5" value="4"><span class="tag t-gray">Tarifa Piloto hasta S/ 100</span></div>
+      <div class="ctrl"><label>Mora <b id="o-mo"></b></label><input type="range" id="i-mo" min="0" max="5" step="0.25" value="1"><span class="tag t-sup">Supuesto, no publicado</span></div>
+      <div class="ctrl"><label>Tasa anual del fondo <b id="o-t"></b></label><input type="range" id="i-t" min="8" max="30" step="1" value="18"><span class="tag t-sup">Supuesto a cotizar</span></div>
+      <div class="ctrl"><label>Costo por transferencia <b id="o-tr"></b></label><input type="range" id="i-tr" min="0" max="2" step="0.1" value="0.3"><span class="tag t-sup">Supuesto a cotizar</span></div>
+      <div class="ctrl"><label>Costo fijo mensual <b id="o-fx"></b></label><input type="range" id="i-fx" min="1000" max="15000" step="100" value="3300"><span class="tag t-gray">Ver costos</span></div>
+    </div>
+  </div>
+  <div class="scen" id="scen"></div>
+  <div class="box vol" style="overflow-x:auto">
+    <h3>Volumen y resultado mensual por escenario</h3>
+    <table style="margin-top:8px"><thead><tr><th>Usuarios activos</th><th class="num">Adelantos al mes</th><th class="num">Monto adelantado al mes</th><th class="num">Empresa fondea</th><th class="num">Capital propio</th><th class="num">Fondo externo</th><th class="num">Capital inmovilizado</th></tr></thead><tbody id="volb"></tbody></table>
+    <p class="xs muted" style="margin-top:8px">Resultado = margen por adelanto × adelantos − costo fijo. Capital inmovilizado = la mitad del monto mensual, porque cada adelanto se recupera en el siguiente pago de planilla, en promedio a los 15 días.</p>
+  </div>
+  <div class="box" style="margin-top:16px;overflow-x:auto">
+    <h3>Datos usados</h3>
+    <table style="margin-top:8px">
+      <thead><tr><th>Dato</th><th>Valor</th><th>Origen</th><th>Tipo</th></tr></thead>
+      <tbody>
+        <tr><td>Comisión TuSueldoYa!</td><td>S/ 3.90 por S/ 50, IGV incluido</td><td>Descripción en App Store Perú</td><td><span class="tag t-pub">Público</span></td></tr>
+        <tr><td>Adelanto promedio y frecuencia</td><td>S/ 70, 5 al mes por usuario</td><td>Payflow, cifras de su web</td><td><span class="tag t-pub">Público</span></td></tr>
+        <tr><td>Pago de la empresa por trabajador</td><td>Cerca de US$ 2 al mes</td><td>Payflow, web pública</td><td><span class="tag t-pub">Público</span></td></tr>
+        <tr><td>Adelanto bancario</td><td>4.5% con mínimo S/ 14. Desde S/ 20</td><td>Interbank (video oficial), BCP y BBVA (webs)</td><td><span class="tag t-pub">Público</span></td></tr>
+        <tr><td>IGV sobre la comisión</td><td>18%</td><td>Ley del IGV, SUNAT</td><td><span class="tag t-pub">Público</span></td></tr>
+        <tr><td>Monto promedio Piloto</td><td>S/ 100</td><td>Algo sobre Payflow (S/ 70), por debajo de los topes bancarios</td><td><span class="tag t-sup">Supuesto</span></td></tr>
+        <tr><td>Adelantos por usuario</td><td>3 al mes</td><td>Por debajo de Payflow (5), para no inflar</td><td><span class="tag t-sup">Supuesto</span></td></tr>
+        <tr><td>Mora</td><td>1%</td><td>El sector no publica mora. Se cobra por descuento en planilla, el riesgo real es el cese</td><td><span class="tag t-sup">Supuesto</span></td></tr>
+        <tr><td>Costo del fondo</td><td>18% anual por 15 días en promedio</td><td>Referencia de deuda privada para fintech. A cotizar</td><td><span class="tag t-sup">Supuesto</span></td></tr>
+        <tr><td>Transferencia</td><td>S/ 0.30 por envío</td><td>A cotizar con el banco o el procesador de Yape y Plin</td><td><span class="tag t-sup">Supuesto</span></td></tr>
+        <tr><td>Tipo de cambio</td><td>S/ 3.75 por US$</td><td>Referencial</td><td><span class="tag t-sup">Supuesto</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="head">
+    <div><h2>Doce semanas. El código no es el cuello de botella.</h2></div>
+    <p class="small">El desarrollo corre en paralelo a contratos y conexiones. Las barras con borde rojo bloquean. Debajo, cómo se esquiva cada bloqueo.</p>
+  </div>
+  <div class="gantt"><div class="gin" id="gantt"></div></div>
+  <div class="legend"><span><i class="d" style="background:var(--pri);border-radius:3px"></i>Desarrollo con IA</span><span><i class="d" style="background:#8b7cf0;border-radius:3px"></i>Contratos y trámites</span><span><i class="d" style="background:var(--ok);border-radius:3px"></i>Conexiones</span><span><i class="d" style="background:#c9c4ea;border-radius:3px"></i>Lento, no bloquea</span><span><i class="d" style="box-shadow:0 0 0 2px var(--bad) inset;border-radius:3px"></i>Bloquea</span></div>
+  <div class="blocks">
+    <div class="box"><span class="tag t-bad">Bloquea el piloto</span><b>Empresa piloto firmada</b><p>Sin convenio no hay planilla ni descuento.</p><div class="wa">Salida: red del fundador, convenio estándar listo en semana 2</div></div>
+    <div class="box"><span class="tag t-bad">Bloquea el precio</span><b>Opinión legal de la comisión</b><p>Define si aplican topes de tasa y si toca registro SBS.</p><div class="wa">Salida: pedirla en semana 1. Se construye mientras tanto</div></div>
+    <div class="box"><span class="tag t-bad">Bloquea lo automático</span><b>API del banco o procesador</b><p>Contrato y pruebas toman semanas.</p><div class="wa">Salida: pago manual desde la banca empresa en el piloto</div></div>
+    <div class="box"><span class="tag t-sup">Lento, no bloquea</span><b>Convenio con RENIEC</b><p>Validación facial oficial, trámite largo.</p><div class="wa">Salida: proveedor de biometría con prueba de vida desde la semana 5</div></div>
+  </div>
+</section>
+
+<section id="costos">
+  <div class="head">
+    <div><h2>Costo fijo de S/ 3,300 al mes. Cada línea con su origen.</h2></div>
+    <p class="small">Construcción con IA, sin agencia. Lo que pesa es el capital para prestar, que va aparte y es cero si la empresa fondea.</p>
+  </div>
+  <div class="grid g2" style="align-items:start">
+    <div class="box" style="overflow-x:auto">
+      <h3>Inversión inicial</h3>
+      <table style="margin-top:8px">
+        <thead><tr><th>Concepto</th><th class="num">S/</th><th>Origen</th></tr></thead>
+        <tbody>
+          <tr><td>Desarrollo del producto</td><td class="num">0</td><td><span class="tag t-gray">Construido con IA</span></td></tr>
+          <tr><td>Cuenta Google Play</td><td class="num">94</td><td><a class="tag t-pub" href="https://support.google.com/googleplay/android-developer/answer/6112435" target="_blank" rel="noopener">US$ 25 único</a></td></tr>
+          <tr><td>Registro SBS y registro de datos ANPD</td><td class="num">0</td><td><span class="tag t-pub">Gratuitos</span></td></tr>
+          <tr><td>Constitución de empresa</td><td class="num">600 a 1,200</td><td><span class="tag t-sup">Supuesto. 0 con empresa existente</span></td></tr>
+          <tr><td>Opinión legal y documentos (convenio, términos, autorización)</td><td class="num">3,000 a 6,000</td><td><span class="tag t-sup">Supuesto a cotizar</span></td></tr>
+          <tr><td>Revisión de seguridad externa</td><td class="num">2,000 a 4,000</td><td><span class="tag t-sup">Supuesto. Recomendado porque mueve dinero</span></td></tr>
+          <tr><td><b>Total sin capital</b></td><td class="num"><b>5,700 a 11,300</b></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box" style="overflow-x:auto">
+      <h3>Costo fijo mensual</h3>
+      <table style="margin-top:8px">
+        <thead><tr><th>Concepto</th><th class="num">S/ al mes</th><th>Origen</th></tr></thead>
+        <tbody>
+          <tr><td>Base de datos y servidor (Supabase Pro)</td><td class="num">94</td><td><a class="tag t-pub" href="https://supabase.com/pricing" target="_blank" rel="noopener">US$ 25</a></td></tr>
+          <tr><td>Alojamiento web (Vercel Pro)</td><td class="num">75</td><td><a class="tag t-pub" href="https://vercel.com/pricing" target="_blank" rel="noopener">US$ 20</a></td></tr>
+          <tr><td>IA para construir y mantener (Claude)</td><td class="num">375</td><td><a class="tag t-pub" href="https://claude.com/pricing" target="_blank" rel="noopener">US$ 100</a></td></tr>
+          <tr><td>Cuenta Apple Developer</td><td class="num">31</td><td><a class="tag t-pub" href="https://developer.apple.com/support/enrollment/" target="_blank" rel="noopener">US$ 99 al año</a></td></tr>
+          <tr><td>Dominio y correo</td><td class="num">38</td><td><span class="tag t-sup">Supuesto</span></td></tr>
+          <tr><td>WhatsApp Business (códigos y avisos)</td><td class="num">75</td><td><a class="tag t-sup" href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">Supuesto según tarifa Meta</a></td></tr>
+          <tr><td>Facturación electrónica</td><td class="num">80</td><td><span class="tag t-sup">SUNAT gratis o proveedor a cotizar</span></td></tr>
+          <tr><td>Contador externo</td><td class="num">500</td><td><span class="tag t-sup">Supuesto</span></td></tr>
+          <tr><td>Operaciones y oficial de cumplimiento, medio tiempo</td><td class="num">2,000</td><td><span class="tag t-sup">Supuesto. Piso: sueldo mínimo S/ 1,130</span></td></tr>
+          <tr><td><b>Total</b></td><td class="num"><b>3,268</b></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="xs muted" style="margin-top:8px">Variable por usuario nuevo: verificación biométrica, cerca de S/ 0.70 por consulta en RENIEC o el precio del proveedor. Se cotiza en semana 3.</p>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="head">
+    <div><h2>De la demo a diez empresas en seis meses.</h2></div>
+    <p class="small">Cada fase tiene una meta medible. No se pasa a la siguiente sin cumplirla.</p>
+  </div>
+  <div class="phases">
+    <div><div class="ph">Fase 0</div><h3>MVP</h3><div class="when">Semanas 1 a 4</div><ul><li>Las tres vistas con datos de prueba</li><li>Libro contable y motor de reglas</li><li>Convenio y términos listos</li></ul><div class="kpi">Meta: <b>demo completa ante la empresa piloto</b></div></div>
+    <div><div class="ph">Fase 1</div><h3>Piloto</h3><div class="when">Semanas 5 a 12</div><ul><li>1 a 3 empresas de la red del fundador</li><li>Desembolso manual, luego automático</li><li>Soporte por WhatsApp</li></ul><div class="kpi">Meta: <b>30% de adopción y mora bajo 2%</b></div></div>
+    <div><div class="ph">Fase 2</div><h3>Validación</h3><div class="when">Meses 4 a 6</div><ul><li>10 empresas</li><li>Conexión con un software de planilla</li><li>Primer fondo o empresa que fondee</li></ul><div class="kpi">Meta: <b>≈ 530 usuarios activos, punto de equilibrio</b></div></div>
+    <div><div class="ph">Fase 3</div><h3>Escala</h3><div class="when">Mes 7 en adelante</div><ul><li>Canales de distribución</li><li>Ahorro y niveles</li><li>Sandbox SBS si el modelo lo pide</li></ul><div class="kpi">Meta: <b>5,000 usuarios activos</b></div></div>
+  </div>
+  <h3 style="margin:30px 0 0">Cómo llegamos al mercado</h3>
+  <div class="chan">
+    <div class="box"><span class="tag t-rea">Primero</span><b>Red del fundador</b><p class="small muted">Las primeras tres empresas. Confianza ya ganada.</p></div>
+    <div class="box"><span class="tag t-rea">Canal</span><b>Software de planilla</b><p class="small muted">Ofisis, Buk, RunaHR. Una alianza abre cientos de empresas. Payflow lo hizo con Ofisis.</p></div>
+    <div class="box"><span class="tag t-rea">Canal</span><b>Estudios contables y outsourcing de planillas</b><p class="small muted">Manejan la planilla de muchas pymes a la vez.</p></div>
+    <div class="box"><span class="tag t-rea">Mensaje</span><b>Retención para RR.HH.</b><p class="small muted">Rain reporta 35% más retención, Stream 16% menos rotación. Para la empresa es gratis o fondea su planilla.</p></div>
+  </div>
+</section>
+
+<section id="requisitos">
+  <div class="head">
+    <div><h2>Lo que la ley pide para operar, en una tabla.</h2></div>
+    <p class="small">Sirve para una cosa: saber qué tiene que estar listo antes del primer adelanto real, cuánto toma y cuánto cuesta.</p>
+  </div>
+  <div class="box req" style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Requisito</th><th>Para qué sirve</th><th>Tiempo</th><th>Costo</th><th>¿Bloquea el lanzamiento?</th></tr></thead>
+      <tbody>
+        <tr><td><b>Opinión legal de la comisión</b></td><td>Saber si la comisión cuenta como interés frente a los topes de la Ley 31143</td><td>2 a 3 semanas</td><td>Dentro de la asesoría legal</td><td class="yes">Sí</td></tr>
+        <tr><td><b>Registro SBS de empresas de préstamos</b></td><td>Prestar con dinero propio o de un fondo de forma legal (Res. SBS 00650-2024)</td><td>4 a 6 semanas, supuesto</td><td>Gratis</td><td class="yes">Sí, si prestamos nosotros</td></tr>
+        <tr><td><b>Oficial de cumplimiento</b></td><td>El registro SBS lo exige para prevenir lavado de activos</td><td>Al registrarse</td><td>En el costo fijo</td><td class="yes">Sí, con el registro</td></tr>
+        <tr><td><b>Convenio con cada empresa</b></td><td>Autoriza la planilla, el descuento y el pago</td><td>1 a 3 semanas por empresa</td><td>Gratis</td><td class="yes">Sí</td></tr>
+        <tr><td><b>Autorización de descuento del trabajador</b></td><td>Permite cobrar por planilla. Escrita y revocable, se firma en la app</td><td>En el registro</td><td>Gratis</td><td class="yes">Sí</td></tr>
+        <tr><td><b>Facturación electrónica</b></td><td>Una factura o boleta por cada comisión cobrada</td><td>1 semana</td><td>SUNAT gratis o proveedor</td><td class="yes">Sí</td></tr>
+        <tr><td><b>Registro de banco de datos (ANPD)</b></td><td>Declarar que guardamos datos personales</td><td>2 a 4 semanas</td><td>Gratis</td><td class="no">No, pero es obligatorio</td></tr>
+        <tr><td><b>Precio total visible y libro de reclamaciones</b></td><td>Normas de Indecopi para el consumidor</td><td>Ya en el MVP</td><td>Gratis</td><td class="no">No</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin:28px 0 0">Oportunidades</h3>
+  <div class="opps">
+    <div class="box"><b>Sueldos en billeteras</b><p>La Ley 32413 permite pagar sueldos en billeteras. Yape y Plin son el destino natural.</p></div>
+    <div class="box"><b>Sandbox SBS</b><p>Res. SBS 04142-2025: probar modelos nuevos con reglas flexibles por 18 meses, ampliables 12.</p></div>
+    <div class="box"><b>Mercado formal grande</b><p>4.2 millones de trabajadores formales privados. 2.4 millones en empresas de 100 a más.</p></div>
+    <div class="box"><b>Bancos solo para sus clientes</b><p>BCP, BBVA e Interbank adelantan solo a quien cobra con ellos. Piloto no depende del banco del trabajador.</p></div>
+  </div>
+</section>
+
+<section id="riesgos">
+  <div class="head">
+    <div><h2>Seis riesgos y qué hacemos con cada uno.</h2></div>
+  </div>
+  <div class="risk">
+    <div class="rh">Riesgo</div><div class="rh">Nivel</div><div class="rh">Qué hacemos</div>
+    <div><b>La comisión se trata como interés</b></div><div><span class="lvl l3"><i></i><i></i><i></i></span></div><div>Opinión legal en semana 1. Precio ajustable sin tocar el código</div>
+    <div><b>Mora mayor a la supuesta</b></div><div><span class="lvl l2"><i></i><i></i><i></i></span></div><div>Disponible por día trabajado, tope de 50%, bloqueo automático al cese</div>
+    <div><b>Sin capital para crecer</b></div><div><span class="lvl l2"><i></i><i></i><i></i></span></div><div>Empezar con empresas que fondean. Libro contable listo para un fondo</div>
+    <div><b>Suplantación de identidad</b></div><div><span class="lvl l2"><i></i><i></i><i></i></span></div><div>Biometría con prueba de vida, solo trabajadores de la planilla, dinero a cuentas a su nombre</div>
+    <div><b>Baja adopción en la empresa</b></div><div><span class="lvl l1"><i></i><i></i><i></i></span></div><div>Lanzamiento con RR.HH., precio bajo y visible, ahorro como gancho</div>
+    <div><b>Demora del banco en la API</b></div><div><span class="lvl l1"><i></i><i></i><i></i></span></div><div>Pago manual en el piloto. Segundo proveedor en paralelo</div>
+  </div>
+</section>
+
+<section id="metodo">
+  <div class="head">
+    <div><h2>Cómo se hizo este estudio.</h2></div>
+    <p class="small">Solo información pública. Sin entrar a ninguna cuenta ni tocar datos de nadie.</p>
+  </div>
+  <div class="meth">
+    <div><div class="n">1</div><b>Fotografiamos las webs</b><p>Los dos portales de TuSueldoYa! y siete sitios del sector, en computadora y celular.</p><div class="out">Diseño y estructura</div></div>
+    <div><div class="n">2</div><b>Leímos su código público</b><p>El código que cualquier navegador descarga al abrir los portales. Ahí están las pantallas internas y los servicios que llaman.</p><div class="out">Sistema, pantallas y proceso</div></div>
+    <div><div class="n">3</div><b>Revisamos once apps</b><p>Capturas oficiales de App Store y Google Play, descripciones y calificaciones.</p><div class="out">Comparativo y funciones a tomar</div></div>
+    <div><div class="n">4</div><b>Cruzamos precios y normas</b><p>Tarifas públicas, normas SBS, SUNAT e Indecopi. Lo que no es público queda marcado como supuesto.</p><div class="out">Costos, unit economics y requisitos</div></div>
+  </div>
+</section>
+<div class="foot">Noviembre de 2026. Los valores marcados como supuesto se validan con cotizaciones antes de invertir.</div>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const MVP='../mockups/index.html';
+
+/* y sí, n no, q no visible, h parcial, p Piloto MVP, f Piloto fase 2 */
+const MX=[
+ ['Disponible en vivo','y','q','n','y','y','y','y','y','y','y','y','p'],
+ ['Por día trabajado','n','q','n','q','q','y','y','q','y','y','q','p'],
+ ['Dinero inmediato','q','y','y','y','y','y','y','y','y','y','y','p'],
+ ['Precio visible antes','q','q','q','y','q','y','y','y','y','q','q','p'],
+ ['Billetera o tarjeta','n','n','y','y','y','y','y','y','y','n','y','p'],
+ ['Ahorro','n','n','y','y','y','y','y','y','y','y','y','f'],
+ ['Educación financiera','n','n','n','q','y','y','y','n','y','y','n','f'],
+ ['Portal de empresa','y','q','n','y','q','y','q','q','q','q','q','p'],
+ ['Integración con planilla','h','y','q','q','q','y','q','q','y','y','y','f'],
+ ['Biometría','y','q','y','q','q','q','q','q','q','q','q','p'],
+ ['Límites y niveles','y','y','y','y','y','y','y','y','y','y','n','p'],
+];
+$('#mxb').innerHTML=MX.map(r=>'<tr>'+r.map((c,i)=>{
+  if(i===0)return '<td>'+c+'</td>';
+  const cls=i===12?' class="us"':'';
+  const dot=c==='f'?'<i class="d p" style="opacity:.35"></i>':'<i class="d '+c+'"></i>';
+  return '<td'+cls+'>'+dot+'</td>';
+}).join('')+'</tr>').join('');
+
+const CONNS=[
+ ['Planilla por Excel','Validación por fila, como respaldo','y','Día 1'],
+ ['Software de planilla','Ofisis, Buk, RunaHR','n','Fase 2, por alianza'],
+ ['Biometría con prueba de vida','Proveedor privado','w','Contrato 1 a 2 semanas'],
+ ['RENIEC validación facial','Convenio oficial, S/ 0.70 por consulta','w','Convenio lento'],
+ ['Banco: transferencias','Manual el día 1, API con contrato','w','Contrato 4 a 6 semanas'],
+ ['Yape y Plin','Vía procesador de pagos','w','Contrato'],
+ ['SUNAT facturación','Sistema gratuito o proveedor','y','1 semana'],
+ ['WhatsApp Business','Códigos y avisos','w','Verificación Meta 1 a 2 semanas'],
+ ['Fondo de inversión','Contrato de fondeo y fideicomiso','n','Fase 2'],
+];
+$('#conns').innerHTML=CONNS.map(c=>{
+  const col=c[2]==='y'?'var(--ok)':c[2]==='w'?'var(--warn)':'transparent';
+  const ring=c[2]==='n'?';box-shadow:0 0 0 1.5px var(--line2) inset':'';
+  return '<div class="node conn"><div><b>'+c[0]+'</b><span class="xs">'+c[1]+'</span><div class="xs" style="margin-top:4px;color:var(--ink2);font-weight:600">'+c[3]+'</div></div><i class="d" style="flex:none;margin-top:3px;background:'+col+ring+'"></i></div>';
+}).join('');
+
+const LANES=['Trabajador','Piloto','Empresa','Banco o fondo'];
+const STEPS=[
+ [2,'Firma el convenio y sube la planilla'],
+ [1,'Valida la planilla y crea las cuentas'],
+ [0,'Se registra, biometría y firma la autorización'],
+ [1,'Calcula el disponible por día trabajado'],
+ [0,'Pide un monto y elige Yape, Plin o cuenta'],
+ [1,'Reglas, antifraude, asiento contable y factura'],
+ [3,'Envía el dinero en segundos'],
+ [1,'Al cierre arma el archivo de descuentos'],
+ [2,'Descuenta en planilla y paga'],
+ [3,'Concilia y libera el capital'],
+];
+(function(){
+  const host=$('#swimin');
+  LANES.forEach((ln,li)=>{
+    const row=document.createElement('div');row.className='lane';
+    let h='<div class="ln">'+ln+'</div>';
+    STEPS.forEach((s,ci)=>{h+='<div class="cell">'+(s[0]===li?'<div class="step'+(li===1?' pl':'')+'" data-i="'+ci+'"><b>'+(ci+1)+'</b>'+s[1]+'</div>':'')+'</div>'});
+    row.innerHTML=h;host.appendChild(row);
+  });
+  function draw(){
+    const svg=$('#swimsvg'),r=host.getBoundingClientRect();
+    svg.setAttribute('width',r.width);svg.setAttribute('height',r.height);
+    let p='<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4b36d6"/></marker></defs>';
+    const els=[...host.querySelectorAll('.step')].sort((a,b)=>a.dataset.i-b.dataset.i);
+    for(let i=0;i<els.length-1;i++){
+      const a=els[i].getBoundingClientRect(),b=els[i+1].getBoundingClientRect();
+      const x1=a.right-r.left,y1=a.top+a.height/2-r.top,x2=b.left-r.left,y2=b.top+b.height/2-r.top,mx=(x1+x2)/2;
+      p+='<path d="M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+(x2-2)+','+y2+'" fill="none" stroke="#4b36d6" stroke-width="1.6" marker-end="url(#ah)" opacity=".7"/>';
+    }
+    svg.innerHTML=p;
+  }
+  draw();addEventListener('resize',draw);if(document.fonts)document.fonts.ready.then(draw);
+})();
+
+const SCREENS=[
+ ['mvp-home.png','Inicio del trabajador','Disponible por día trabajado','#app:home'],
+ ['mvp-pedir.png','Pedir adelanto','Comisión visible antes de confirmar','#app:pedir'],
+ ['mvp-destino.png','Elegir destino','Yape, Plin o cuenta','#app:destino'],
+ ['mvp-corte.png','Bloqueo por ventana de corte','Regla de la empresa','#app:corte'],
+ ['mvp-planilla.png','Conexión de planilla','Excel con errores por fila','#emp:planilla'],
+ ['mvp-descuentos.png','Descuentos del periodo','Cierre, archivo, pago y conciliación','#emp:descuentos'],
+ ['mvp-desembolsos.png','Cola de desembolsos','Con reintentos','#ops:desembolsos'],
+ ['mvp-fondeo.png','Fondeo por fuente','Capital propio, fondo o empresa','#ops:fondeo'],
+];
+$('#scr').innerHTML=SCREENS.map(s=>'<a href="'+MVP+s[3]+'" target="_blank" rel="noopener"><img src="img/mvp/'+s[0]+'" alt="'+s[1]+'" loading="lazy"><div><b>'+s[1]+'</b><span>'+s[2]+'</span></div></a>').join('');
+const J={'j-app':[['Registro con DNI y celular','#app:registro'],['Código por SMS','#app:otp'],['Empresa no afiliada','#app:no-afiliada'],['Biometría con prueba de vida','#app:biometria'],['Firma de autorización de descuento','#app:firma'],['Crear PIN','#app:pin-nuevo'],['Inicio y días trabajados','#app:home'],['Cómo se calcula el disponible','#app:calculo'],['Pedir adelanto','#app:pedir'],['Elegir destino','#app:destino'],['Confirmar con PIN','#app:confirmar'],['Desembolso en proceso y reintento','#app:proceso'],['Éxito con oferta de ahorro','#app:exito'],['Movimientos','#app:movimientos'],['Detalle de un adelanto','#app:detalle'],['Sin saldo disponible','#app:sin-saldo'],['Bloqueo por ventana de corte','#app:corte'],['Bloqueo por máximo de adelantos','#app:maximo'],['Bloqueo por cese','#app:cese'],['Olvidé mi PIN','#app:olvide-pin'],['Perfil y cuentas de destino','#app:perfil'],['Niveles','#app:niveles'],['Ahorro con metas','#app:ahorro'],['Notificaciones','#app:notificaciones'],['Ayuda y reclamos','#app:ayuda'],['Libro de reclamaciones','#app:reclamo'],['Revocar autorización','#app:revocar']],'j-emp':[['Onboarding de convenio','#emp:convenio'],['Resumen','#emp:resumen'],['Conexión de planilla','#emp:planilla'],['Altas y bajas','#emp:altas'],['Reglas','#emp:reglas'],['Descuentos del periodo','#emp:descuentos'],['Facturas','#emp:facturas'],['Bienestar agregado','#emp:bienestar'],['Usuarios y roles','#emp:usuarios']],'j-ops':[['Cartera','#ops:cartera'],['Cola de desembolsos','#ops:desembolsos'],['Fondeo por fuente','#ops:fondeo'],['Conciliación y diferencias','#ops:conciliacion'],['Mora y cobranza','#ops:mora'],['Cumplimiento','#ops:cumplimiento'],['Empresas y convenios','#ops:empresas'],['Soporte','#ops:soporte']]};
+for(const k in J){$('#'+k).innerHTML=J[k].map(j=>'<li><a href="'+MVP+j[1]+'" target="_blank" rel="noopener">'+j[0]+'</a></li>').join('')}
+
+const ids=['u','n','m','f','mo','t','tr','fx'];
+const fmt=(v,d=0)=>v.toLocaleString('es-PE',{minimumFractionDigits:d,maximumFractionDigits:d});
+function ue(){
+  const v={};ids.forEach(k=>v[k]=+$('#i-'+k).value);
+  $('#o-u').textContent=fmt(v.u);$('#o-n').textContent=v.n;$('#o-m').textContent='S/ '+v.m;$('#o-f').textContent='S/ '+v.f.toFixed(2);
+  $('#o-mo').textContent=v.mo+'%';$('#o-t').textContent=v.t+'%';$('#o-tr').textContent='S/ '+v.tr.toFixed(2);$('#o-fx').textContent='S/ '+fmt(v.fx);
+  const net=v.f/1.18,igv=v.f-net,mora=v.m*v.mo/100,fund=v.m*v.t/100*15/365;
+  const S=[
+   {k:'Empresa fondea',who:'La empresa pone el dinero y asume el riesgo. Piloto cobra la comisión y opera.',rows:[['Comisión',v.f,'var(--ink)'],['IGV',-igv,'var(--line2)'],['Transferencia',-v.tr,'var(--warn)']],cap:0},
+   {k:'Capital propio',who:'Piloto presta con su dinero. Asume la mora, no paga intereses.',rows:[['Comisión',v.f,'var(--ink)'],['IGV',-igv,'var(--line2)'],['Transferencia',-v.tr,'var(--warn)'],['Mora',-mora,'var(--bad)']],cap:1},
+   {k:'Fondo externo',who:'Un fondo presta a Piloto. Se paga su tasa por los días que el dinero está afuera.',rows:[['Comisión',v.f,'var(--ink)'],['IGV',-igv,'var(--line2)'],['Transferencia',-v.tr,'var(--warn)'],['Mora',-mora,'var(--bad)'],['Costo del fondo',-fund,'#8b7cf0']],cap:2},
+  ];
+  const adv=v.u*v.n,vol=adv*v.m;
+  $('#scen').innerHTML=S.map(s=>{
+    const m=s.rows.reduce((a,r)=>a+r[1],0);s.m=m;
+    const res=m*adv-v.fx,be=m>0?Math.ceil(v.fx/(m*v.n)):null;
+    const capTxt=s.cap===0?'S/ 0, lo pone la empresa':s.cap===1?'S/ '+fmt(vol/2)+' propios':'S/ '+fmt(vol/2)+' del fondo';
+    let h='<div class="sc"><h3>'+s.k+'</h3><div class="who">'+s.who+'</div><div class="wf">';
+    s.rows.forEach(r=>{const w=Math.min(100,Math.abs(r[1])/v.f*100);h+='<span>'+r[0]+'</span><div class="bar"><i style="left:0;width:'+w+'%;background:'+r[2]+'"></i></div><span class="v">'+(r[1]<0?'− ':'')+fmt(Math.abs(r[1]),2)+'</span>'});
+    const wm=Math.max(0,Math.min(100,m/v.f*100));
+    h+='<span class="tot">Margen</span><div class="bar"><i style="left:0;width:'+wm+'%;background:var(--pri)"></i></div><span class="v tot" style="color:'+(m<0?'var(--bad)':'var(--pri)')+'">S/ '+fmt(m,2)+'</span></div>';
+    h+='<div class="big"><div><b class="'+(res<0?'neg':'')+'">S/ '+fmt(res)+'</b>resultado al mes</div><div><b>'+(be?fmt(be):'No llega')+'</b>usuarios para cubrir costos</div><div style="grid-column:1/-1"><b style="font-size:17px">'+capTxt+'</b>capital inmovilizado</div></div></div>';
+    return h;
+  }).join('');
+  $('#volb').innerHTML=[1000,5000,20000].map(u=>{const a=u*v.n,vv=a*v.m;return '<tr><td class="hi">'+fmt(u)+'</td><td class="num">'+fmt(a)+'</td><td class="num">S/ '+fmt(vv)+'</td>'+S.map(s=>{const r=s.m*a-v.fx;return '<td class="num" style="color:'+(r<0?'var(--bad)':'inherit')+'">S/ '+fmt(r)+'</td>'}).join('')+'<td class="num">S/ '+fmt(vv/2)+'</td></tr>'}).join('');
+}
+ids.forEach(k=>$('#i-'+k).addEventListener('input',ue));ue();
+
+const G=[
+ ['sec','Desarrollo con IA'],
+ ['dev','Modelo de datos, libro contable y reglas',1,2],
+ ['dev','App del trabajador, web instalable',2,4],
+ ['dev','Portal de la empresa',2,4],
+ ['dev','Consola de operaciones',3,5],
+ ['dev','Pruebas y revisión de seguridad',4,6],
+ ['dev','Desembolso automático por API',8,11],
+ ['dev','Apps iOS y Android en tiendas',10,12],
+ ['sec','Contratos y trámites'],
+ ['ctr','Opinión legal de la comisión',1,3,1],
+ ['ctr','Constitución o empresa existente',1,3],
+ ['ctr','Convenio con la empresa piloto',2,5,1],
+ ['ctr','Registro SBS de empresa de préstamos',2,6,1],
+ ['ctr','Registro de datos personales ANPD',3,6],
+ ['sec','Conexiones'],
+ ['cx','Cuenta empresarial, pago manual',1,3],
+ ['cx','Facturación electrónica',3,4],
+ ['cx','Biometría con prueba de vida',3,5],
+ ['cx','WhatsApp Business',3,5],
+ ['cx','API de banco o procesador Yape y Plin',5,11,1],
+ ['slow','Convenio RENIEC validación facial',4,12],
+];
+(function(){
+  let h='<div class="grow gh"><div class="gl">Semana</div>'+Array.from({length:12},(_,i)=>'<div>'+(i+1)+'</div>').join('')+'</div>';
+  G.forEach(g=>{
+    if(g[0]==='sec'){h+='<div class="grow sec"><div class="gl">'+g[1]+'</div></div>';return}
+    const cls=g[0]+(g[4]?' blk':'');
+    h+='<div class="grow"><div class="gl"><span>'+g[1]+'</span>'+(g[4]?'<span class="tag t-bad">Bloquea</span>':'')+'</div><div class="gb '+cls+'" style="grid-column:'+(g[2]+1)+' / '+(g[3]+2)+'"></div></div>';
+  });
+  const gt=$('#gantt');gt.innerHTML=h;
+  [[4,'S4 demo'],[7,'S7 primer adelanto real'],[12,'S12 automático']].forEach(m=>{
+    const d=document.createElement('div');d.className='gms';
+    d.style.left='calc(320px + (100% - 320px) * '+(m[0]/12)+')';
+    d.innerHTML='<span style="'+(m[0]===12?'left:auto;right:6px':'')+'">'+m[1]+'</span>';gt.appendChild(d);
+  });
+})();
+
+const links=[...document.querySelectorAll('nav.side a[href^="#"]')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
