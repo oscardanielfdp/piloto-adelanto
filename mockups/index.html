@@ -985,7 +985,7 @@ function empDesc(){const t=descTotals(),cy=S.emp.cycle,r=S.rules;const steps=['C
  ${stepper(steps,cy)}
  <div class="panel"><h3>${cy<4?'Paso '+(cy+1)+': '+steps[cy]:'Periodo cerrado'}</h3>${act}</div>
  <div class="panel"><h3>Detalle por trabajador <span class="muted sm" style="font-weight:500">Se actualiza con cada adelanto</span></h3><div class="tw"><table>
- <tr><th>Trabajador</th><th>DNI</th><th class="n">Adelantos</th><th class="n">Monto</th><th class="n">Comisión trabajador</th><th class="n">Comisión empresa</th><th class="n">A descontar</th></tr>
+ <tr><th>Trabajador</th><th>DNI</th><th class="n">Adelantos</th><th class="n">Monto</th><th class="n">Comisión</th><th class="n">Paga empresa</th><th class="n">A descontar</th></tr>
  ${descRows().map(x=>`<tr class="${x.live?'hl':''}"><td>${x.name}${x.live?' '+pill('En vivo','pri'):''}</td><td>${x.dni}</td><td class="n">${x.k}</td><td class="n">${m(x.amt)}</td><td class="n">${m(x.wf)}</td><td class="n">${m(x.ef)}</td><td class="n"><b>${m(x.amt+x.wf)}</b></td></tr>`).join('')}
  <tr class="tot"><td>Total</td><td></td><td class="n">${t.k}</td><td class="n">${m(t.amt)}</td><td class="n">${m(t.wf)}</td><td class="n">${m(t.ef)}</td><td class="n">${m(t.desc)}</td></tr></table></div>
  <p class="sm muted" style="margin-top:8px">La comisión a cargo de la empresa no se descuenta al trabajador. Se factura aparte en Facturas.</p></div>`}
